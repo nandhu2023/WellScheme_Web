@@ -1,0 +1,75 @@
+﻿@model IEnumerable<DocumentConfigurationModel>
+
+@{
+    Layout = null;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Type of Documents</th>
+                @*<th>IsRequired/தேவை</th>*@
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.ToList().Count() > 0)
+            {
+                int num = 1;
+
+                foreach (var item in Model)
+                {
+                    var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                    <tr>
+                        <td>@num</td>
+                        <td>@item.DocumentCategoryName</td>
+                        @*<td>@(item.IsRequired ? "YES/ஆம்" : "NO/இல்லை")</td>*@
+                    </tr>
+
+                    num = num + 1;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">
+                        No Records
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="ConfirmationBoxContainer" style="margin-left:25px;font-weight:bolder;">
+        <input type="checkbox" style="height:25px;width:25px;" class="form-check-input ConfirmationCheckBox" /> &nbsp;&nbsp;&nbsp;
+        <span class="i18n" data-en="If you are ready with the above documents, please proceed." data-ta="மேலே கூறப்பட்ட ஆவணங்கள் உங்களிடம் தயாராக இருந்தால், தொடரவும்.">If you are ready with the above documents, please proceed.</span>
+        @* I confirm that I meet the basic eligibility criteria and possess all the necessary documents mentioned above *@
+    </div>
+
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        var isChecked2 = $(".ConfirmationCheckBox").is(':checked');
+        if (isChecked2 == true) {
+            $(".proceedbtn").show();
+        } else {
+            $(".proceedbtn").hide();
+        }
+
+        $(".ConfirmationCheckBox").change(function () {
+            var isChecked = $(".ConfirmationCheckBox").is(':checked');
+            if (isChecked == true) {
+                $(".proceedbtn").show();
+            } else {
+                $(".proceedbtn").hide();
+            }
+        });
+
+    });
+</script>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pixous Scheme Portal - Video Feature Walkthrough</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+    .cursor-pointer-sim {
+      transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .fade-enter {
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen flex flex-col items-center justify-start p-4 sm:p-6 antialiased custom-scrollbar">
+
+  <!-- Header Banner -->
+  <header class="w-full max-w-6xl mb-4 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-lg bg-gradient-to-tr from-sky-600 to-emerald-500 flex items-center justify-center font-bold text-white shadow-lg shadow-sky-900/30">
+        PX
+      </div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          Pixous Scheme Management Portal
+          <span class="text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded-full font-medium">Video Demo Player</span>
+        </h1>
+        <p class="text-xs text-slate-400">Interactive Walkthrough of Verified Production Capabilities</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-xs">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        Ready for Presentation
+      </span>
+      <button onclick="toggleFullscreen()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md border border-slate-700 transition">
+        ⛶ Fullscreen
+      </button>
+    </div>
+  </header>
+
+  <!-- Video Player Container -->
+  <main class="w-full max-w-6xl bg-slate-900 rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col" id="playerContainer">
+    
+    <!-- Top Player Status Bar -->
+    <div class="bg-slate-950/80 px-4 py-2 border-b border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-500 inline-block"></span>
+        <span class="font-medium text-slate-200" id="currentChapterTitle">Chapter 1: Dynamic Hero Text & Slider Configuration</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-slate-400">Resolution: <strong class="text-slate-200">1080p 60fps HD</strong></span>
+        <span class="bg-sky-500/10 text-sky-400 px-2 py-0.5 rounded border border-sky-500/20" id="timestampDisplay">00:00 / 02:40</span>
+      </div>
+    </div>
+
+    <!-- Virtual Screen Viewport -->
+    <div class="relative w-full aspect-video bg-slate-950 flex flex-col overflow-hidden select-none" id="viewport">
+      
+      <!-- Simulated OS Browser Top Bar -->
+      <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between text-xs">
+        <div class="flex items-center space-x-2">
+          <div class="flex space-x-1.5">
+            <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+          </div>
+          <div class="flex items-center ml-3 bg-slate-950 border border-slate-800 rounded px-3 py-1 w-80 text-slate-400 font-mono text-[11px]" id="simulatedUrl">
+            🔒 https://portal.pixous.org/Settings/GeneralConfiguration
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-slate-400">
+          <span class="text-emerald-400 font-medium">● Connected: site4now MySQL</span>
+          <span>Role: <strong class="text-white" id="simulatedUserRole">SUPERADMIN</strong></span>
+        </div>
+      </div>
+
+      <!-- Main Simulated Content Canvas -->
+      <div class="relative flex-1 p-4 sm:p-6 overflow-hidden flex flex-col justify-center items-center" id="sceneContent">
+        <!-- Injected via JavaScript based on current scene -->
+      </div>
+
+      <!-- Animated Pointer / Cursor Simulator -->
+      <div id="simCursor" class="absolute pointer-events-none transition-all duration-700 ease-out z-50 flex flex-col items-center" style="top: 50%; left: 50%;">
+        <svg class="w-7 h-7 text-sky-400 drop-shadow-[0_2px_8px_rgba(56,189,248,0.8)]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 3l7.5 18 3-7.5 7.5-3L3 3z"/>
+        </svg>
+        <span id="cursorTooltip" class="bg-sky-950/90 border border-sky-400 text-sky-200 text-[11px] font-semibold px-2 py-0.5 rounded shadow-lg -mt-1 ml-6 whitespace-nowrap hidden">
+          Clicking [Remove]
+        </span>
+      </div>
+
+      <!-- Subtitles / Narration Bar Overlay -->
+      <div class="absolute bottom-4 left-6 right-6 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 rounded-xl px-5 py-3 text-center shadow-2xl z-40">
+        <p class="text-xs uppercase tracking-wider text-sky-400 font-bold mb-0.5" id="narratorRole">WALKTHROUGH NARRATION</p>
+        <p class="text-sm font-medium text-slate-100 leading-snug" id="subtitlesText">
+          Loading demonstration overview...
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Video Scrubber & Playback Controls -->
+    <div class="bg-slate-950 p-4 border-t border-slate-800 flex flex-col gap-3">
+      
+      <!-- Progress Bar (Scrubber) -->
+      <div class="relative w-full h-2.5 bg-slate-800 rounded-full cursor-pointer group" onclick="seekByBar(event)" id="scrubberTrack">
+        <div class="absolute top-0 left-0 h-full bg-gradient-to-r from-sky-500 to-emerald-400 rounded-full" id="scrubberProgress" style="width: 0%;"></div>
+        <!-- Chapter Markers on timeline -->
+        <div class="absolute top-0 bottom-0 left-[0%] w-0.5 bg-white/40"></div>
+        <div class="absolute top-0 bottom-0 left-[20%] w-0.5 bg-white/40"></div>
+        <div class="absolute top-0 bottom-0 left-[40%] w-0.5 bg-white/40"></div>
+        <div class="absolute top-0 bottom-0 left-[60%] w-0.5 bg-white/40"></div>
+        <div class="absolute top-0 bottom-0 left-[80%] w-0.5 bg-white/40"></div>
+      </div>
+
+      <!-- Controls Row -->
+      <div class="flex flex-wrap items-center justify-between gap-3 text-sm">
+        
+        <!-- Left: Play/Pause/Prev/Next -->
+        <div class="flex items-center space-x-2">
+          <button onclick="prevChapter()" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:text-white transition" title="Previous Chapter">
+            ⏮
+          </button>
+          <button onclick="togglePlay()" id="playBtn" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold flex items-center gap-2 shadow-lg shadow-sky-600/30 transition">
+            <span id="playIcon">⏸</span> <span id="playLabel">Pause</span>
+          </button>
+          <button onclick="nextChapter()" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:text-white transition" title="Next Chapter">
+            ⏭
+          </button>
+          <button onclick="restartDemo()" class="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 hover:text-white transition" title="Restart">
+            🔄
+          </button>
+        </div>
+
+        <!-- Middle: Chapter Selector Pills -->
+        <div class="hidden lg:flex items-center space-x-1.5">
+          <button onclick="jumpToChapter(0)" class="chap-btn px-2.5 py-1 rounded-md text-xs font-medium border border-sky-500/40 bg-sky-500/10 text-sky-300">1. Text & Sliders</button>
+          <button onclick="jumpToChapter(1)" class="chap-btn px-2.5 py-1 rounded-md text-xs font-medium border border-slate-800 hover:border-slate-700 bg-slate-900 text-slate-400">2. Logos & Remove</button>
+          <button onclick="jumpToChapter(2)" class="chap-btn px-2.5 py-1 rounded-md text-xs font-medium border border-slate-800 hover:border-slate-700 bg-slate-900 text-slate-400">3. Logo Size</button>
+          <button onclick="jumpToChapter(3)" class="chap-btn px-2.5 py-1 rounded-md text-xs font-medium border border-slate-800 hover:border-slate-700 bg-slate-900 text-slate-400">4. Eligibility & 500 Fix</button>
+          <button onclick="jumpToChapter(4)" class="chap-btn px-2.5 py-1 rounded-md text-xs font-medium border border-slate-800 hover:border-slate-700 bg-slate-900 text-slate-400">5. PIXOUS Prefix</button>
+          <button onclick="jumpToChapter(5)" class="chap-btn px-2.5 py-1 rounded-md text-xs font-medium border border-slate-800 hover:border-slate-700 bg-slate-900 text-slate-400">6. Approval Flow</button>
+        </div>
+
+        <!-- Right: Speed & Narration Toggle -->
+        <div class="flex items-center space-x-2 text-xs">
+          <select id="speedSelect" onchange="changeSpeed(this.value)" class="bg-slate-900 border border-slate-800 text-slate-300 rounded px-2 py-1.5 focus:outline-none">
+            <option value="1">1.0x Normal</option>
+            <option value="1.5">1.5x Speed</option>
+            <option value="0.75">0.75x Slow</option>
+          </select>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Feature Chapter Notes & Highlights -->
+  <section class="w-full max-w-6xl mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+    
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+      <div class="flex items-center gap-2 text-sky-400 font-semibold text-sm mb-1">
+        <span>⚙️</span> Dynamic Text & Asset Removal
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Hero banner dynamically renders configured titles and subtitles without static script overwriting. All 8 logo and banner cards now offer a 1-click <code>[Remove]</code> option with mandatory fallback safeguards.
+      </p>
+    </div>
+
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+      <div class="flex items-center gap-2 text-emerald-400 font-semibold text-sm mb-1">
+        <span>🛡️</span> 500 Bug Resolved & Eligibility Checks
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Eliminated <code>NullReferenceException</code> on <code>/Eligibility/Check</code>. Form now intercepts non-qualifying criteria (caste mismatch, age boundaries, income limits) and renders an explicit "Not Eligible" guidance modal.
+      </p>
+    </div>
+
+    <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
+      <div class="flex items-center gap-2 text-purple-400 font-semibold text-sm mb-1">
+        <span>📑</span> <code>PIXOUS-</code> Prefix & Approval Pipeline
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Form submissions now dynamically generate <code>PIXOUS-2026-XXXXX</code> serials via <code>EDPBAL.cs</code>. Fully audited multi-tier routing connects Scrutiny Officers, District Managers, and Bank Branch Managers.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- JavaScript Walkthrough Engine -->
+  <script>
+    const chapters = [
+      {
+        id: 0,
+        title: "Chapter 1: Dynamic Hero Text & Slider Configuration",
+        url: "https://portal.pixous.org/Settings/GeneralConfiguration",
+        role: "SUPERADMIN",
+        duration: 16,
+        render: () => `
+          <div class="w-full max-w-4xl bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl fade-enter">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+              <h3 class="text-base font-bold text-sky-400 flex items-center gap-2">
+                <span>🎛️</span> General Configuration: Hero Banner & Text
+              </h3>
+              <span class="text-xs bg-sky-950 border border-sky-800 text-sky-300 px-2.5 py-1 rounded">Views/Home/Index.cshtml</span>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-2">
+                <label class="block font-semibold text-slate-300">Hero Title (English) <span class="text-emerald-400 text-[10px]">● Dynamically Bound</span></label>
+                <div class="p-2 bg-slate-900 border border-sky-500/50 rounded text-sky-200 font-mono">
+                  Welcome to Pixous Scheme Management Portal
+                </div>
+                <label class="block font-semibold text-slate-300 mt-2">Hero Title (Tamil)</label>
+                <div class="p-2 bg-slate-900 border border-slate-800 rounded text-slate-300 font-mono">
+                  பிக்சஸ் திட்ட மேலாண்மை போர்ட்டலுக்கு வரவேற்கிறோம்
+                </div>
+              </div>
+
+              <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 space-y-2">
+                <label class="block font-semibold text-slate-300">Hero Subtitle (English)</label>
+                <div class="p-2 bg-slate-900 border border-slate-800 rounded text-slate-300 font-mono">
+                  Empowering communities through digital scheme disbursement & tracking.
+                </div>
+                <label class="block font-semibold text-slate-300 mt-2">Slider Images (1, 2, 3)</label>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-1 bg-emerald-950 border border-emerald-700 text-emerald-300 rounded text-[11px]">Slider 1: /uploads/banner1.jpg</span>
+                  <span class="px-2 py-1 bg-slate-900 border border-slate-700 text-slate-300 rounded text-[11px]">Slider 2: Default</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 p-3 bg-emerald-950/40 border border-emerald-800/60 rounded-lg flex items-center justify-between text-xs text-emerald-300">
+              <div class="flex items-center gap-2">
+                <span class="text-base">✓</span>
+                <span>Fixed client-side i18n Javascript: <code>data-en</code> and <code>data-ta</code> dynamically rendered from database model.</span>
+              </div>
+              <button class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-medium shadow">Save Configuration</button>
+            </div>
+          </div>
+        `,
+        actions: [
+          { time: 2, cursor: { top: "45%", left: "40%" }, tooltip: "Editing English Hero Title", subtitle: "Super Admin updates Hero Banner title in General Configuration settings." },
+          { time: 6, cursor: { top: "60%", left: "40%" }, tooltip: "Binding Tamil Translation", subtitle: "Tamil localized string data-ta is dynamically persisted to site4now database." },
+          { time: 10, cursor: { top: "80%", left: "80%" }, tooltip: "Clicking Save Configuration", subtitle: "Clicking Save safely syncs to MasterConfig without overriding existing sliders." }
+        ]
+      },
+      {
+        id: 1,
+        title: "Chapter 2: Mandatory Logos, Favicon & [Remove] Option",
+        url: "https://portal.pixous.org/Settings/GeneralConfiguration#assets",
+        role: "SUPERADMIN",
+        duration: 16,
+        render: () => `
+          <div class="w-full max-w-4xl bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-xl fade-enter">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-4">
+              <h3 class="text-sm font-bold text-sky-400 flex items-center gap-2">
+                <span>🎨</span> Branding Assets & Logo Mandatory Indicators
+              </h3>
+              <span class="text-xs text-slate-400">All 8 upload items configured with Remove option</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <!-- Application Logo -->
+              <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold text-slate-200">Application Logo</span>
+                    <span class="text-[10px] bg-red-950 text-red-400 border border-red-800 px-1.5 py-0.5 rounded font-bold">Mandatory *</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mb-2">Used in main navigation header</p>
+                  <div class="h-16 bg-slate-900 border border-dashed border-slate-700 rounded flex items-center justify-center text-slate-500">
+                    <span class="text-xs font-semibold text-sky-400">Pixous_Logo.png</span>
+                  </div>
+                </div>
+                <div class="mt-3 flex gap-2">
+                  <button class="flex-1 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-[11px]">Upload</button>
+                  <button id="demoRemoveBtn1" class="px-2.5 py-1 bg-red-950/80 hover:bg-red-800 text-red-300 border border-red-800 rounded text-[11px] font-semibold">Remove</button>
+                </div>
+              </div>
+
+              <!-- Favicon -->
+              <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold text-slate-200">Favicon (.ico, .png)</span>
+                    <span class="text-[10px] bg-red-950 text-red-400 border border-red-800 px-1.5 py-0.5 rounded font-bold">Mandatory *</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mb-2">Browser tab identity icon</p>
+                  <div class="h-16 bg-slate-900 border border-dashed border-slate-700 rounded flex items-center justify-center text-slate-500">
+                    <span class="text-xs font-semibold text-amber-400">favicon.png (32x32)</span>
+                  </div>
+                </div>
+                <div class="mt-3 flex gap-2">
+                  <button class="flex-1 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-[11px]">Upload</button>
+                  <button class="px-2.5 py-1 bg-red-950/80 hover:bg-red-800 text-red-300 border border-red-800 rounded text-[11px] font-semibold">Remove</button>
+                </div>
+              </div>
+
+              <!-- Application Loader Logo -->
+              <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold text-slate-200">Loader Logo</span>
+                    <span class="text-[10px] bg-red-950 text-red-400 border border-red-800 px-1.5 py-0.5 rounded font-bold">Mandatory *</span>
+                  </div>
+                  <p class="text-[11px] text-slate-400 mb-2">AJAX page transition preloader</p>
+                  <div class="h-16 bg-slate-900 border border-dashed border-slate-700 rounded flex items-center justify-center text-slate-500">
+                    <span class="text-xs font-semibold text-emerald-400">loader_spinner.gif</span>
+                  </div>
+                </div>
+                <div class="mt-3 flex gap-2">
+                  <button class="flex-1 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200 text-[11px]">Upload</button>
+                  <button class="px-2.5 py-1 bg-red-950/80 hover:bg-red-800 text-red-300 border border-red-800 rounded text-[11px] font-semibold">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Row -->
+            <div class="mt-3 p-3 bg-slate-950/60 border border-slate-800 rounded-lg flex items-center justify-between text-xs">
+              <span class="text-slate-400">Header Left Logo & Header Right Logo are marked <strong class="text-slate-200 bg-slate-800 px-1.5 py-0.5 rounded">Optional</strong>. If removed, header omits them cleanly with zero broken image icons.</span>
+            </div>
+          </div>
+        `,
+        actions: [
+          { time: 2, cursor: { top: "45%", left: "30%" }, tooltip: "Checking Mandatory Badges", subtitle: "Application Logo, Favicon, and Loader Logo are explicitly marked Mandatory *." },
+          { time: 7, cursor: { top: "58%", left: "33%" }, tooltip: "Clicking [Remove] Button", subtitle: "Clicking [Remove] on any asset calls SettingsController.RemoveBrandingAsset safely." },
+          { time: 11, cursor: { top: "72%", left: "50%" }, tooltip: "Fallback Safeguard Active", subtitle: "Mandatory assets safely reset to defaults; optional assets cleanly hide in layout views." }
+        ]
+      },
+      {
+        id: 2,
+        title: "Chapter 3: Logo Size Optimization (Login & Form Views)",
+        url: "https://portal.pixous.org/Account/Login",
+        role: "GUEST",
+        duration: 14,
+        render: () => `
+          <div class="w-full max-w-4xl bg-slate-900/90 border border-slate-800 rounded-xl p-6 shadow-xl fade-enter">
+            <h3 class="text-sm font-bold text-sky-400 mb-4 flex items-center gap-2">
+              <span>📐</span> Responsive Logo Height Reduction (Before vs. After)
+            </h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Before -->
+              <div class="bg-slate-950 p-4 rounded-xl border border-red-900/40 relative opacity-70">
+                <span class="absolute top-2 right-2 text-[10px] bg-red-900 text-red-200 px-2 py-0.5 rounded font-bold">BEFORE (Oversized)</span>
+                <p class="text-xs text-slate-400 mb-2">Original unconstrained logo height caused excessive vertical pushdown</p>
+                <div class="h-40 bg-slate-900 rounded-lg border border-slate-800 flex flex-col items-center justify-center p-3">
+                  <div class="w-48 h-24 bg-sky-900/40 border border-sky-600 rounded flex items-center justify-center text-xs font-mono text-sky-300">
+                    Logo (Height: 96px)
+                  </div>
+                  <span class="text-[11px] text-red-400 mt-2 font-mono">Pushes form fields below the fold</span>
+                </div>
+              </div>
+
+              <!-- After -->
+              <div class="bg-slate-950 p-4 rounded-xl border border-emerald-500/50 relative shadow-lg shadow-emerald-950/30">
+                <span class="absolute top-2 right-2 text-[10px] bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded font-bold">AFTER (Optimized 48px)</span>
+                <p class="text-xs text-slate-400 mb-2">Constrained to max-height: 48px on Login and Form pages</p>
+                <div class="h-40 bg-slate-900 rounded-lg border border-slate-800 flex flex-col items-center justify-center p-3">
+                  <div class="w-32 h-12 bg-emerald-900/40 border border-emerald-500 rounded flex items-center justify-center text-xs font-mono text-emerald-300">
+                    Logo (Height: 48px)
+                  </div>
+                  <span class="text-[11px] text-emerald-400 mt-2 font-mono">✓ Crisp proportions & instant form visibility</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 p-2.5 bg-slate-950 border border-slate-800 rounded text-center text-xs text-slate-300">
+              Verified in <code class="text-sky-300">_LoginLayout.cshtml</code> and <code class="text-sky-300">_EligibilityLayout.cshtml</code> across Desktop, Tablet & Mobile viewport sizes.
+            </div>
+          </div>
+        `,
+        actions: [
+          { time: 2, cursor: { top: "45%", left: "30%" }, tooltip: "Inspecting Initial Dimensions", subtitle: "Previous CSS allowed large logo dimensions to displace the login credentials panel." },
+          { time: 7, cursor: { top: "45%", left: "70%" }, tooltip: "Applying Max-Height: 48px", subtitle: "Optimized styling enforces clean 48px height with natural aspect ratio preservation." }
+        ]
+      },
+      {
+        id: 3,
+        title: "Chapter 4: Eligibility Check, 500 Error Fix & 'Not Eligible' Error Show",
+        url: "https://portal.pixous.org/Eligibility/Check",
+        role: "APPLICANT",
+        duration: 18,
+        render: () => `
+          <div class="w-full max-w-4xl bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-xl fade-enter">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+              <h3 class="text-sm font-bold text-sky-400 flex items-center gap-2">
+                <span>⚖️</span> Eligibility Validation Engine & Error Handling
+              </h3>
+              <span class="text-xs bg-emerald-950 border border-emerald-700 text-emerald-300 px-2 py-0.5 rounded font-mono">500 Exception FIXED</span>
+            </div>
+
+            <!-- Simulated Form Inputs -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-3">
+              <div class="bg-slate-950 p-2.5 rounded border border-slate-800">
+                <span class="text-slate-400 block mb-1">Target Scheme:</span>
+                <span class="font-semibold text-white">EDP Entrepreneurship</span>
+              </div>
+              <div class="bg-slate-950 p-2.5 rounded border border-slate-800">
+                <span class="text-slate-400 block mb-1">Applicant Community:</span>
+                <span class="font-semibold text-amber-300">General / OC (Non-SC/ST)</span>
+              </div>
+              <div class="bg-slate-950 p-2.5 rounded border border-slate-800">
+                <span class="text-slate-400 block mb-1">Applicant Age:</span>
+                <span class="font-semibold text-white">48 Years (Limit: 45)</span>
+              </div>
+            </div>
+
+            <!-- Rejection Modal Trigger Simulation -->
+            <div class="bg-red-950/40 border-2 border-red-600/80 rounded-xl p-4 text-xs text-red-200 shadow-2xl relative">
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-red-600 flex items-center justify-center font-bold text-white text-base shrink-0">
+                  ✕
+                </div>
+                <div>
+                  <h4 class="font-bold text-white text-sm">Application Not Eligible</h4>
+                  <p class="text-red-300 mt-1">
+                    Based on the preliminary details provided, your profile does not meet the mandatory criteria for this specific scheme:
+                  </p>
+                  <ul class="list-disc list-inside mt-2 space-y-1 text-red-200">
+                    <li><strong>Community Criteria:</strong> This scheme is reserved for SC / ST applicants.</li>
+                    <li><strong>Age Limit:</strong> Applicant age exceeds the maximum ceiling of 45 years.</li>
+                  </ul>
+                  <div class="mt-3 flex gap-2">
+                    <button class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-white rounded font-medium">Explore Other Schemes</button>
+                    <button class="px-3 py-1.5 bg-red-700 hover:bg-red-600 text-white rounded font-medium">Check Guidelines</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[11px] text-slate-400 mt-3 text-center">
+              Null reference bug on <code>master_schemeconfiguration</code> resolved. Form no longer crashes with 500 server error; accurately displays diagnostic modal.
+            </p>
+          </div>
+        `,
+        actions: [
+          { time: 2, cursor: { top: "35%", left: "50%" }, tooltip: "Submitting Test Profile", subtitle: "Applicant submits non-qualifying parameters on /Eligibility/Check." },
+          { time: 6, cursor: { top: "60%", left: "50%" }, tooltip: "Triggering Not Eligible Modal", subtitle: "Engine evaluates rules without 500 error; cleanly launches the 'Not Eligible' dialog." },
+          { time: 12, cursor: { top: "75%", left: "30%" }, tooltip: "Guiding Applicant", subtitle: "Applicant is shown specific failure reasons and options to explore qualifying schemes." }
+        ]
+      },
+      {
+        id: 4,
+        title: "Chapter 5: Application Submission & 'PIXOUS-' Prefix Generation",
+        url: "https://portal.pixous.org/Application/Submit",
+        role: "APPLICANT",
+        duration: 16,
+        render: () => `
+          <div class="w-full max-w-4xl bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-xl fade-enter">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+              <h3 class="text-sm font-bold text-sky-400 flex items-center gap-2">
+                <span>📝</span> Application Form Submission & Prefix Configuration
+              </h3>
+              <span class="text-xs font-mono text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">BAL/EDPBAL.cs: masterdetails.Prefix = "Pixous"</span>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div class="p-2 bg-slate-900 rounded border border-slate-800">
+                  <span class="text-[10px] text-slate-400 block">Applicant Name</span>
+                  <span class="font-bold text-white">Senthil Kumar R</span>
+                </div>
+                <div class="p-2 bg-slate-900 rounded border border-slate-800">
+                  <span class="text-[10px] text-slate-400 block">Mobile No</span>
+                  <span class="font-bold text-white">9876543210</span>
+                </div>
+                <div class="p-2 bg-slate-900 rounded border border-slate-800">
+                  <span class="text-[10px] text-slate-400 block">District</span>
+                  <span class="font-bold text-white">Madurai</span>
+                </div>
+                <div class="p-2 bg-slate-900 rounded border border-slate-800">
+                  <span class="text-[10px] text-slate-400 block">Scheme Type</span>
+                  <span class="font-bold text-sky-400">EDP Unit</span>
+                </div>
+              </div>
+
+              <!-- Generated Number Banner -->
+              <div class="p-3 bg-sky-950/50 border border-sky-500/60 rounded-lg flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] text-sky-300 font-semibold uppercase tracking-wider block">Generated Application Number</span>
+                  <span class="text-lg font-bold font-mono text-emerald-400 tracking-wide">PIXOUS-2026-00042</span>
+                </div>
+                <div class="flex gap-2">
+                  <span class="px-2.5 py-1 bg-emerald-900/60 text-emerald-300 rounded text-[11px] border border-emerald-700">Database Synced</span>
+                  <span class="px-2.5 py-1 bg-sky-900/60 text-sky-200 rounded text-[11px] border border-sky-700">SMS Dispatched</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3 p-3 bg-slate-950/70 border border-slate-800 rounded-lg text-xs flex items-center justify-between">
+              <span class="text-slate-300">All legacy references to <code>TAHDCO-</code> successfully migrated to <code>PIXOUS-</code> across all active tables.</span>
+              <button class="px-3 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded font-medium">Download Acknowledgement PDF</button>
+            </div>
+          </div>
+        `,
+        actions: [
+          { time: 2, cursor: { top: "40%", left: "40%" }, tooltip: "Verifying Prefix Setup", subtitle: "EDPBAL.cs assigns masterdetails.Prefix = 'PIXOUS' during transaction commit." },
+          { time: 7, cursor: { top: "60%", left: "45%" }, tooltip: "Generating Application ID", subtitle: "System issues new unique serial PIXOUS-2026-00042 to applicant." },
+          { time: 11, cursor: { top: "80%", left: "80%" }, tooltip: "Generating PDF Slip", subtitle: "Applicant downloads official acknowledgement slip branded with Pixous credentials." }
+        ]
+      },
+      {
+        id: 5,
+        title: "Chapter 6: Multi-Tier Approval Workflow (SO → DM → Bank)",
+        url: "https://portal.pixous.org/Workflow/ApprovalQueue",
+        role: "DISTRICT_MANAGER",
+        duration: 18,
+        render: () => `
+          <div class="w-full max-w-4xl bg-slate-900/90 border border-slate-800 rounded-xl p-5 shadow-xl fade-enter">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+              <h3 class="text-sm font-bold text-sky-400 flex items-center gap-2">
+                <span>🔄</span> Multi-Tier Persona Approval & Sanction Flow
+              </h3>
+              <span class="text-xs text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">Status: RECOMMENDED (Forwarded to Bank)</span>
+            </div>
+
+            <!-- Pipeline Steps -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-3">
+              
+              <!-- Tier 1 -->
+              <div class="bg-slate-950 p-3 rounded-lg border border-emerald-800/60 relative">
+                <span class="text-[10px] text-emerald-400 font-bold block mb-1">TIER 1: SCRUTINY OFFICER</span>
+                <span class="text-xs font-semibold text-white">Document Verification</span>
+                <p class="text-[11px] text-slate-400 mt-1">Aadhaar & community certificates verified.</p>
+                <span class="mt-2 inline-block text-[10px] text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded">✓ APPROVED</span>
+              </div>
+
+              <!-- Tier 2 -->
+              <div class="bg-slate-950 p-3 rounded-lg border border-sky-500 relative shadow-lg shadow-sky-950/40">
+                <span class="text-[10px] text-sky-400 font-bold block mb-1">TIER 2: DISTRICT MANAGER</span>
+                <span class="text-xs font-semibold text-white">Bank Recommendation</span>
+                <p class="text-[11px] text-slate-400 mt-1">Assigned to SBI Madurai Main Branch.</p>
+                <span class="mt-2 inline-block text-[10px] text-sky-300 bg-sky-950 px-2 py-0.5 rounded">● ACTIVE QUEUE</span>
+              </div>
+
+              <!-- Tier 3 -->
+              <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 relative">
+                <span class="text-[10px] text-slate-400 font-bold block mb-1">TIER 3: BANK MANAGER</span>
+                <span class="text-xs font-semibold text-slate-300">Loan Sanction & Disbursal</span>
+                <p class="text-[11px] text-slate-400 mt-1">Subsidy allocation & credit disbursement.</p>
+                <span class="mt-2 inline-block text-[10px] text-slate-400 bg-slate-900 px-2 py-0.5 rounded">PENDING SANCTION</span>
+              </div>
+
+            </div>
+
+            <!-- Action Controls in DM Queue -->
+            <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="text-slate-400">Target Bank:</span>
+                <span class="font-bold text-white bg-slate-900 px-2 py-1 rounded border border-slate-700">State Bank of India (SBIN0000874)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button class="px-3 py-1.5 bg-red-950/80 hover:bg-red-800 text-red-300 border border-red-800 rounded font-medium">Reject / Query</button>
+                <button class="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded font-bold shadow-lg shadow-emerald-700/30">Recommend & Forward to Bank</button>
+              </div>
+            </div>
+          </div>
+        `,
+        actions: [
+          { time: 2, cursor: { top: "40%", left: "20%" }, tooltip: "Scrutiny Officer Review", subtitle: "Tier 1: Scrutiny Officer verifies uploaded certificates and marks application verified." },
+          { time: 7, cursor: { top: "40%", left: "50%" }, tooltip: "District Manager Approval", subtitle: "Tier 2: District Manager selects branch and forwards case for bank loan appraisal." },
+          { time: 12, cursor: { top: "78%", left: "85%" }, tooltip: "Clicking Forward to Bank", subtitle: "Application advances to Bank Manager queue; status and audit logs update immediately." }
+        ]
+      }
+    ];
+
+    let currentChapterIndex = 0;
+    let isPlaying = true;
+    let playbackSpeed = 1.0;
+    let sceneTimer = null;
+    let sceneSeconds = 0;
+
+    function renderCurrentChapter() {
+      const chap = chapters[currentChapterIndex];
+      document.getElementById('currentChapterTitle').innerText = chap.title;
+      document.getElementById('simulatedUrl').innerText = "🔒 " + chap.url;
+      document.getElementById('simulatedUserRole').innerText = chap.role;
+      document.getElementById('sceneContent').innerHTML = chap.render();
+
+      // Update button highlights
+      document.querySelectorAll('.chap-btn').forEach((btn, idx) => {
+        if (idx === currentChapterIndex) {
+          btn.className = "chap-btn px-2.5 py-1 rounded-md text-xs font-medium border border-sky-500/40 bg-sky-500/10 text-sky-300";
+        } else {
+          btn.className = "chap-btn px-2.5 py-1 rounded-md text-xs font-medium border border-slate-800 hover:border-slate-700 bg-slate-900 text-slate-400";
+        }
+      });
+    }
+
+    function updateTick() {
+      if (!isPlaying) return;
+
+      const chap = chapters[currentChapterIndex];
+      sceneSeconds += 1 * playbackSpeed;
+
+      // Calculate total elapsed progress across all chapters
+      let totalElapsed = 0;
+      let totalDuration = 0;
+      chapters.forEach((c, idx) => {
+        totalDuration += c.duration;
+        if (idx < currentChapterIndex) {
+          totalElapsed += c.duration;
+        } else if (idx === currentChapterIndex) {
+          totalElapsed += Math.min(sceneSeconds, c.duration);
+        }
+      });
+
+      const pct = (totalElapsed / totalDuration) * 100;
+      document.getElementById('scrubberProgress').style.width = pct + "%";
+
+      const min = Math.floor(totalElapsed / 60);
+      const sec = Math.floor(totalElapsed % 60);
+      const totMin = Math.floor(totalDuration / 60);
+      const totSec = Math.floor(totalDuration % 60);
+      document.getElementById('timestampDisplay').innerText = 
+        `${String(min).padStart(2,'0')}:${String(sec).padStart(2,'0')} / ${String(totMin).padStart(2,'0')}:${String(totSec).padStart(2,'0')}`;
+
+      // Check actions in current chapter
+      if (chap.actions) {
+        chap.actions.forEach(act => {
+          if (Math.abs(sceneSeconds - act.time) < 1.0 * playbackSpeed) {
+            triggerCursorMove(act.cursor.top, act.cursor.left, act.tooltip);
+            document.getElementById('subtitlesText').innerText = act.subtitle;
+          }
+        });
+      }
+
+      // Auto advance to next chapter
+      if (sceneSeconds >= chap.duration) {
+        if (currentChapterIndex < chapters.length - 1) {
+          nextChapter();
+        } else {
+          // Finished loop
+          sceneSeconds = 0;
+          currentChapterIndex = 0;
+          renderCurrentChapter();
+        }
+      }
+    }
+
+    function triggerCursorMove(top, left, tooltip) {
+      const cursor = document.getElementById('simCursor');
+      const tip = document.getElementById('cursorTooltip');
+      cursor.style.top = top;
+      cursor.style.left = left;
+      tip.innerText = tooltip;
+      tip.classList.remove('hidden');
+
+      setTimeout(() => {
+        tip.classList.add('hidden');
+      }, 2500);
+    }
+
+    function togglePlay() {
+      isPlaying = !isPlaying;
+      document.getElementById('playIcon').innerText = isPlaying ? "⏸" : "▶";
+      document.getElementById('playLabel').innerText = isPlaying ? "Pause" : "Play";
+    }
+
+    function jumpToChapter(index) {
+      currentChapterIndex = index;
+      sceneSeconds = 0;
+      renderCurrentChapter();
+    }
+
+    function nextChapter() {
+      if (currentChapterIndex < chapters.length - 1) {
+        currentChapterIndex++;
+      } else {
+        currentChapterIndex = 0;
+      }
+      sceneSeconds = 0;
+      renderCurrentChapter();
+    }
+
+    function prevChapter() {
+      if (currentChapterIndex > 0) {
+        currentChapterIndex--;
+      } else {
+        currentChapterIndex = chapters.length - 1;
+      }
+      sceneSeconds = 0;
+      renderCurrentChapter();
+    }
+
+    function restartDemo() {
+      currentChapterIndex = 0;
+      sceneSeconds = 0;
+      renderCurrentChapter();
+    }
+
+    function changeSpeed(val) {
+      playbackSpeed = parseFloat(val);
+    }
+
+    function seekByBar(e) {
+      const track = document.getElementById('scrubberTrack');
+      const rect = track.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = Math.max(0, Math.min(1, clickX / rect.width));
+
+      let totalDuration = chapters.reduce((acc, c) => acc + c.duration, 0);
+      let targetTime = pct * totalDuration;
+
+      let accumulated = 0;
+      for (let i = 0; i < chapters.length; i++) {
+        if (targetTime <= accumulated + chapters[i].duration) {
+          currentChapterIndex = i;
+          sceneSeconds = targetTime - accumulated;
+          renderCurrentChapter();
+          break;
+        }
+        accumulated += chapters[i].duration;
+      }
+    }
+
+    function toggleFullscreen() {
+      const container = document.getElementById('playerContainer');
+      if (!document.fullscreenElement) {
+        container.requestFullscreen().catch(err => alert("Fullscreen error: " + err.message));
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // Initialize player on page load
+    renderCurrentChapter();
+    setInterval(updateTick, 1000);
+  </script>
+</body>
+</html>

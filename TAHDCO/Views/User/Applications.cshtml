@@ -1,0 +1,157 @@
+﻿@model SchemeCountFilterModel
+
+@{
+    ViewData["Title"] = "Applications";
+}
+
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Applications</h1>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+
+            <div class="row">
+                <div class="col-md-4 col-lg-4 col-sm-12">
+                    <div class="row">
+                        <div class="col-md-6 col-lg-6 col-sm-12">
+                            @Html.DropDownList("Year", Model.YearList, new { @class = "form-select mb-3" , autocomplete ="off"})
+                        </div>
+                        <div class="col-md-6 col-lg-6 col-sm-12">
+                            <select class="form-select mb-3" id="IsExpiredInputId">
+                                <option value="0">Active</option>
+                                <option value="1">Expired</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-lg-3 col-sm-12">
+                    @Html.DropDownList("Scheme", Model.SchemeList, new { @class = "form-select mb-3" , autocomplete ="off"})
+                </div>
+                <div class="col-md-2 col-lg-2 col-sm-12">
+                    @Html.DropDownList("District", Model.DistrictList, new { @class = "form-select mb-3" , autocomplete ="off"})
+                </div>
+                <div class="col-md-3 col-lg-3 col-sm-12">
+                    @Html.DropDownList("Status", Model.StatusList, new { @class = "form-select mb-3" , autocomplete ="off"})
+                </div>
+            </div>
+
+            <br />
+            <br />
+
+            <div class="row">
+                <div class="col-md-12" id="ApplicationListBox" style="overflow-x: scroll;"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        LoadCount();
+
+        $("#Year").change(function () {
+            LoadCount();
+        });
+
+        $("#Scheme").change(function () {
+            LoadCount();
+            LoadSchemeStatusList();
+        });
+
+        $("#District").change(function () {
+            LoadCount();
+        });
+
+        $("#Status").change(function () {
+            LoadCount();
+        });
+
+        $("#IsExpiredInputId").change(function () {
+            LoadCount();
+        });
+
+    });
+
+    function LoadCount() {
+
+        var District = Number($("#District").val());
+        var Scheme = Number($("#Scheme").val());
+        var Year = $("#Year").val();
+        var Status = Number($("#Status").val());
+        var IsExpired = Number($("#IsExpiredInputId").val()) == 1;
+
+        $.ajax({
+            type: 'GET',
+            url: '@Url.Action("LoadApplicationList", "User")',
+            datatype: 'JSON',
+            //async: false,
+            data: {
+                SchemeId: Scheme,
+                DistrictId: District,
+                Year: Year,
+                Status: Status,
+                IsExpired: IsExpired
+            },
+            success: function (data) {
+
+                $('#ApplicationListBox').empty();
+                $("#ApplicationListBox").html(data);
+
+            },
+            error: function (data) {
+                alert("Something went wrong");
+                HideLoader();
+            }
+
+        });
+    }
+
+    function LoadSchemeStatusList() {
+
+        var Scheme = Number($("#Scheme").val());
+
+        $.ajax({
+            type: 'GET',
+            url: '@Url.Action("GetStatusSelectListByScheme", "User")',
+            datatype: 'JSON',
+            data: {
+                schemeId: Scheme
+            },
+            success: function (data) {
+
+                $('#Status').html("");
+
+                var optionString = "";
+
+                for (let i = 0; i < data.length; i++) {
+                    if (data[i].value != "" && data[i].value != null) {
+                        optionString += "<option value='" + data[i].value + "'>" + data[i].text + "</option>";
+                    }
+                }
+                $('#Status').html(optionString);
+
+            },
+            error: function (data) {
+                alert("Something went wrong");
+                HideLoader();
+            }
+
+        });
+
+    }
+</script>
+

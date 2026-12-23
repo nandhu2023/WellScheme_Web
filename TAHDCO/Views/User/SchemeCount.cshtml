@@ -1,0 +1,80 @@
+﻿@model SchemeRecordCountModel
+
+@{
+    Layout = null;
+
+    // int totalCount = 0;
+
+    // foreach (RecordCount item in Model.RecordCount)
+    // {
+    //     totalCount += item.Count;
+    // }
+}
+
+<style>
+    .CountBox {
+        border-style: solid;
+        border-color: #06568e;
+        border-width: 0px 10px 10px 10px;
+        margin-bottom: 30px;
+        border-radius: 5px;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        transition: 0.3s;
+    }
+
+        .CountBox:hover {
+            box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2);
+            box-shadow: 0 4px 10px 0 rgb(0 0 0 / 20%), 0 4px 20px 0 rgb(0 0 0 / 19%);
+        }
+
+        .CountBox > .Status {
+            padding: 15px 0px;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            background-color: #06568e;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+
+        .CountBox > .Count {
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 30px;
+        }
+
+    .total_count_cls{
+        margin-bottom: 20px;
+        text-align: right;
+        padding-right: 50px;
+    }
+</style>
+
+@if (Model != null && Model.RecordCount?.Count > 0)
+{
+    @* <h1 class="total_count_cls">@totalCount</h1>  *@
+
+    <div class="row">
+        @foreach (var item in Model.RecordCount)
+        {
+            string statusIdString = Utils.StringFunctions.EncodeText(item.StatusId.ToString() + "~" + Model.SchemeId + "~" + Model.Year + "~" + Model.DistrictId);
+
+            <div class="col-md-4">
+                <a asp-action="Applications" asp-controller="User" asp-route-q="@statusIdString" style="color:black;text-decoration:none;">
+                    <div class="CountBox">
+                        <div class="Status">
+                            @item.Status
+                        </div>
+                        <div class="Count">
+                            @item.Count
+                        </div>
+                    </div>
+                </a>
+            </div>
+        }
+    </div>
+}
+
+

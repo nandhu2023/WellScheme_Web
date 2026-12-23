@@ -1,0 +1,52 @@
+﻿@model List<LoanOverallPlanTableModel>
+
+@{
+    Layout = null;
+    List<int> SchemIdList = Model.Select(x => x.SchemeId).Distinct().ToList();
+}
+
+@if (Model.Count() > 0)
+{
+    <div>
+        <br>
+        <h2 style="text-align:center;">Loan Informations</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th style="text-align:center;">Scheme</th>
+                    <th>Unit Cost</th>
+                    <th style="text-align:center;">Max Loan Avail %</th>
+                    <th>Max Loan Avail Amount</th>
+                    <th style="text-align:center;">Interest %</th>
+                    <th>Payment Interval</th>
+                    <th style="text-align:center;">Repayment Months</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (int SchemeId in SchemIdList)
+                {
+                    int SId = 0;
+                    List<LoanOverallPlanTableModel> subList = Model.Where(x => x.SchemeId == SchemeId).ToList();
+                    foreach (LoanOverallPlanTableModel subItem in subList)
+                    {
+                        <tr>
+                            @if (SId == 0)
+                            {
+                                <td rowspan="@subList.Count()" style="vertical-align:middle;text-align:left;">@subItem.SchemeName / @subItem.SchemeName_Ta</td>
+                            }
+                            <td>@subItem.LoanAmountRangeFrom - @subItem.LoanAmountRangeTo</td>
+                            <td style="text-align:center;">@subItem.LoanMaxApprovalPercentage</td>
+                            <td>@subItem.LoanMaxAmount.ToString("0.00")</td>
+                            <td style="text-align:center;">@subItem.LoanInterestBeneficiary</td>
+                            <td>@subItem.PaymentInterval</td>
+                            <td style="text-align:center;">@subItem.LoanMaxDuration</td>
+                        </tr>
+
+                        SId = 1;
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+}
+

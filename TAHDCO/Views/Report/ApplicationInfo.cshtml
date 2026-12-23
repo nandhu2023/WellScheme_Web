@@ -1,0 +1,388 @@
+﻿@model ReportModel
+
+@{
+    Layout = null;
+}
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header">
+            Application info
+        </h4>
+        <p style="text-align: end;">(<b>Note</b>: Search will be applicable for the Scheme Name, Application Id, First Name, Last Name, Mobile, Alternate mobile columns <b>Only</b>)</p>
+        <p style="text-align: center;"><span class="exportpr" id="procssdexport" style="display:none"> Export is processing...</span></p>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped" id="app_infoTable">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Scheme Code</th>
+                        <th>Scheme Name</th>
+                        <th>Application Id</th>
+                        <th>Application Status</th>
+                        <th>Submitted Date</th>
+                        <th>Approved Date</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Father Name</th>
+                        <th>Mobile</th>
+                        <th>Alternate mobile</th>
+                        <th>Makkaludan Mudhalvar</th>
+
+                        <th>Email Id</th>
+                        <th>Religion</th>
+                        <th>Community</th>
+                        <th>Caste</th>
+                        <th>Gender</th>
+                        <th>Scheme Applied District</th>
+                        <th>Date of Birth</th>
+                        <th>Age</th>
+                        <th>Education Qualification</th>
+                        <th>Education Qualification Major</th>
+
+                        <th>Applicant is a member in other Dept.?</th>
+                        <th>Other Department Name</th>
+                        <th>Applicant is differently abled Details</th>
+                        <th>Past Assistance from @BrandContext.ShortName ?</th>
+                        <th>Past @BrandContext.ShortName Assistance Ref.No</th>
+                        <th>Address Street 1</th>
+                        <th>Address Street 2</th>
+                        <th>Address Village / City</th>
+                        <th>Address District</th>
+                        <th>Address Taluk</th>
+
+                        <th>Address Pincode</th>
+                        <th>Location</th>
+                        <th>Village Panchayat Name</th>
+                        <th>Ward</th>
+                        <th>Assembley Constitution</th>
+                        <th>Corporation</th>
+                        <th>Aadhaar Number</th>
+                        <th>Family card Number</th>
+                        <th>Voter Id</th>
+
+                        <th>Applicant Occupation</th>
+                        <th>Family Annual Income (Rs.)</th>
+                        <th>Domain Name</th>
+                        <th>Subdomain Name</th>
+                        <th>Subdomain Others</th>
+                        <th>Trade/Activity</th>
+                        <th>Trade/Activity Others</th>
+                        <th>Trade Address Village / City</th>
+
+                        <th>Trade Address Taluk</th>
+                        <th>Land Details</th>
+                        <th>Land Classification</th>
+                        <th>Land Suvery No</th>
+                        <th>Area in Cents</th>
+
+                        <th>Land Seller Name</th>
+                        <th>Land Seller Address Street 1</th>
+                        <th>Land Seller Address Street 2</th>
+                        <th>Land Seller Address Village / City</th>
+                        <th>Land Seller Address District</th>
+                        <th>Land Seller Address Taluk</th>
+                        <th>Land Seller Address Pincode</th>
+                        <th>Land Patta No</th>
+                        <th>Land has well or Bore well ?</th>
+                        <th>EB Registeration No</th>
+                        <th>EB Registeration Office</th>
+                        <th>EB Registeration Waiting list No.</th>
+
+                        <th>EB Registeration Concerned EB Office</th>
+                        <th>EB Load Applied (SHP)</th>
+                        <th>Name of the village  EB Connection Required</th>
+                        <th> SHG Name</th>
+                        <th> SHG No of members</th>
+                        <th> SHG Certification of Grading-Grade / Marks</th>
+                        <th> SHG Date of issue (Grading)</th>
+                        <th> SHG Bank account Number</th>
+                        <th> SHG Bank account Open Date</th>
+                        <th> SHG Group has recommended for financial assistance?</th>
+                        <th> SHG Activity for financial assistance</th>
+
+                        <th> SHG Profitability 1st year</th>
+                        <th> SHG Net Profit 1st year</th>
+                        <th> SHG Profitability 2nd year</th>
+                        <th> SHG Net Profit 2nd year</th>
+                        <th> SHG Profitability 3rd year</th>
+                        <th> SHG Net Profit 3rd year</th>
+                        <th> Form 3 Status</th>
+
+                        <th>Edu-Co-Applicant Relationship</th>
+                        <th>Edu-Co-Applicant First Name</th>
+                        <th>Edu-Co-Applicant Last Name</th>
+                        <th>Edu-Co-Applicant Father Name</th>
+                        <th>Edu-Co-Applicant Community</th>
+                        <th>Edu-Co-Applicant Caste</th>
+                        <th>Edu-Co-Applicant Mobile</th>
+                        <th>Edu-Co-Applicant Aadhaar No</th>
+                        <th>Edu-Co-Applicant Family Card No</th>
+                        <th>Edu-Security</th>
+                        <th>Edu-Govt Servent Sureity?</th>
+
+                        <th>Project Cost</th>
+                        <th>Cost of Fixed Assets (Rs.)</th>
+                        <th>Cost of Land,Building and Raw materials (Rs.)</th>
+                        <th>Cost of Machinery (Rs.)</th>
+                        <th>Miscellaneous Expenditure (Rs.)</th>
+                        <th>Working Capital (Rs.)</th>
+                        <th>Total (Rs.)</th>
+                        <th>Promoter's contribution (Rs.)</th>
+                        <th>@BrandContext.ShortName Subsidy (Rs.)</th>
+                        <th>Bank Loan / Others (Rs.)</th>
+
+                        <th>Total (Rs.)</th>
+                        <th>Name of the Bank</th>
+                        <th>Name of the Branch</th>
+                        <th>Bank Account Number</th>
+                        <th>Branch IFSC Code</th>
+                        <th>Quotation Amt (Rs.)</th>
+                        <th>Quotation Date</th>
+                        <th>Quotation Authority</th>
+
+                        <th>Quotation TIN No</th>
+                        <th>Margin Money loan</th>
+                        <th>Sale revenue</th>
+                        <th>Expenditure for year</th>
+                        <th>Skill requirement</th>
+                        <th>Raw Material requirment</th>
+                        <th>Power requirement</th>
+                        <th>Trained under NSKFDC Scheme</th>
+                        <th>Beneficiary Category</th>
+                        <th>MS Id</th>
+                        <th>Relation with Safai Karamachari/Manual Scavenger</th>
+                        <th>Previous NSKFDC Loan Details</th>
+                        <th>Previous NSKFDC Loan availed for</th>
+                        <th>Previous NSKFDC Loan Trade and year</th>
+                        <th>Previous NSKFDC Loan amount</th>
+                        <th>Name of the Organization applicant working</th>
+                        <th>Working Organization Address</th>
+                        <th>Prior experience in relevant field</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#procssdexport").hide();
+        var dq = @(Json.Serialize(Model));
+    var currentUserEmail = '@User.Identity.Name';
+    var isEDPUser = currentUserEmail.toLowerCase() === "tahdcoedp@gmail.com";
+        $('#app_infoTable').DataTable({
+            serverSide: true,
+            processing: true,
+            ordering: false,
+            "language": {
+                processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span> '
+            },
+            lengthMenu: [[10, 25, 50, 1000], [10, 25, 50, 1000]],
+            ajax: {
+                url: '/report/ApplicationInfo1',
+                type: "POST",
+                data: function (d) {
+                    // Add multiple parameters to the data object
+                    d.reportFilterModel = dq.reportFilter;
+                    // You can add more parameters as needed
+                }
+            },
+            dom: 'lBfrtip',
+            "buttons": [
+                {
+                    text: 'Export CSV',
+                    exportOptions: {
+            columns: isEDPUser ? ':visible' : ':not(:last)' // export visible columns, BankAccount included only for EDP
+        },
+                    action: function (e, dt, node, config) {
+
+                        $("#procssdexport").show();
+                        $.ajax({
+                            "url": "/report/ExportApplicationInfo",
+                            type: "POST",
+                            data: {
+                                reportFilterModel: dq.reportFilter,
+                                reportType: "APPLICATION_INFO",
+                                currentUserEmail: currentUserEmail
+                                // You can add more parameters as needed
+                            },
+                            xhrFields: {
+                                responseType: 'json'
+                            },
+                            "success": function (res, status, xhr) {
+                                $("#procssdexport").hide();
+                                $.notify("Report generation is Initiated", "success");
+                                //var blob = new Blob([res], { type: "application/octetstream" });
+                                //let fileName = "Export_ApplicationInfo_" + moment(new Date()).format("DDMMYYYYHHMMss") + ".xlsx"
+                                ////Check the Browser type and download the File.
+                                //var isIE = false || !!document.documentMode;
+                                //if (isIE) {
+                                //    window.navigator.msSaveBlob(blob, fileName);
+                                //} else {
+                                //    var url = window.URL || window.webkitURL;
+                                //    link = url.createObjectURL(blob);
+                                //    var a = document.createElement("a");
+                                //    a.setAttribute("download", fileName);
+                                //    a.setAttribute("href", link);
+                                //    document.body.appendChild(a);
+                                //    a.click();
+                                //    document.body.removeChild(a);
+                                //}
+                            },
+                            error: function (data) {
+                                $.notify("failed to downloaded!", "error");
+                            }
+                        });
+                    }
+                },],
+            columns: [
+                { data: 'serialNo' },
+                { data: 'schemeCode' },
+                { data: 'schemeName' },
+                { data: 'applicationNumber' },
+                { data: 'applicationStatus' },
+                { data: 'submittedDate' },
+                { data: 'approvedDate' },
+                { data: 'firstName' },
+                { data: 'lastName' },
+                { data: 'fathersName' },
+                { data: 'mobile' },
+                { data: 'alternateMobile' },
+                { data: 'makkaludanMudhalvar', visible: false },
+                { data: 'emailId' },
+                { data: 'religion' },
+                { data: 'community' },
+                { data: 'caste' },
+                { data: 'gender' },
+                { data: 'district' },
+                { data: 'dateOfBirth' },
+                { data: 'age' },
+                { data: 'educationalQualification' },
+                { data: 'educationalQualificationMajor' },
+                { data: 'iApplicantMember' },
+                { data: 'otherDepartmentName' },
+                { data: 'differentlyAbled' },
+                { data: 'pastAssistanceFromTahdco' },
+                { data: 'refnumber' },
+                { data: 'address1' },
+                { data: 'address2' },
+                { data: 'village' },
+                { data: 'district' },
+                { data: 'taluk' },
+                { data: 'pincode' },
+                { data: 'location' },
+                { data: 'villagePanchayat' },
+                { data: 'ward' },
+                { data: 'assemblyConsitution' },
+                { data: 'corporation' },
+                { data: 'aadharNumber' },
+                { data: 'familyCardNumber' },
+                { data: 'voterID' },
+                { data: 'applicantOccupation' },
+                { data: 'familyIncome' },
+                { data: 'domainName' },
+                { data: 'subDomainName' },
+                { data: 'subDomainOthers' },
+                { data: 'activity' },
+                { data: 'activityOthers' },
+                { data: 'tradeVillage' },
+                { data: 'tradeTaluk' },
+                { data: 'landDetails' },
+                { data: 'landClassification' },
+                { data: 'landSurveyNumber' },
+                { data: 'extend' },
+                { data: 'ownerName' },
+                { data: 'tradeAddress1' },
+                { data: 'tradeAddress2' },
+                { data: 'landVillage' },
+                { data: 'landDistrict' },
+                { data: 'landTaluk' },
+                { data: 'landPincode' },
+                { data: 'landPattaNumber' },
+                { data: 'wellOrBoreWell' },
+                { data: 'ebRegistrationNumber' },
+                { data: 'ebRegistrationOffice' },
+                { data: 'ebRegistrationWaitingListNumber' },
+                { data: 'ebRegistrationConcernedEBOffice' },
+                { data: 'ebLoadApplied' },
+                { data: 'nameOftheVillageEBConnctionReq' },
+                { data: 'sghName' },
+                { data: 'sghNoOfMembers' },
+                { data: 'sghCertification' },
+                { data: 'sghCertificationDateofIssue' },
+                { data: 'sghAccoountNumber' },
+                { data: 'sghAccoountOpenDate' },
+                { data: 'sghIsReccomendedforFinanceAssist' },
+                { data: 'sghActivityFinanceAssist' },
+                { data: 'shgProfitability1styear' },
+                { data: 'shgNetProfit1styear' },
+                { data: 'shgProfitability2styear' },
+                { data: 'shgNetProfit2styear' },
+                { data: 'shgProfitability3rdyear' },
+                { data: 'shgNetProfit3rdyear' },
+                { data: 'form3Status' },
+                { data: 'eduCoApplicant_Relationship' },
+                { data: 'eduCoApplicant_FirstName' },
+                { data: 'eduCoApplicant_LastName' },
+                { data: 'eduCoApplicant_FathersName' },
+                { data: 'eduCoApplicant_Community' },
+                { data: 'eduCoApplicant_Caste' },
+                { data: 'eduCoApplicant_Mobile' },
+                { data: 'eduCoApplicant_Aadhar' },
+                { data: 'eduCoApplicant_FamilyCardNo' },
+                { data: 'eduSecurity' },
+                { data: 'eduGovtServantSecurity' },
+                { data: 'projectCost' },
+                { data: 'costofFixedAssets' },
+                { data: 'costOfLAndBuilding' },
+                { data: 'costOfMachinery' },
+                { data: 'costOfMiscilleneous' },
+                { data: 'workingCapital' },
+                { data: 'total' },
+                { data: 'promotersContribution' },
+                { data: 'tahdcoSubsidy' },
+                { data: 'bankLoanOthers' },
+                { data: 'totalrs' },
+                { data: 'nameOftheBank' },
+                { data: 'nameOftheBranch' },
+                  {
+                    data: 'bankAccountNumber',
+                    visible: isEDPUser  // Default hidden
+                },
+                { data: 'branchIFSCCode' },
+                { data: 'quotationAmount' },
+                { data: 'quotationDate' },
+                { data: 'quotationAuthority' },
+                { data: 'quotation_TIN_No' },
+                { data: 'margin_Money_loan' },
+                { data: 'sale_revenue' },
+                { data: 'expenditure_for_year' },
+                { data: 'skill_requirement' },
+                { data: 'raw_Material_requirment' },
+                { data: 'power_requirement' },
+                { data: 'trained_under_NSKFDC_Scheme' },
+                { data: 'beneficiary_Category' },
+                { data: 'mS_Id' },
+                { data: 'relation_with_Safai_KaramachariManual_Scavenger' },
+                { data: 'previous_NSKFDC_Loan_Details' },
+                { data: 'previous_NSKFDC_Loan_availed_for_' },
+                { data: 'previous_NSKFDC_Loan_Trade_and_year' },
+                { data: 'previous_NSKFDC_Loan_amount' },
+                { data: 'name_of_the_Organization_applicant_working' },
+                { data: 'working_Organization_Address' },
+                { data: 'prior_experience_in_relevant_field' }
+            ],
+      initComplete: function(settings, json) {
+        // Check if user is tahdcoedp@gmail.com and show the column
+        if (json && json.isTahdcoEdpUser) {
+            var table = $('#app_infoTable').DataTable();
+            console.log("Making Bank Account column visible...");
+            table.column(109).visible(true); // <-- Use 109 not 83!
+            // OR, use column by name if you add 'name'
+            // table.column('bankAccountNumber:name').visible(true);
+        }
+    }
+        });
+    });
+</script>

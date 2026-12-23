@@ -1,0 +1,27 @@
+﻿@{
+    Layout = null;
+}
+
+<link href="~/css/theme/main.css" rel="stylesheet" />
+
+<style>
+    .GenericErrorPage {
+        background-image: url('../Images/bg.png');
+        height: 100vh;
+        width: 100vw;
+        text-align: center;
+        padding: 100px;
+    }
+
+    .errorCode {
+        font-size: 150px;
+    }
+</style>
+
+<div class="GenericErrorPage">
+    <div>
+        <p class="errorCode">@TempData["ErrorCode"]</p>
+        <p>Could not found the page you have searched. Please try again! Thanks</p>
+        <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Reload</a>
+    </div>
+</div>

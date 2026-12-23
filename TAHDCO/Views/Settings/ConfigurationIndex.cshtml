@@ -1,0 +1,355 @@
+﻿@model ConfigurationModel
+
+@{
+    ViewData["Title"] = "Configuration";
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Configuration</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+            <li>Configuration</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div>
+                <form class="configuration-form" data-ajax="true" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure" asp-action="ConfigurationIndex" asp-controller="Settings">
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.Id)
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.SchemeId)
+                                @Html.DropDownListFor(m => m.SchemeId, Model.SchemeList, new { @class = "form-control" , autocomplete ="off"})
+                                @Html.ValidationMessageFor(m => m.SchemeId,"", new { @class = "text-danger error_message_box"})
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.CategoryId)
+                                @Html.DropDownListFor(m => m.CategoryId, Model.CategoryList, new { @class = "form-control" , autocomplete ="off"})
+                                @Html.ValidationMessageFor(m => m.CategoryId,"", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-3 value-field">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.Value)
+                                @Html.TextBoxFor(m => m.Value, new { @class = "form-control" , autocomplete ="off"})
+                                @Html.ValidationMessageFor(m => m.Value,"", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <!-- Scheme Icons: image upload instead of the two Value boxes -->
+                        <div class="col-md-6" id="SchemeIconUploadContainer" style="display:none;">
+                            <div class="form-group">
+                                <label for="SchemeIconFile">Icon Image <span class="text-danger">*</span></label>
+                                <div class="d-flex align-items-center gap-3">
+                                    <input type="file" id="SchemeIconFile" class="form-control" accept=".png,.jpg,.jpeg,.gif,.webp,.svg" />
+                                    <img id="SchemeIconPreview" alt="" style="display:none;width:60px;height:60px;object-fit:contain;border:1px solid #dee2e6;border-radius:4px;padding:2px;" />
+                                </div>
+                                <small class="text-muted">PNG, JPG, GIF, WEBP or SVG, max 5MB. It will be available in Scheme Group &rarr; Icon.</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 value-field">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.Value_Ta)
+                                @Html.TextBoxFor(m => m.Value_Ta, new { @class = "form-control" , autocomplete ="off"})
+                                @Html.ValidationMessageFor(m => m.Value_Ta,"", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-3" id="CodeTextBoxContainer" style="display:none;">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.Code)
+                                @Html.TextBoxFor(m => m.Code, new { @class = "form-control" , autocomplete ="off"})
+                                @Html.ValidationMessageFor(m => m.Code,"", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-12" align="right">
+                            <br />
+                            <div class="form-group btn-container">
+                                <button type="submit" class="btn btn-success" id="SaveButton">Save</button>
+                                <button type="button" class="btn btn-success" id="UploadIconButton" style="display:none;">Upload</button>
+                                <button type="button" class="btn btn-secondary" id="ResetButon">Reset</button>
+                            </div>
+                            <br />
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div id="ConfigurationList"></div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#SchemeId").change(function () {
+            LoadCategoryList();
+            LoadList();
+            ToggleSchemeIconMode();
+        });
+
+        $("#CategoryId").change(function () {
+            LoadList();
+            LoadCategory();
+            ToggleSchemeIconMode();
+        });
+
+        $("#ResetButon").click(function () {
+            $("#Id").val(0);
+            $("#Value").val("");
+            $("#Value_Ta").val("");
+            $("#Code").val("");
+            $("#SchemeId").val("");
+            $("#CategoryId").val("");
+            $(".configuration-form").find(".field-validation-error").find("span").html("");
+            ClearSchemeIconFile();
+            ToggleSchemeIconMode();
+        });
+
+        $("#SchemeIconFile").change(function () {
+            var file = this.files && this.files[0];
+            if (file) {
+                $("#SchemeIconPreview").attr("src", URL.createObjectURL(file)).show();
+            } else {
+                $("#SchemeIconPreview").hide().attr("src", "");
+            }
+        });
+
+        $("#UploadIconButton").click(UploadSchemeIcon);
+
+    });
+
+    // ===== Scheme Icons (Configuration -> General -> Scheme Icons) =====
+    var SchemeIconCategoryId = '@(ViewBag.SchemeIconCategoryId ?? 0)';
+
+    function IsSchemeIconCategory() {
+        return SchemeIconCategoryId !== '0' && $("#CategoryId").val() === SchemeIconCategoryId;
+    }
+
+    function ToggleSchemeIconMode() {
+        var iconMode = IsSchemeIconCategory();
+        $(".value-field").toggle(!iconMode);
+        $("#SchemeIconUploadContainer").toggle(iconMode);
+        $("#SaveButton").toggle(!iconMode);
+        $("#UploadIconButton").toggle(iconMode);
+        if (iconMode) {
+            $("#CodeTextBoxContainer").hide();
+        }
+    }
+
+    function ClearSchemeIconFile() {
+        $("#SchemeIconFile").val("");
+        $("#SchemeIconPreview").hide().attr("src", "");
+    }
+
+    function UploadSchemeIcon() {
+        var file = $("#SchemeIconFile")[0].files[0];
+        if (!file) {
+            $.notify("Please select an image", "error");
+            return;
+        }
+        var data = new FormData();
+        data.append("file", file);
+        data.append("__RequestVerificationToken", $(".configuration-form input[name='__RequestVerificationToken']").val());
+
+        ShowLoader();
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("UploadSchemeIcon", "Settings")',
+            data: data,
+            processData: false,
+            contentType: false,
+            success: function (res) {
+                HideLoader();
+                if (res && res.success) {
+                    ClearSchemeIconFile();
+                    LoadList();
+                    $.notify("Uploaded Successfully (" + res.fileName + ")", "success");
+                } else {
+                    $.notify((res && res.message) || "Failed to upload, Please try again!", "error");
+                }
+            },
+            error: function () {
+                HideLoader();
+            }
+        });
+    }
+
+    function LoadCategoryList() {
+
+        var SchemeId = $("#SchemeId").val();
+
+        if (SchemeId != "" && SchemeId != null) {
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '@Url.Action("GetCategorySelectList", "Settings")',
+                data: { IsChild: false, IsGeneral: Number(SchemeId) == -2 ? true : false },
+                async: false,
+                traditional: true,
+                success: function (data) {
+
+                    $("#CategoryId").html("");
+                    var optionString = "";
+
+                    for (let i = 0; i < data.length; i++) {
+                        optionString += "<option value='" + data[i].value + "'>" + data[i].text + "</option>";
+                    }
+                    $("#CategoryId").html(optionString);
+                }
+            });
+        } else {
+            $("#CategoryId").html("");
+        }
+
+    }
+
+    function LoadList() {
+
+        var SchemeId = $("#SchemeId").val();
+        var CategoryId = $("#CategoryId").val();
+
+        if (SchemeId != "" && CategoryId != "") {
+
+            ShowLoader();
+
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '@Url.Action("ConfigurationList", "Settings")',
+                data: { CategoryId: CategoryId, SchemeId: SchemeId },
+                async: false,
+                traditional: true,
+                success: function (data) {
+
+                    $("#ConfigurationList").html("");
+                    $("#ConfigurationList").html(data);
+
+                    HideLoader();
+                }
+            });
+        } else {
+            $("#ConfigurationList").html("");
+        }
+    }
+
+    function LoadCategory() {
+
+        var CategoryId = $("#CategoryId").val();
+
+        if (CategoryId != "") {
+
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '@Url.Action("GetCategoryById", "Settings")',
+                data: { CategoryId: CategoryId },
+                async: false,
+                traditional: true,
+                success: function (data) {
+
+                    if (data.hasCode == true) {
+                        $("#CodeTextBoxContainer").show();
+                    }else{
+                        $("#CodeTextBoxContainer").hide();
+                    }
+
+                }
+            });
+        }
+    }
+
+    function LoadEdit(IdString) {
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetConfigurationById", "Settings")',
+            data: { IdString: IdString },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Id").val(data.id);
+                $("#Value").val(data.value);
+                $("#Value_Ta").val(data.value_Ta);
+                $("#Code").val(data.code);
+            }
+        });
+    }
+
+    function DeleteItem(IdString) {
+
+        $.confirm({
+            title: 'Delete!',
+            content: 'Are you sure want to delete this record!',
+            buttons: {
+                yes: {
+                    text: 'Yes',
+                    btnClass: 'btn-red',
+                    action: function () {
+                        $.ajax({
+                            type: 'GET',
+                            url: '@Url.Action("DeleteConfigurationById", "Settings")',
+                            datatype: 'JSON',
+                            data: { IdString: IdString },
+                            success: function (data) {
+                                if (data == 1) {
+                                    $.notify("Deleted succesfully", "success");
+                                    LoadList();
+                                } else if (typeof data === "string" && data.length > 1) {
+                                    // e.g. Scheme Icons: "This icon is used by scheme group: ..."
+                                    $.notify(data, "error");
+                                } else {
+                                    $.notify("Failed to delete, Please try again.", "error");
+                                    LoadList();
+                                }
+                            },
+                            error: function (data) { alert(data.responseText); }
+                        });
+                    }
+                },
+                no: {
+                    text: 'No',
+                    btnClass: 'btn-blue',
+                    action: function () {
+
+                    }
+                }
+            }
+        });
+    }
+
+    function success(e) {
+        if (e > 0) {
+
+            $("#Value").val("");
+            $("#Value_Ta").val("");
+            $("#Code").val("");
+            $("#Id").val(0);
+
+            LoadList();
+
+            $.notify("Saved Successfully", "success");
+        }
+        else {
+
+            $.notify("Failed to Save, Please try again!", "error");
+        }
+    }
+    function failure() {
+
+        $.notify("Something went wrong, Please try again!", "error");
+    }
+
+</script>

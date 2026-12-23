@@ -1,0 +1,49 @@
+﻿@model IEnumerable<DocumentConfigurationModel>
+
+@{
+    Layout = null;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Document Group</th>
+                <th>Document Category</th>
+                <th>IsRequired</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.ToList().Count() > 0)
+            {
+                int num = 1;
+
+                foreach (var item in Model)
+                {
+                    var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                    <tr>
+                        <td>@num</td>
+                        <td>@item.DocumentGroup</td>
+                        <td>@item.DocumentCategoryName</td>
+                        <td>@(item.IsRequired ? "YES" : "NO")</td>
+                        <td>
+                            <a href="javascript:void(0)" onclick="LoadEdit('@idString')"><span class="fa fa-pencil"></span></a>
+                            <a href="javascript:void(0)" onclick="DeleteItem('@idString')"><span class="fa fa-trash"></span></a>
+                        </td>
+                    </tr>
+
+                    num = num + 1;
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#table_Master_Configuration').DataTable();
+    });
+</script>

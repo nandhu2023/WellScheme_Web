@@ -1,0 +1,430 @@
+﻿@model ConfigHelpDocumentViewModel
+
+@{
+    ViewData["Title"] = "Help Document Configuration";
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+
+<script src="~/js/applicationscript.js"></script>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Help Document Configuration</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+            <li>Help Document Configuration</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div>
+                <form class="configuration-form" method="post" enctype="multipart/form-data" id="cform" data-ajax="true" data-ajax-method="post" data-ajax-success="success" data-ajax-begin="begin" data-ajax-failure="failure" asp-action="saveHelpDocument" asp-controller="Settings">
+                    @Html.AntiForgeryToken()
+                    @Html.Hidden("Id")
+                    @Html.Hidden("SavedFileName")
+                    @Html.Hidden("SavedLocation")
+                    @Html.Hidden("OriginalFileName")
+                    @Html.Hidden("DocTypeId")
+                    @Html.Hidden("DocType")
+
+                    <div class="row" style="margin-bottom: 40px;">
+                        <div class="offset-md-4 col-md-4 offset-md-4">
+                            <div class="form-group">
+                                <label for="DocType">Document for</label>
+                                @Html.DropDownList("DocMainType", Model.DocTypeSelectList ?? new List<SelectListItem>(), new { @class = "form-control" , autocomplete ="off"})
+                                <span class="text-danger error_message_box field-validation-valid DocMainTypeerror" data-valmsg-for="DocMainType" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4" id="schemeDiv">
+                            <div class="form-group">
+                                <label for="DocTypeIdScheme">Scheme List</label>
+                                @Html.DropDownList("DocTypeIdScheme", Model.SchemeSelectList?? new List<SelectListItem>(), new { @class = "form-control" , autocomplete ="off"})
+                                <span class="text-danger error_message_box field-validation-valid DocTypeIderror" data-valmsg-for="DocTypeIdScheme" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4" id="generalDiv">
+                            <div class="form-group">
+                                <label for="DocTypeIdGeneral">General List</label>
+                                @Html.DropDownList("DocTypeIdGeneral", Model.GeneralTypeList?? new List<SelectListItem>(), new { @class = "form-select" , autocomplete ="off"})
+                                <span class="text-danger error_message_box field-validation-valid DocTypeIdGeneralerror" data-valmsg-for="DocTypeIdGeneral" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4" id="roleDiv">
+                            <div class="form-group">
+                                <label for="DocTypeIdRole">Role List</label>
+                                @Html.DropDownList("DocTypeIdRole", Model.RoleSelectList?? new List<SelectListItem>(), new { @class = "form-select" , autocomplete ="off"})
+                                <span class="text-danger error_message_box field-validation-valid DocTypeIdRoleerror" data-valmsg-for="DocTypeIdRole" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="FileType">File Type</label>
+                                @Html.DropDownList("FileType", Model.FileTypeSelectList?? new List<SelectListItem>(), new { @class = "form-select" , autocomplete ="off"})
+                                <span class="text-danger error_message_box field-validation-valid FileTypeerror" data-valmsg-for="FileType" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label for="DocName">Document Name</label>
+                                @Html.TextBox("DocName","", new { @class = "form-control" , autocomplete ="off"})
+                                <span class="text-danger error_message_box field-validation-valid DocNameerror" data-valmsg-for="DocName" data-valmsg-replace="true"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <br />
+                            <div class="form-group">
+                                <label for="file">File (Size should be less than 50 MB)</label>
+                                <br>
+                                <input type="file" id="filedata" name="filedata" class="file-input vs-custom-file-input-quotation" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx, .mp4, .MOV, .WMV, .AVI, .AVCHD" />
+                                <span class="text-danger error_message_box field-validation-valid SavedFileNameerror"></span>
+                                <span class="filename"></span>
+                                <i onclick="removeFile()" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-12" align="right">
+                            <br />
+                            <div class="form-group btn-container">
+                                <button type="button" onclick="validateDoc()" class="btn btn-success">Save</button>
+                                <button type="button" class="btn btn-secondary" id="ResetButon">Reset</button>
+                                <a asp-action="Applications" asp-controller="User" class="btn btn-secondary" id="ResetButon">Back</a>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <br />
+            <div id="HelpDocumentConfigList"></div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    function success(e) {
+
+        HideLoader();
+
+        $("#DocName").val("");
+        $("#filedata").val("");
+        $("#SavedFileName").val("");
+        $("#SavedLocation").val("");
+        $("#OriginalFileName").val("");
+        $.notify("Saved Successfully", "success");
+        LoadList();
+        $(".filename").html("");
+        $(".removebtn").hide();
+        $("#filedata").show();
+    }
+    function failure() {
+
+        HideLoader();
+
+        $.notify("Something went wrong, Please try again!", "error");
+    }
+
+    function begin() {
+        ShowLoader();
+    }
+
+    function removeFile() {
+
+        $("#SavedFileName").val("");
+        $("#SavedLocation").val("");
+        $(".filename").html("");
+        $("#filedata").val("");
+        $("#OriginalFileName").val("");
+        $(".removebtn").hide();
+        $("#filedata").show();
+
+    }
+
+    function validateDoc() {
+        var valid = true;
+
+        var DocMainType = $("#DocMainType");
+        if (($("#DocMainType").val()) == "") {
+            valid = false;
+            $("#DocMainType").focus();
+            $(".DocMainTypeerror").html("Please enter Document Main Type");
+            DocMainType.change(function () {
+                $(".DocMainTypeerror").html("");
+            });
+        }
+
+        if ($("#DocMainType").val() == "GENERAL") {
+            var DocTypeIdGeneral = $("#DocTypeIdGeneral");
+            if ($("#DocTypeIdGeneral").val() == "") {
+                valid = false;
+                $("#DocTypeIdGeneral").focus();
+                $(".DocTypeIdGeneralerror").html("Please choose Type");
+                DocTypeIdGeneral.change(function () {
+                    $(".DocTypeIdGeneralerror").html("");
+                });
+            }
+        } else if ($("#DocMainType").val() == "SCHEME") {
+            var DocTypeIdScheme = $("#DocTypeIdScheme");
+            if ($("#DocTypeIdScheme").val() == "") {
+                valid = false;
+                $("#DocTypeIdScheme").focus();
+                $(".DocTypeIderror").html("Please choose Type");
+                DocTypeIdScheme.change(function () {
+                    $(".DocTypeIderror").html("");
+                });
+            }
+        } else if ($("#DocMainType").val() == "ROLE") {
+            var DocTypeIdRole = $("#DocTypeIdRole");
+            if ($("#DocTypeIdRole").val() == "") {
+                valid = false;
+                $("#DocTypeIdRole").focus();
+                $(".DocTypeIdRoleerror").html("Please choose Type");
+                DocTypeIdRole.change(function () {
+                    $(".DocTypeIdRoleerror").html("");
+                });
+            }
+        }
+        var FileType = $("#FileType");
+        if ($("#FileType").val() == "") {
+            valid = false;
+            $("#FileType").focus();
+            $(".FileTypeerror").html("Please enter File Type");
+            FileType.change(function () {
+                $(".FileTypeerror").html("");
+            });
+        }
+        var DocName = $("#DocName");
+        if ($("#DocName").val() == "") {
+            valid = false;
+            $("#DocName").focus();
+            $(".DocNameerror").html("Please enter Document Name");
+            DocName.change(function () {
+                $(".DocNameerror").html("");
+            });
+        }
+        $("#filedata").change(function () {
+            $(".SavedFileNameerror").html("");
+        });
+        if ($("#Id").val() == "0" || $("#Id").val() == "") {
+
+            var filedata = $("#filedata");
+            if ($("#filedata").val() == "" || !$("#filedata").val()) {
+                valid = false;
+                $("#filedata").focus();
+                $(".SavedFileNameerror").html("Please choose File");
+
+            }
+        } else {
+
+            var SavedFileName = $("#SavedFileName");
+            if ($("#SavedFileName").val() == "" && ($("#filedata").val() == "" || !$("#filedata").val())) {
+                valid = false;
+                $("#SavedFileName").focus();
+                $(".SavedFileNameerror").html("Please choose File");
+                SavedFileName.change(function () {
+                    $(".SavedFileNameerror").html("");
+                });
+            }
+        }
+        if (valid == false) {
+            return false;
+        } else {
+            $("#cform").submit();
+        }
+    }
+    $(document).ready(function () {
+
+        $(".removebtn").hide();
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+
+        $("#schemeDiv").hide();
+        $("#generalDiv").hide();
+        $("#roleDiv").hide();
+        $("#Id").val("0")
+        LoadList();
+
+        $("#DocMainType").change(function () {
+            $("#Id").val(0);
+            $("#SavedFileName").val(0);
+            $("#SavedLocation").val("");
+            $("#OriginalFileName").val("");
+
+            $("#DocTypeIdScheme").val("");
+            $("#DocTypeIdGeneral").val("");
+            $("#DocTypeIdRole").val("");
+            $("#FileType").val("");
+            $("#DocName").val("");
+            $(".vs-custom-file-input-quotation").val("");
+
+            if ($("#DocMainType").val() == "GENERAL") {
+                $("#generalDiv").show();
+                $("#schemeDiv").hide();
+                $("#roleDiv").hide();
+            } else if ($("#DocMainType").val() == "SCHEME") {
+                $("#generalDiv").hide();
+                $("#schemeDiv").show();
+                $("#roleDiv").hide();
+            } else if ($("#DocMainType").val() == "ROLE") {
+                $("#generalDiv").hide();
+                $("#schemeDiv").hide();
+                $("#roleDiv").show();
+            } else {
+                $("#generalDiv").hide();
+                $("#schemeDiv").hide();
+                $("#roleDiv").hide();
+            }
+        });
+
+        $("#ResetButon").click(function () {
+            $("#Id").val(0);
+            $("#DocMainType").val("");
+            $("#DocumentCategory").val("");
+            $(".error_message_box").html("");
+            $("#cform")[0].reset();
+            $(".filename").html("");
+            $(".removebtn").hide();
+            $("#filedata").show();
+            LoadList();
+        });
+
+        $("#DocTypeIdScheme, #DocTypeIdGeneral, #DocTypeIdRole").change(function () {
+
+            var docTypeId = $(this).val();
+            $("#DocTypeId").val(docTypeId);
+
+            var docType = $(this).find("option:selected").text();
+            $("#DocType").val(docType);
+        });
+        $("#filedata").change(function () {
+
+            var files = $("#filedata").get(0).files;
+            var totalSize = 0;
+            for (var i = 0; i < files.length; i++) {
+
+                $(".removebtn").show();
+            }
+        });
+
+        $("#DocMainType, #FileType, #DocTypeIdScheme, #DocTypeIdGeneral, #DocTypeIdRole").change(function () {
+            LoadList();
+        });
+
+    });
+
+    function LoadList() {
+
+        var DocMainType = $("#DocMainType").val();
+        var DocTypeId = $("#DocTypeId").val();
+        var FileType = $("#FileType").val();
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("HelpDocumentConfigList", "Settings")',
+            data: { docMainType: DocMainType, docTypeId: DocTypeId, fileType: FileType },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#HelpDocumentConfigList").html("");
+                $("#HelpDocumentConfigList").html(data);
+            }
+        });
+    }
+
+    function LoadEdit(IdString) {
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("HelpDocumentConfigbyId", "Settings")',
+            data: { id: IdString },
+            async: false,
+            traditional: true,
+            success: function (data) {
+                $("#Id").val(data.id);
+                $("#SavedFileName").val(data.savedFileName);
+                $("#OriginalFileName").val(data.originalFileName);
+                $(".filename").html(data.originalFileName);
+                $("#SavedLocation").val(data.SavedLocation);
+                $("#DocTypeId").val(data.docTypeId);
+                $("#DocType").val(data.docType);
+                $("#DocMainType").val(data.docMainType);
+                $("#DocName").val(data.docName);
+                $("#FileType").val(data.fileType);
+                $(".removebtn").show();
+                $("#filedata").hide();
+
+                if (data.docMainType == "GENERAL") {
+                    $("#generalDiv").show();
+                    $("#schemeDiv").hide();
+                    $("#roleDiv").hide();
+                    $("#DocTypeIdGeneral").val(data.docTypeId);
+                } else if (data.docMainType == "SCHEME") {
+                    $("#generalDiv").hide();
+                    $("#schemeDiv").show();
+                    $("#roleDiv").hide();
+                    $("#DocTypeIdScheme").val(data.docTypeId);
+                } else if (data.docMainType == "ROLE") {
+                    $("#DocTypeIdRole").val(data.docTypeId);
+                    $("#generalDiv").hide();
+                    $("#schemeDiv").hide();
+                    $("#roleDiv").show();
+                }
+            }
+        });
+    }
+    function Downloaditem(savedfileNAme, originalfileNAme) {
+        window.open("/Settings/DownloadHelpDocumentConfig?" + $.param({ savedfileNAme: savedfileNAme, originalfileNAme: originalfileNAme }));
+    }
+    function DeleteItem(IdString) {
+
+        $.confirm({
+            title: 'Delete!',
+            content: 'Are you sure want to delete this record!',
+            buttons: {
+                yes: {
+                    text: 'Yes',
+                    btnClass: 'btn-red',
+                    action: function () {
+                        $.ajax({
+                            type: 'GET',
+                            url: '@Url.Action("DeleteHelpDocumentConfig", "Settings")',
+                            datatype: 'JSON',
+                            data: { id: IdString },
+                            success: function (data) {
+                                if (data == 1) {
+                                    $.notify("Deleted succesfully", "success");
+                                    LoadList();
+                                } else {
+                                    $.notify("Failed to delete, Please try again.", "error");
+                                    LoadList();
+                                }
+                            },
+                            error: function (data) { alert(data.responseText); }
+                        });
+                    }
+                },
+                no: {
+                    text: 'No',
+                    btnClass: 'btn-blue',
+                    action: function () {
+
+                    }
+                }
+            }
+        });
+    }
+</script>

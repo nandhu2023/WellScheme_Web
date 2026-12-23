@@ -1,0 +1,121 @@
+﻿@model List<SchemeViewModel>
+
+@{
+    Layout = null;
+    string SearchType = ViewBag.SearchType;
+    List<string> NSFDC_schemes = new List<string> { "NSFDC-TL", "NSFDC-MCF", "NSFDC-MSY", "NSFDC-MAY", "NSFDC-LVY", "NSFDC-GBS", "NSFDC-SUY", "NSFDC-ELS" };
+    bool IsEduScheme = Model?.Where(x => x.SchemeCode == "NSES")?.ToList()?.Count() > 0;
+}
+
+
+<table class="table table-bordered table-hover table-striped" id="example_table">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Id</th>
+            <th>Scheme</th>
+            <th>Status</th>
+            <th style="width: 115px;">Date</th>
+            <th>Name</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model?.ToList().Count() > 0)
+        {
+            int num = 1;
+
+            foreach (var item in Model)
+            {
+                var qString_for_view = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.RecordNumber + "~" + "True" + "~" + "True" + "~" + "False");
+                var qLoanString_for_view = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.LoanId + "~" + "True" + "~" + "True" + "~" + "False");
+                var qString_for_edit = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.RecordNumber + "~" + "False" + "~" + "True" + "~" + "False");
+
+                var masterId = Utils.StringFunctions.EncodeText(item.RecordId.ToString());
+                var q3text = Utils.StringFunctions.EncodeText("PARENT");
+
+                <tr>
+                    <td>@num</td>
+                    <td>
+                        <a asp-controller="EDP" asp-action="Index" asp-route-q="@qString_for_view" onclick="OptionClick()" style="color:blue;">
+                            @item.RecordNumber
+                        </a>
+                    </td>
+                    <td>@item.Scheme</td>
+                    <td>
+                        @if (item.IsExpired == true)
+                        {
+                            <span style="color:red;">Expired</span>
+                        }
+                        else
+                        {
+                            <span>@item.Status</span>
+                        }
+                    </td>
+                    <td>@item.Date.ToString("dd-MM-yyyy")</td>
+                    <td>@item.FirstName @item.LastName</td>
+                    <td style="text-align:center;">
+
+                        @if (item.IsExpired == false)
+                        {
+                            if (SearchType == "Load" || SearchType == "TrackYourStatus")
+                            {
+
+                                <a asp-controller="EDP" asp-action="Index" asp-route-q="@qString_for_view" onclick="OptionClick()"><span class="fa fa-eye"></span></a>
+                                @if (item.LoanId > 0)
+                                {
+                                    <a asp-controller="Loan" asp-action="Payment" asp-route-q="@qLoanString_for_view" onclick="OptionClick()"><button class="btn btn-primary">Pay</button></a>
+                                }
+                                @if (item.StatusCode?.ToLower() == "saved")
+                                {
+                                    <a asp-controller="EDP" asp-action="Index" asp-route-q="@qString_for_edit" onclick="OptionClick()"><span class="fa fa-pencil"></span></a>
+                                }
+                            }
+                            else if (SearchType == "UploadUC")
+                            {
+                                <a asp-controller="Applicant" asp-action="UploadUC" asp-route-q="@masterId" onclick="OptionClick()"><span class="fa fa-upload"></span></a>
+                            }
+                            else if (SearchType == "RequestMoney" && item.ParentId == 0)
+                            {
+                                <a asp-controller="EDP" asp-action="Index" asp-route-q="@qString_for_edit" asp-route-q3="@q3text" onclick="OptionClick()"><span class="fa fa-paper-plane"></span></a>
+                            }
+                            if(item.StatusCode?.ToLower() != "saved")
+                            {
+
+                                <a asp-controller="EDP" title="Print" target="_blank" asp-action="Index" asp-route-q="@qString_for_view" asp-route-IsPrint="1" style="margin-left:10px;"><span class="fa fa-print" style="color:#4d4c4e;"></span></a>
+                            }
+                        }
+                        else
+                        {
+                            <a asp-controller="EDP" asp-action="Index" asp-route-q="@qString_for_view" onclick="OptionClick()"><span class="fa fa-eye"></span></a>
+                            
+                        }
+                    </td>
+                </tr>
+
+                num = num + 1;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="7">No Application Records</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<script>
+    $(document).ready(function(){
+
+        var IsEduScheme = '@IsEduScheme';
+
+        if (IsEduScheme == "True") {
+             $(".EDU_Scheme_Btn").show();
+        }else{
+            $(".EDU_Scheme_Btn").hide();
+        }
+    });
+</script>
+
+

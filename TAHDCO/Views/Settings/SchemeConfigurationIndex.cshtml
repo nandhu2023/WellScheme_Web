@@ -1,0 +1,74 @@
+﻿@model SchemeConfigurationModel
+
+@{
+    ViewData["Title"] = "Scheme Configuration";
+}
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Scheme Configuration</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+            <li>Scheme Configuration</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div>
+                <div class="offset-md-4 col-md-4 offset-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SchemeId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.SchemeId, Model.SchemeList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.SchemeId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <br />
+                <br />
+                <div id="formdata">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#SchemeId").change(function () {
+            LoadData();
+        });
+    });
+    function LoadData(IdString) {
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("SchemeConfigurationForm", "Settings")',
+            data: { IdString: $("#SchemeId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+                $("#formdata").html(data);
+            }
+        });
+    }
+
+    function success(e) {
+        if (e > 0) {
+            $.notify("Saved Successfully", "success");
+        }
+        else {
+
+            $.notify("Failed to Save, Please try again!", "error");
+        }
+    }
+    function failure() {
+
+        $.notify("Something went wrong, Please try again!", "error");
+    }
+
+</script>

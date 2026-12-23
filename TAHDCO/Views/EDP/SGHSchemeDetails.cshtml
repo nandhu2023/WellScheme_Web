@@ -1,0 +1,162 @@
+﻿@model EDPModel
+
+@{
+    Layout = null;
+}
+
+
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header" data-i18n="shgDetailsHeader">
+            SHG Details
+        </h4>
+        @Html.HiddenFor(m=>m.SHGModel.Id, new { @class = "SHGModel_SHG_Hidden_Id_Im" })
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SHGModel.NameOftheSGH, new { @class = "required", data_i18n = "nameOfTheSHG" })
+                    @Html.TextBoxFor(m =>m.SHGModel.NameOftheSGH,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.SHGModel.NameOftheSGH,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SHGModel.NoOfMembers, new { @class = "required", data_i18n = "noOfMembers" })
+                    @Html.TextBoxFor(m =>m.SHGModel.NoOfMembers,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.SHGModel.NoOfMembers,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SHGModel.CertificationGrade, new { @class = "required", data_i18n = "certificationGrade" })
+                    @Html.TextBoxFor(m =>m.SHGModel.CertificationGrade,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.SHGModel.CertificationGrade,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SHGModel.DatetofIssue, new { @class = "required", data_i18n = "dateOfIssue" })
+                    @Html.TextBoxFor(m =>m.SHGModel.DatetofIssue,  new { @class = "form-control daterr" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.SHGModel.DatetofIssue,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SHGModel.BankAccountNumber, new { @class = "required", data_i18n = "bankAccountNumber" })
+                    @Html.TextBoxFor(m =>m.SHGModel.BankAccountNumber,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.SHGModel.BankAccountNumber,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SHGModel.DateOFOpeningOfBankAccount, new { @class = "required", data_i18n = "dateOfOpeningOfBankAccount" })
+                    @Html.TextBoxFor(m =>m.SHGModel.DateOFOpeningOfBankAccount,  new { @class = "form-control daterr" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.SHGModel.DateOFOpeningOfBankAccount,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SHGModel.IsGroupReccomended, new { @class = "required", data_i18n = "isGroupRecommended" })
+                    @Html.DropDownListFor(m =>m.SHGModel.IsGroupReccomended, Model.SHGModel.IsGroupReccomendedList,  new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.SHGModel.IsGroupReccomended,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.SHGModel.AcitivityforWhichFinancial, new { @class = "required", data_i18n = "activityForFinancial" })
+                    @Html.TextBoxFor(m =>m.SHGModel.AcitivityforWhichFinancial,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.SHGModel.AcitivityforWhichFinancial,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            @if (Model.MasterDetails.SchemeCode == "NSTFDC-MCSFSGH")
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SHGModel.SkillRequirement, new { @class = "required", data_i18n = "skillRequirement" })
+                        @Html.TextBoxFor(m =>m.SHGModel.SkillRequirement,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.SHGModel.SkillRequirement,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+@if (Model.MasterDetails.SchemeCode == "NSTFDC-MCSFSGH")
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="shgProfitabilityHeader">
+                SHG Profitability Last 3 years
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SHGModel.Year1, new { @class = "required", data_i18n = "year1" })
+                        @Html.TextBoxFor(m =>m.SHGModel.Year1,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.SHGModel.Year1,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SHGModel.Year1NetProfit, new { @class = "required", data_i18n = "year1NetProfit" })
+                        @Html.TextBoxFor(m =>m.SHGModel.Year1NetProfit,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.SHGModel.Year1NetProfit,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SHGModel.Year2, new { @class = "required", data_i18n = "year2" })
+                        @Html.TextBoxFor(m =>m.SHGModel.Year2,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.SHGModel.Year2,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SHGModel.Year2NetProfit, new { @class = "required", data_i18n = "year2NetProfit" })
+                        @Html.TextBoxFor(m =>m.SHGModel.Year2NetProfit,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.SHGModel.Year2NetProfit,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SHGModel.Year3, new { @class = "required", data_i18n = "year3" })
+                        @Html.TextBoxFor(m =>m.SHGModel.Year3,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.SHGModel.Year3,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SHGModel.Year3NetProfit, new { @class = "required", data_i18n = "year3NetProfit" })
+                        @Html.TextBoxFor(m =>m.SHGModel.Year3NetProfit,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.SHGModel.Year3NetProfit,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model.MasterDetails.SchemeCode != "NSTFDC-MCSFSGH")
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="projectCostDetailsHeader">
+                Project Cost Details
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SHGModel.ProjectCost,  new { @class = "required", data_i18n = "projectCost" })
+                        @Html.TextBoxFor(m => m.SHGModel.ProjectCost,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.SHGModel.ProjectCost,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+

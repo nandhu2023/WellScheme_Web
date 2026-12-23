@@ -1,0 +1,1953 @@
+﻿@model EDPModel
+
+@{
+    string SchemeName = ViewData["Actiontype"]?.ToString();
+    string SchemeNameTa = ViewData["ActiontypeTa"]?.ToString();
+    if (string.IsNullOrWhiteSpace(SchemeNameTa)) { SchemeNameTa = SchemeName; }
+    int idstrsing = 0;
+    bool IsApplicantAccess = Convert.ToBoolean(ViewData["IsApplicantAccess"]);
+    if (Model.MasterDetails.IsPrint)
+    {
+        Layout = "_PrintLayout";
+    }
+    else if (IsApplicantAccess)
+    {
+        Layout = "_EligibilityLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+    ViewData["Title"] = SchemeName;
+    string flagString = Utils.StringFunctions.EncodeText("12345");
+
+
+    List<string> Edpreleatedschemes = new List<string> {
+        "CM-ARISE",
+        "EDP",
+        "SEPY",
+        "SEPY-C",
+        "NSFDC-TL", "NSFDC-MCF", "NSFDC-MSY", "NSFDC-MAY", "NSFDC-LVY", "NSFDC-GBS", "NSFDC-SUY", "NSFDC-ELS",
+        "NSKFDC-MSY", "NSKFDC-MAY", "NSKFDC-MCF", "NSKFDC-GTL", "NSKFDC-EL", "NSKFDC-SUY", "NSKFDC-SPUC", "NSKFDC-SPSRV", "NSKFDC-SM", "NSKFDC-GB", "NSKFDC-SDT",
+        "NSTFDC-TL","NSTFDC-AMSY","NSTFDC-ASRY","NSTFDC-TFDES",
+        "NSTFDC-MCSFSGH",
+        "SHG","PM-AJAY", "PM-AJAY-GROUP"
+    };
+    List<string> LPreleatedschemes = new List<string> { "LPS", "NNMT", "PMA", "FPI", "NMNT-O" };
+
+    int CanEdit_UtilisationCertificate = Model.CanEdit_UtilisationCertificate ? 1 : 0;
+    int CanEdit_Form3 = Model.CanEdit_Form3 ? 1 : 0;
+
+    string appNumber = Model.MasterDetails.ApplicationNumber != "" ? Model.MasterDetails.ApplicationNumber : Model.MasterDetails.TemporaryNumber;
+
+    var qString_for_view = Utils.StringFunctions.EncodeText(Model.MasterDetails.SchemeId.ToString() + "~" + appNumber + "~" + "True" + "~" + "True" + "~" + "False");
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+
+<script src="~/js/applicationscript.js"></script>
+
+@if (Model.MasterDetails.IsView || Model.MasterDetails.IsApprovalStatus)
+{
+
+    <style>
+        .form-control {
+            background-color: #e9ecef !important;
+        }
+
+        .ApprovalCOmmentBox {
+            background-color: #ffffff !important;
+        }
+
+        .VS_DocumentUploadBtn {
+            display: none;
+        }
+
+        #MobileNumberDisplay {
+            background-color: #e9ecef !important;
+        }
+    </style>
+}
+
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        @* <h2>@SchemeName</h2>
+        <ul class="breadcrumb">
+            @if (IsApplicantAccess)
+            {
+                <li><a asp-action="Index" asp-controller="Applicant">Home</a></li>
+            }
+            else
+            {
+                <li><a asp-action="Applications" asp-controller="User">Home</a></li>
+            }
+            <li>@SchemeName</li>
+        </ul> *@
+        <h2 class="i18n" data-en="@SchemeName" data-ta="@SchemeNameTa">@SchemeName</h2>
+        <ul class="breadcrumb">
+            @if (IsApplicantAccess)
+            {
+                <li><a asp-action="Index" asp-controller="Applicant" class="i18n" data-en="Home" data-ta="முகப்பு">Home</a></li>
+            }
+            else
+            {
+                <li><a asp-action="Applications" asp-controller="User" class="i18n" data-en="Home" data-ta="முகப்பு">Home</a></li>
+            }
+            <li class="i18n" data-en="@SchemeName" data-ta="@SchemeNameTa">@SchemeName</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    @if (Model.MasterDetails.StatusCode == "SAVED" && Model.MasterDetails.IsPrint == false)
+    {
+        <div class="col-lg-12 col-xs-12">
+            <div class="container">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong data-i18n="warning">Warning!</strong> <span data-i18n="warningSavedMsg">This file will be saved temporarily for a week and after 7 days the saved data will be auto deleted if the saved application is not submitted in a week.</span>
+                    @* <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button> *@
+                </div>
+            </div>
+        </div>
+    }
+    <div class="dash-box">
+        <div class="container-fluid">
+
+            @Html.HiddenFor(m=>m.MasterDetails.IsView, new {id="isview", name=""})
+            @Html.HiddenFor(m=>m.MasterDetails.IsApprovalStatus, new {id="IsApprovalStatus", name=""})
+            @Html.HiddenFor(m => m.esevairefModel.UserId)
+            @Html.HiddenFor(m => m.esevairefModel.Password)
+            @Html.HiddenFor(m => m.esevairefModel.OprCode)
+            @Html.HiddenFor(m => m.esevairefModel.UniqueId)
+            @Html.HiddenFor(m => m.esevairefModel.REQID)
+            @Html.HiddenFor(m => m.esevairefModel.ServiceID)
+            @Html.HiddenFor(m => m.esevairefModel.DepartmentID)
+            @Html.HiddenFor(m => m.esevairefModel.CentreCode)
+            @Html.HiddenFor(m => m.esevairefModel.CentreType)
+            @Html.HiddenFor(m => m.esevairefModel.Checksum)
+            @Html.HiddenFor(m => m.MasterDetails.ApplicationNumber)
+
+            @Html.Hidden("FullName", Model.Scheme_GeneralDetails.FirstName + " " + Model.Scheme_GeneralDetails.LastName)
+            @Html.HiddenFor(m => m.Scheme_GeneralDetails.Mobile)
+
+            <input type="hidden" id="CanEditUtilisationCertificate" value="@CanEdit_UtilisationCertificate" />
+            <input type="hidden" id="CanEditForm3" value="@CanEdit_Form3" />
+
+            <div class="row">
+                <div class="col-lg-12 col-xs-12">
+                    @if (Model.MasterDetails.Id > 0)
+                    {
+                        <div align="right">
+                            <div class="count" style="margin-right: 15px;background-color:#06568e;">@appNumber</div>
+                        </div>
+                    }
+                </div>
+                @if (Model.IsApplicantAccess == false && Model.MasterDetails.IsPrint == false)
+                {
+                    <div class="col-lg-12 col-xs-12">
+                        <br />
+                        <div style="display: flex; flex-wrap: wrap;justify-content:center;">
+
+                            @if (Model.SchemePrivillageStatus != null && Model.SchemePrivillageStatus.Count > 0)
+                            {
+                                int zIndexValue = Model.SchemePrivillageStatus.Count + 5;
+                                int StatusIndex = 1;
+                                bool CurrentStatusTuched = false;
+
+                                foreach (UserRolePrivileagesModel item_previllage in Model.SchemePrivillageStatus)
+                                {
+
+                                    if (Model.MasterDetails.StatusCode == item_previllage.StatusCode)
+                                    {
+                                        CurrentStatusTuched = true;
+
+                                        <div class="ChevronDiv ChevronDiv_Active" style="z-index:@zIndexValue;background-color:#06568e;" title="@item_previllage.StatusName / @item_previllage.StatusNameTa">
+                                            <div>@StatusIndex</div>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        if (CurrentStatusTuched == false)
+                                        {
+                                            <div class="ChevronDiv ChevronDiv_completed" style="z-index:@zIndexValue;background-color:#28a745;" title="@item_previllage.StatusName / @item_previllage.StatusNameTa">
+                                                <div>@StatusIndex</div>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="ChevronDiv" style="z-index:@zIndexValue;" title="@item_previllage.StatusName / @item_previllage.StatusNameTa">
+                                                <div>@StatusIndex</div>
+                                            </div>
+                                        }
+
+                                    }
+
+                                    zIndexValue = zIndexValue - 1;
+                                    StatusIndex = StatusIndex + 1;
+                                }
+                            }
+                        </div>
+                        <br />
+                    </div>
+                }
+            </div>
+
+            @if (Model.MasterDetails.IsView)
+            {
+                <form id="EDPid">
+
+                    @Html.AntiForgeryToken()
+
+                    @Html.HiddenFor(m=>m.IsApplicantAccess)
+                    @Html.HiddenFor(m=>m.MasterDetails.SchemeCode)
+
+                    @await Html.PartialAsync("~/Views/EDP/GeneralDetails.cshtml", Model)
+                    @if (Edpreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0)
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/EDPSchemeDetails.cshtml", Model)
+                        </div>
+                    }
+                    @if (LPreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0)
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/LPSchemeDetails.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode == "FTPS")
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/FTPSSchemeDetails.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode != "NSES")
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/CostDetails.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode == "SHG" || Model.MasterDetails.SchemeCode == "PM-AJAY-GROUP" || Model.MasterDetails.SchemeCode == "NSTFDC-MCSFSGH")
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/SGHSchemeDetails.cshtml", Model)
+                        </div>
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/SGHSchemeMemberList.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode == "NSES")
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/EDUSchemeDetails.cshtml", Model)
+                        </div>
+                    }
+                    <div>
+                        @await Html.PartialAsync("~/Views/EDP/DocumentDetails.cshtml", Model)
+                    </div>
+                    <div>
+                        @await Html.PartialAsync("~/Views/EDP/TermsandConditions.cshtml", Model)
+                    </div>
+                    <div>
+                        @if (Model != null && Model.ApprovalHistory != null && Model.ApprovalHistory.Count > 0)
+                        {
+                            <div style="overflow:auto;">
+                                <table class="table table-bordered table-hover table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Action By</th>
+                                            <th>Date</th>
+                                            <th>Status</th>
+                                            <th>From</th>
+                                            <th>To</th>
+                                            <th>Comments</th>
+                                            <th>Document</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model != null && Model.ApprovalHistory != null && Model.ApprovalHistory.Count > 0)
+                                        {
+                                            int num = 1;
+
+                                            foreach (Scheme_ApprovalDetails item in Model.ApprovalHistory)
+                                            {
+                                                <tr>
+                                                    <td>@num</td>
+                                                    <td>@item.UserFirstAndLastName</td>
+                                                    <td>@item.ApprovedDateTime</td>
+                                                    <td>@item.Status</td>
+                                                    <td>@item.StatusCodeFrom</td>
+                                                    <td>@item.StatusCodeTo</td>
+                                                    <td>@item.ApprovalComment</td>
+                                                    <td>
+                                                        @if (!string.IsNullOrEmpty(item.FileDownloadLink))
+                                                        {
+                                                            var qString = Utils.StringFunctions.EncodeText(item.SavedFileName + "~" + item.FileType + "~" + item.OriginalFileName);
+                                                            <p> @item.OriginalFileName</p>
+                                                            <a href="@Url.Action("DownloadFile", "EDP",new{q=qString})"><spn class="fa fa-download"></spn></a>
+                                                        }
+                                                    </td>
+                                                </tr>
+
+                                                num++;
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <tr>
+                                                <td colspan="6">No Records</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    </div>
+                </form>
+
+                <div>
+                    @if (Model?.CanView_UtilisationCertificate ?? false)
+                    {
+                        <div>
+                            <h4 data-i18n="utilisationCertificate">Utilisation Certificate</h4>
+                        </div>
+                        <div id="Utilisation_Certificate_table_container">
+                            @await Html.PartialAsync("~/Views/EDP/Utilisation_Certificate_list.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model?.CanView_Form3 ?? false)
+                    {
+                        <div>
+                            <h4 data-i18n="formIII">Form III</h4>
+                        </div>
+                        <div id="Scheme_Form_3_table_container">
+                            @await Html.PartialAsync("~/Views/EDP/Scheme_Form_3_list.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.IsPrint == false)
+                    {
+                        <div class="col-md-12" align="right">
+                            <br />
+                            <div class="form-group btn-container">
+                                @if (Model.MasterDetails.StatusCode != "SAVED" && Model.IsApplicantAccess == true)
+                                {
+                                    <a asp-controller="EDP" class="btn btn-secondary" title="Print" target="_blank" asp-action="Index" asp-route-q="@qString_for_view" asp-route-IsPrint="1" data-i18n="print">Print</a>
+                                }
+                                else if (Model.MasterDetails.CanShowPrint && Model.MasterDetails.StatusCode != "SAVED")
+                                {
+                                    <a asp-controller="EDP" class="btn btn-secondary" title="Print" target="_blank" asp-action="Index" asp-route-q="@qString_for_view" asp-route-IsPrint="1" data-i18n="print">Print</a>
+                                }
+                                @if (Model.IsApplicantAccess == true)
+                                {
+                                    <a class="btn btn-secondary" id="ResetButon" asp-action="Index" asp-controller="Applicant" data-i18n="back">Back</a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-secondary" id="ResetButon" asp-action="Applications" asp-controller="User" data-i18n="back">Back</a>
+                                }
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            }
+            else if (Model != null && !Model.MasterDetails.IsApprovalStatus)
+            {
+                <form class="configuration-form" id="EDPid" data-ajax="false" data-ajax-begin="onbeginForm(e)" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure" asp-action="Index" asp-controller="EDP">
+                    @Html.AntiForgeryToken()
+                    <div>
+                        @Html.HiddenFor(m=>m.MasterDetails.Id)
+                        @Html.HiddenFor(m=>m.MasterDetails.ValidationGuid)
+                        @Html.HiddenFor(m=>m.MasterDetails.ParentId)
+                        @Html.HiddenFor(m=>m.MasterDetails.IsParentCopy)
+                        @Html.HiddenFor(m=>m.Scheme_GeneralDetails.Id)
+                        @Html.HiddenFor(m=>m.Scheme_GeneralDetails.Caste)
+                        @Html.HiddenFor(m=>m.Scheme_GeneralDetails.Mobile)
+                        @Html.HiddenFor(m=>m.Scheme_TradeDetails.Id)
+                        @Html.HiddenFor(m=>m.Scheme_EDP_CostDetails.Id)
+                        @Html.HiddenFor(m=>m.Scheme_TermsandConditions.Id)
+                        @Html.HiddenFor(m=>m.LPModel.Id)
+                        @Html.HiddenFor(m=>m.FTPSModel.Id)
+                        @Html.HiddenFor(m=>m.SHGModel.Id)
+                        @Html.HiddenFor(m=>m.MasterDetails.ApplicationNumber)
+                        @Html.HiddenFor(m=>m.MasterDetails.ParentApplicationNumber)
+                        @Html.HiddenFor(m=>m.MasterDetails.ApplicationRunningNumber)
+                        @Html.HiddenFor(m=>m.MasterDetails.Prefix)
+                        @Html.HiddenFor(m=>m.MasterDetails.TemporaryPrefix)
+                        @Html.HiddenFor(m=>m.MasterDetails.SchemeCode)
+                        @Html.HiddenFor(m=>m.MasterDetails.SchemeId)
+                        @Html.HiddenFor(m=>m.MasterDetails.SchemeName)
+                        @Html.HiddenFor(m=>m.MasterDetails.TemporaryRunningNumber)
+                        @Html.HiddenFor(m=>m.MasterDetails.TemporaryNumber)
+                        @Html.HiddenFor(m=>m.MasterDetails.StatusCode)
+                        @Html.HiddenFor(m=>m.IsApplicantAccess)
+                        @Html.HiddenFor(m => m.esevairefModel.UserId)
+                        @Html.HiddenFor(m => m.esevairefModel.Password)
+                        @Html.HiddenFor(m => m.esevairefModel.OprCode)
+                        @Html.HiddenFor(m => m.esevairefModel.UniqueId)
+                        @Html.HiddenFor(m => m.esevairefModel.REQID)
+                        @Html.HiddenFor(m => m.esevairefModel.ServiceID)
+                        @Html.HiddenFor(m => m.esevairefModel.DepartmentID)
+                        @Html.HiddenFor(m => m.esevairefModel.CentreCode)
+                        @Html.HiddenFor(m => m.esevairefModel.CentreType)
+                        @Html.HiddenFor(m => m.esevairefModel.Checksum)
+                        @Html.HiddenFor(m => m.MasterDetails.ApplicationNumber)
+
+                        @Html.Hidden("FullName", Model.Scheme_GeneralDetails.FirstName + " " + Model.Scheme_GeneralDetails.LastName)
+                        @Html.HiddenFor(m => m.Scheme_GeneralDetails.Mobile)
+
+                        @if (Model.IsValuesFromEligibilityForm == true)
+                        {
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.DistrictId)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.Caste)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.Gender)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.Religion)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.IsSanitaryworker)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.IsAvailedAnyAssistance)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.RefNo)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.Age)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.DateofBirth)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.NoOfMembersinSHG)
+                        }
+                        else
+                        {
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.DistrictId)
+                            @Html.HiddenFor(m=>m.Scheme_GeneralDetails.DateofBirth)
+                        }
+                        <div class="Class_DisableFieldsForSubForm">
+                            @await Html.PartialAsync("~/Views/EDP/GeneralDetails.cshtml", Model)
+                        </div>
+                    </div>
+                    @if (Model.MasterDetails.Id > 0 || Model.MasterDetails.ParentId > 0)
+                    {
+                        @if (Edpreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0)
+                        {
+                            <div>
+                                @await Html.PartialAsync("~/Views/EDP/EDPSchemeDetails.cshtml", Model)
+                            </div>
+                        }
+                        @if (LPreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0)
+                        {
+                            <div>
+                                @await Html.PartialAsync("~/Views/EDP/LPSchemeDetails.cshtml", Model)
+                            </div>
+                        }
+                        @if (Model.MasterDetails.SchemeCode == "FTPS")
+                        {
+                            <div>
+                                @await Html.PartialAsync("~/Views/EDP/FTPSSchemeDetails.cshtml", Model)
+                            </div>
+                        }
+                        @if (Model.MasterDetails.SchemeCode != "NSES")
+                        {
+                            <div>
+                                @await Html.PartialAsync("~/Views/EDP/CostDetails.cshtml", Model)
+                            </div>
+                        }
+                        @if (Model.MasterDetails.SchemeCode == "SHG" || Model.MasterDetails.SchemeCode == "PM-AJAY-GROUP" || Model.MasterDetails.SchemeCode == "NSTFDC-MCSFSGH")
+                        {
+                            <div>
+                                @await Html.PartialAsync("~/Views/EDP/SGHSchemeDetails.cshtml", Model)
+                            </div>
+                            <div>
+                                @await Html.PartialAsync("~/Views/EDP/SGHSchemeMemberList.cshtml", Model)
+                            </div>
+                        }
+                        @if (Model.MasterDetails.SchemeCode == "NSES")
+                        {
+                            <div>
+                                @await Html.PartialAsync("~/Views/EDP/EDUSchemeDetails.cshtml", Model)
+                            </div>
+                        }
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/DocumentDetails.cshtml", Model)
+                        </div>
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/TermsandConditions.cshtml", Model)
+                        </div>
+
+                    }
+
+                    <div>
+                        @if (Model?.CanView_UtilisationCertificate ?? false)
+                        {
+                            if (Model?.CanEdit_UtilisationCertificate ?? false)
+                            {
+                                <div>
+                                    <h4>Utilisation Certificate</h4>
+                                    <button style="float:right;" type="button" class="btn btn-success" onclick="ShowCreatePopUp_UC(0, @Model.MasterDetails.SchemeId, @Model.MasterDetails.Id)" style="margin-bottom: 5px;" data-i18n="add">Add</button>
+                                </div>
+                            }
+                            <div id="Utilisation_Certificate_table_container">
+                                @await Html.PartialAsync("~/Views/EDP/Utilisation_Certificate_list.cshtml", Model)
+                            </div>
+                        }
+                        @if (Model?.CanView_Form3 ?? false)
+                        {
+                            if (Model?.CanEdit_Form3 ?? false)
+                            {
+                                <div>
+                                    <h4>Form III</h4>
+                                    <button type="button" id="Form3OpoupOpenButton" style="float:right;" class="btn btn-success" onclick="ShowCreatePopUp_Form3(0, @Model.MasterDetails.SchemeId, @Model.MasterDetails.Id)" style="margin-bottom: 5px;">Add</button>
+                                </div>
+                            }
+                            <div id="Scheme_Form_3_table_container">
+                                @await Html.PartialAsync("~/Views/EDP/Scheme_Form_3_list.cshtml", Model)
+                            </div>
+                        }
+                    </div>
+
+                    @* <div class="col-md-12" align="right">
+                        <br />
+                        <div class="form-group btn-container">
+
+                            @if (IsApplicantAccess && (Model.MasterDetails.StatusCode == "SAVED" || Model.MasterDetails.StatusCode == ""))
+                            {
+                                <button type="button" onclick="saveform(this)" id="vs_application_save_btn_1" class="btn btn-yellow">Save</button>
+                            }
+                            else if (!IsApplicantAccess)
+                            {
+                                <button type="button" onclick="saveform(this)" id="vs_application_save_btn_1" class="btn btn-yellow">Save</button>
+                            }
+
+
+                            @if ((Model.MasterDetails.Id > 0) && Model.MasterDetails.StatusCode == "SAVED")
+                            {
+                                <button type="button" onclick="onbegin(this)" id="vs_application_submit_btn_1" class="btn btn-success">Submit</button>
+                            }
+
+                            @if (IsApplicantAccess)
+                            {
+                                @if (Model.MasterDetails.IsView)
+                                {
+                                    <button type="button" class="btn btn-secondary" id="ResetButon">
+                                        <a asp-action="Index" asp-controller="Applicant" style="color:white;text-decoration:none;">Back</a>
+                                    </button>
+                                }
+                                else
+                                {
+                                    if (Model.IsValuesFromEligibilityForm == true)
+                                    {
+                                        <button type="button" class="btn btn-secondary" id="ResetButon">
+                                            <a asp-action="Index" asp-controller="Eligibility" style="color:white;text-decoration:none;" onclick="return CancelButtonAction();">Back</a>
+                                        </button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" class="btn btn-secondary" id="ResetButon">
+                                            <a asp-action="Index" asp-controller="Applicant" style="color:white;text-decoration:none;" onclick="return CancelButtonAction();">Back</a>
+                                        </button>
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                @if (Model.MasterDetails.IsView)
+                                {
+                                    <button type="button" class="btn btn-secondary" id="ResetButon">
+                                        <a asp-action="Applications" asp-controller="User" style="color:white;text-decoration:none;">Back</a>
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-secondary" id="ResetButon">
+                                        <a asp-action="Applications" asp-controller="User" style="color:white;text-decoration:none;" onclick="return CancelButtonAction();">Back</a>
+                                    </button>
+                                }
+                            }
+
+                            @if (Model.MasterDetails.CanShowPrint && Model.MasterDetails.StatusCode != "SAVED")
+                            {
+                                <a asp-controller="EDP" class="btn btn-secondary" title="Print" target="_blank" asp-action="Index" asp-route-q="@qString_for_view" asp-route-IsPrint="1">Print</a>
+                            }
+                        </div>
+                    </div> *@
+                    <div class="col-md-12">
+                        <br />
+                        <div class="form-group btn-container" style="overflow:hidden;">
+                            <div style="float:left;">
+                                @if (IsApplicantAccess)
+                                {
+                                    @if (Model.MasterDetails.IsView)
+                                    {
+                                        <a class="btn btn-secondary" id="ResetButon" asp-action="Index" asp-controller="Applicant" data-i18n="back">Back</a>
+                                    }
+                                    else
+                                    {
+                                        if (Model.IsValuesFromEligibilityForm == true)
+                                        {
+                                            <a class="btn btn-secondary" id="ResetButon" asp-action="Index" asp-controller="Eligibility" onclick="return CancelButtonAction();" data-i18n="back">Back</a>
+                                        }
+                                        else
+                                        {
+                                            <a class="btn btn-secondary" id="ResetButon" asp-action="Index" asp-controller="Applicant" onclick="return CancelButtonAction();" data-i18n="back">Back</a>
+                                        }
+                                    }
+                                }
+                                else
+                                {
+                                    @if (Model.MasterDetails.IsView)
+                                    {
+                                        <a class="btn btn-secondary" id="ResetButon" asp-action="Applications" asp-controller="User" data-i18n="back">Back</a>
+                                    }
+                                    else
+                                    {
+                                        <a class="btn btn-secondary" id="ResetButon" asp-action="Applications" asp-controller="User" onclick="return CancelButtonAction();" data-i18n="back">Back</a>
+                                    }
+                                }
+                            </div>
+
+                            <div style="float:right;">
+                                @if (IsApplicantAccess && (Model.MasterDetails.StatusCode == "SAVED" || Model.MasterDetails.StatusCode == ""))
+                                {
+                                    @if (Model.MasterDetails.StatusCode == "SAVED")
+                                    {
+                                        <button type="button" onclick="saveform(this)" id="vs_application_save_btn_1" class="btn btn-yellow" data-i18n="save">Save</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" onclick="saveform(this)" id="vs_application_save_btn_1" class="btn btn-yellow" data-i18n="next">Next</button>
+                                    }
+                                }
+                                else if (!IsApplicantAccess)
+                                {
+                                    @if (Model.MasterDetails.StatusCode == "SAVED")
+                                    {
+                                        <button type="button" onclick="saveform(this)" id="vs_application_save_btn_1" class="btn btn-yellow" data-i18n="save">Save</button>
+                                    }
+                                    else
+                                    {
+                                        <button type="button" onclick="saveform(this)" id="vs_application_save_btn_1" class="btn btn-yellow" data-i18n="next">Next</button>
+                                    }
+                                }
+                                @if ((Model.MasterDetails.Id > 0) && Model.MasterDetails.StatusCode == "SAVED")
+                                {
+                                    <button type="button" onclick="onbegin(this)" id="vs_application_submit_btn_1" class="btn btn-success" data-i18n="submit">Submit</button>
+                                }
+                                @if (Model.MasterDetails.CanShowPrint && Model.MasterDetails.StatusCode != "SAVED")
+                                {
+                                    <a asp-controller="EDP" class="btn btn-secondary" title="Print" target="_blank" asp-action="Index" asp-route-q="@qString_for_view" asp-route-IsPrint="1">Print</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <form id="EDPid">
+
+                    @Html.HiddenFor(m=>m.IsApplicantAccess)
+                    @Html.HiddenFor(m=>m.MasterDetails.SchemeCode)
+                    @Html.HiddenFor(m=>m.MasterDetails.ValidationGuid)
+
+                    @await Html.PartialAsync("~/Views/EDP/GeneralDetails.cshtml", Model)
+
+                    @if (Edpreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0)
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/EDPSchemeDetails.cshtml", Model)
+                        </div>
+                    }
+                    @if (LPreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0)
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/LPSchemeDetails.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode == "FTPS")
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/FTPSSchemeDetails.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode != "NSES")
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/CostDetails.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode == "SHG" || Model.MasterDetails.SchemeCode == "PM-AJAY-GROUP" || Model.MasterDetails.SchemeCode == "NSTFDC-MCSFSGH")
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/SGHSchemeDetails.cshtml", Model)
+                        </div>
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/SGHSchemeMemberList.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode == "NSES")
+                    {
+                        <div>
+                            @await Html.PartialAsync("~/Views/EDP/EDUSchemeDetails.cshtml", Model)
+                        </div>
+                    }
+                    <div>
+                        @await Html.PartialAsync("~/Views/EDP/DocumentDetails.cshtml", Model)
+                    </div>
+
+                    <div>
+                        @await Html.PartialAsync("~/Views/EDP/TermsandConditions.cshtml", Model)
+                    </div>
+                </form>
+
+                <div>
+                    @if (Model?.CanView_UtilisationCertificate ?? false)
+                    {
+                        if (Model?.CanEdit_UtilisationCertificate ?? false)
+                        {
+                            <div>
+                                <h4>Utilisation Certificate</h4>
+                                <button style="float:right;" type="button" class="btn btn-success" onclick="ShowCreatePopUp_UC(0, @Model.MasterDetails.SchemeId, @Model.MasterDetails.Id)" style="margin-bottom: 5px;">Add</button>
+                            </div>
+                        }
+                        <div id="Utilisation_Certificate_table_container">
+                            @await Html.PartialAsync("~/Views/EDP/Utilisation_Certificate_list.cshtml", Model)
+                        </div>
+                    }
+                    @if (Model?.CanView_Form3 ?? false)
+                    {
+                        if (Model?.CanEdit_Form3 ?? false)
+                        {
+                            <div>
+                                <h4>Form III</h4>
+                                <button type="button" id="Form3OpoupOpenButton" style="float:right;" class="btn btn-success" onclick="ShowCreatePopUp_Form3(0, @Model.MasterDetails.SchemeId, @Model.MasterDetails.Id)" style="margin-bottom: 5px;">Add</button>
+                            </div>
+                        }
+                        <div id="Scheme_Form_3_table_container">
+                            @await Html.PartialAsync("~/Views/EDP/Scheme_Form_3_list.cshtml", Model)
+                        </div>
+                    }
+                </div>
+
+                <div class="ApprovalSectionDiv">
+                    @await Html.PartialAsync("~/Views/EDP/ApprovalDetails.cshtml", Model)
+                </div>
+
+
+            }
+        </div>
+    </div>
+</div>
+
+<form asp-action="Index" asp-controller="EDP" method="get" style="display:none;">
+    <input type="text" name="q" id="data_string" />
+    <input type="submit" id="RedirectFormSubmitBtn" />
+</form>
+
+<!-- Modal -->
+<div id="ApplrovalCirtificate_Form_Model" class="modal fade" style="opacity: 1 !important;" role="dialog">
+    <div class="modal-dialog" style="max-width: 95%;">
+        <div class="modal-content">
+            <div class="modal-header" style="display:block!important;background:#06568e;color:white;">
+                <button type="button" style="color:white;" class="close" id="ApplrovalCirtificate_Form_Model_Close_btn" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title" id="ApplrovalCirtificate_modelHeader"></h4>
+            </div>
+            <div class="modal-body" id="ApplrovalCirtificate_Form_Div" style="overflow-x:scroll;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function CancelButtonAction() {
+        var msg = window.I18N_DICT["cancelConfirmMsg"][window.currentLang] || window.I18N_DICT["cancelConfirmMsg"].en;
+        if (confirm(msg)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    var flagString = '@flagString';
+    function setsavedfile(index) {
+        $("#Scheme_DocumentDetailList_Scheme_DocumentDetailsList_" + index + "__SavedFileName").val();
+    }
+    function saveform(e) {
+
+        //$(':button').prop('disabled', true);
+        $(e).hide();
+
+        var valid = true;
+        var FirstName = $("#Scheme_GeneralDetails_FirstName");
+        if (FirstName.val() == "" || FirstName.val() == null) {
+            valid = false;
+            $(".FirstNameerror").html(window.I18N_DICT["errFirstName"][window.currentLang] || window.I18N_DICT["errFirstName"].en);
+            FirstName.change(function () {
+                $(".FirstNameerror").html("");
+            });
+        }
+        var LastName = $("#Scheme_GeneralDetails_LastName");
+        if (LastName.val() == "" || LastName.val() == null) {
+            valid = false;
+            $(".LastNameerror").html(window.I18N_DICT["errLastName"][window.currentLang] || window.I18N_DICT["errLastName"].en);
+            LastName.change(function () {
+                $(".LastNameerror").html("");
+            });
+        }
+        var Scheme_GeneralDetails_FathersName = $("#Scheme_GeneralDetails_FathersName");
+        if (Scheme_GeneralDetails_FathersName.val() == "" || Scheme_GeneralDetails_FathersName.val() == null) {
+            valid = false;
+            $(".FathersNameerror").html(window.I18N_DICT["errFathersName"][window.currentLang] || window.I18N_DICT["errFathersName"].en);
+            Scheme_GeneralDetails_FathersName.change(function () {
+                $(".FathersNameerror").html("");
+            });
+        }
+        var Scheme_GeneralDetails_Mobile = $("#Scheme_GeneralDetails_Mobile");
+        if (Scheme_GeneralDetails_Mobile.val() == "" || Scheme_GeneralDetails_Mobile.val() == null) {
+            valid = false;
+            $(".Mobileerror").html(window.I18N_DICT["errMobile"][window.currentLang] || window.I18N_DICT["errMobile"].en);
+            Scheme_GeneralDetails_Mobile.change(function () {
+                $(".Mobileerror").html("");
+            });
+        }
+        var Scheme_GeneralDetails_Caste = $("#Scheme_GeneralDetails_Caste");
+        if (Scheme_GeneralDetails_Caste.val() == "" || Scheme_GeneralDetails_Caste.val() == null) {
+            valid = false;
+            $(".Casteerror").html(window.I18N_DICT["errCaste"][window.currentLang] || window.I18N_DICT["errCaste"].en);
+            Scheme_GeneralDetails_Caste.change(function () {
+                $(".Casteerror").html("");
+            });
+        }
+        //var Scheme_GeneralDetails_AlternateMobile = $("#Scheme_GeneralDetails_AlternateMobile");
+        //if (Scheme_GeneralDetails_AlternateMobile.val() == "" || Scheme_GeneralDetails_AlternateMobile.val() == null) {
+        //    valid = false;
+        //    $(".AlternateMobileerror").html("Please enter Mobile Number");
+        //    Scheme_GeneralDetails_AlternateMobile.change(function () {
+        //        $(".AlternateMobileerror").html("");
+        //    });
+        //}
+        var Scheme_GeneralDetails_EducationalQualification = $("#Scheme_GeneralDetails_EducationalQualification");
+        if (Scheme_GeneralDetails_EducationalQualification.val() == "" || Scheme_GeneralDetails_EducationalQualification.val() == null) {
+            valid = false;
+            $(".EducationalQualificationError").html(window.I18N_DICT["errEducationalQualification"][window.currentLang] || window.I18N_DICT["errEducationalQualification"].en);
+            Scheme_GeneralDetails_EducationalQualification.change(function () {
+                $(".EducationalQualificationError").html("");
+            });
+        }
+        var Scheme_GeneralDetails_Educations = $("#Scheme_GeneralDetails_Educations");
+        if (Scheme_GeneralDetails_Educations.val() == "" || Scheme_GeneralDetails_Educations.val() == null) {
+            valid = false;
+            $(".Educationserror").html(window.I18N_DICT["errEducations"][window.currentLang] || window.I18N_DICT["errEducations"].en);
+            Scheme_GeneralDetails_Educations.change(function () {
+                $(".Educationserror").html("");
+            });
+        }
+        var Scheme_GeneralDetails_IsMemberInSGH = $("#Scheme_GeneralDetails_IsMemberInSGH");
+        if (Scheme_GeneralDetails_IsMemberInSGH.val() == "" || Scheme_GeneralDetails_IsMemberInSGH.val() == null) {
+            valid = false;
+            $(".IsMemberInSGHError").html(window.I18N_DICT["errIsMemberInSGH"][window.currentLang] || window.I18N_DICT["errIsMemberInSGH"].en);
+            Scheme_GeneralDetails_IsMemberInSGH.change(function () {
+                $(".IsMemberInSGHError").html("");
+            });
+        }
+        //var Scheme_GeneralDetails_EmalId = $("#Scheme_GeneralDetails_EmalId");
+        //if (Scheme_GeneralDetails_EmalId.val() == "" || Scheme_GeneralDetails_EmalId.val() == null) {
+        //    valid = false;
+        //    $(".Emailerror").html("Please enter Email Address / மின்னஞ்சல் முகவரி தேவை");
+        //    Scheme_GeneralDetails_EmalId.change(function () {
+        //        $(".Emailerror").html("");
+        //    });
+        //}
+        var Scheme_GeneralDetails_DifferentialAbilities = $("#Scheme_GeneralDetails_DifferentialAbilities");
+        if (Scheme_GeneralDetails_DifferentialAbilities.val() == "" || Scheme_GeneralDetails_DifferentialAbilities.val() == null) {
+            valid = false;
+            $(".DifferentialAbilitiesError").html(window.I18N_DICT["errDifferentialAbilities"][window.currentLang] || window.I18N_DICT["errDifferentialAbilities"].en);
+            Scheme_GeneralDetails_DifferentialAbilities.change(function () {
+                $(".DifferentialAbilitiesError").html("");
+            });
+        }
+        // Cleanliness Worker card number check
+        if (typeof window.ValidateCleanlinessWorker === "function" && window.ValidateCleanlinessWorker() === false) {
+            valid = false;
+        }
+        if (!valid) {
+            //$(':button').prop('disabled', false);
+            $(e).show();
+            return false;
+        } else {
+
+            ShowLoader();
+        }
+
+        $.ajax({
+            type: 'POST',
+            cache: false,
+            url: '@Url.Action("SaveIndex", "EDP")',
+            data: new FormData(document.querySelector('#EDPid')),
+            async: true,
+            traditional: false,
+            processData: false,
+            contentType: false,
+            onbegin: function () {
+            },
+            success: function (data) {
+
+                //var newUrl= '@Url.Action("Index", "EDP")' + '?q=' + data;
+                if (data == "REDIRECT_TO_HOME") {
+                    var url = '@Url.Action("Index", "Applicant")';
+                    window.location.href = url;
+                    return;
+                }
+                //setTimeout(() => {
+                //     $("#data_string").val(data);
+                //     $("#RedirectFormSubmitBtn").click();
+                //     $.notify("Saved Successfully", "success");
+                //}, 4000);
+
+                $("#data_string").val(data);
+                $("#RedirectFormSubmitBtn").click();
+                $.notify("Saved Successfully", "success");
+
+                //alert(newUrl);
+
+                //window.location.href = newUrl;
+
+            },
+            error: function (data) {
+                HideLoader();
+                $(e).show();
+                $.notify("Failed to Save, Please try again!", "error");
+            }
+        });
+
+
+    }
+
+    function failure(e) {
+        console.log(e);
+    }
+    function success(e) {
+        console.log(e);
+    }
+        function onbegin(e) {
+
+                let valid = true;
+
+            // ✅ Validation checks
+               if ($("#ApplicantImageExist").val() == null || $("#ApplicantImageExist").val() === "") {
+                   valid = false;
+                   $("#Scheme_GeneralDetails_FathersName").focus();
+                   $(".file-upload-missing").html("Please choose image");
+               }
+
+               if (Number($("#Scheme_TradeDetails_SubDomainId").val()) == -2 && $("#Scheme_TradeDetails_SubDomainOthers").val() === "") {
+                   valid = false;
+                   $("#Scheme_TradeDetails_SubDomainOthers").focus();
+                   $(".SubDomainOthersError").html("Please enter Subdomain Others");
+                   $("#Scheme_TradeDetails_SubDomainOthers").on("change", function () {
+                       $(".SubDomainOthersError").html("");
+                   });
+               }
+
+               if (Number($("#Scheme_TradeDetails_ActivityId").val()) == -2 && $("#Scheme_TradeDetails_ActivityOthers").val() === "") {
+                   valid = false;
+                   $("#Scheme_TradeDetails_ActivityOthers").focus();
+                   $(".ActivityOthersError").html("Please enter Activity Others");
+                   $("#Scheme_TradeDetails_ActivityOthers").on("change", function () {
+                       $(".ActivityOthersError").html("");
+                   });
+               }
+
+               if ($("#Scheme_GeneralDetails_LocalBody").val() === "") {
+                   valid = false;
+                   $("#Scheme_GeneralDetails_LocalBody").focus();
+                   $(".LocalBodyError").html("Please choose Local body.");
+               }
+
+               if ($("#Scheme_GeneralDetails_LocationId").val() === "") {
+                   valid = false;
+                   $("#Scheme_GeneralDetails_LocationId").focus();
+                   $(".LocationIdError").html("Please choose Name of the Local body.");
+               }
+
+               const locationType = $("#Scheme_GeneralDetails_LocationId").val();
+               if (locationType === "BLOCK") {
+                   if ($("#Scheme_GeneralDetails_VillagePanchayatId").val() === "" || Number($("#Scheme_GeneralDetails_VillagePanchayatId").val()) <= 0) {
+                       valid = false;
+                       $(".VillagePanchayatIdError").html("Please choose Village Panchayat.");
+                   }
+                   if ($("#Scheme_GeneralDetails_BlockId").val() === "" || Number($("#Scheme_GeneralDetails_BlockId").val()) <= 0) {
+                       valid = false;
+                       $(".BlockIdError").html("Please choose Block.");
+                   }
+               } else if (locationType === "MUNICIPALITY" && ($("#Scheme_GeneralDetails_MunicipalityId").val() === "" || Number($("#Scheme_GeneralDetails_MunicipalityId").val()) <= 0)) {
+                   valid = false;
+                   $(".MunicipalityIdError").html("Please choose Municipality.");
+               } else if (locationType === "CORPORATION" && ($("#Scheme_GeneralDetails_CorporationId").val() === "" || Number($("#Scheme_GeneralDetails_CorporationId").val()) <= 0)) {
+                   valid = false;
+                   $(".CorporationIdError").html("Please choose Corporation.");
+               } else if (locationType === "TOWN_PANCHAYAT" && ($("#Scheme_GeneralDetails_TownPanchayatId").val() === "" || Number($("#Scheme_GeneralDetails_TownPanchayatId").val()) <= 0)) {
+                   valid = false;
+                   $(".TownPanchayatIdError").html("Please choose Town Panchayat.");
+               }
+
+               if (!$("#Scheme_TermsandConditions_IsAgreed").prop("checked")) {
+                   valid = false;
+                   $(".IsAgreederror").html("Please agree terms and conditions");
+               }
+
+               console.log("valid:", valid);
+                if (valid == false) {
+
+                    return false;
+
+                } else {
+                     $("#EDPid").submit();
+                }
+    }
+
+    function ifscget() {
+
+        var BranchId = Number($('#Scheme_EDP_CostDetails_BranchId').val());
+
+        if (BranchId > 0) {
+
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '@Url.Action("GetBranchById", "Settings")',
+                data: { BranchId: BranchId },
+                async: false,
+                traditional: true,
+                success: function (data) {
+                    //console.log(data);
+                    $("#Scheme_EDP_CostDetails_IFSC").val("");
+                    $("#Scheme_EDP_CostDetails_IFSC").val(data.ifsc);
+
+                    $("#Scheme_EDP_CostDetails_BranchAddress").val("");
+                    $("#Scheme_EDP_CostDetails_BranchAddress").val(data.address);
+                }
+            });
+        } else {
+            $("#Scheme_EDP_CostDetails_IFSC").val("");
+        }
+    }
+    function convertFormToJSON(form) {
+        const array = $(form).serializeArray(); // Encodes the set of form elements as an array of names and values.
+        const json = {};
+        $.each(array, function () {
+            json[this.name] = this.value || "";
+        });
+        return json;
+    }
+    $(document).ready(function () {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        if ($("#Scheme_GeneralDetails_SubDomainId").val() == "-2") {
+            $("#SubDomainOthersdiv").show();
+        } else {
+            $("#SubDomainOthersdiv").hide();
+        }
+        if ($("#Scheme_TradeDetails_ActivityId option:selected").text().toLowerCase().includes('other')) {
+            $("#ActivityOthersdiv").show();
+            $("#SubDomainDivContainer").hide();
+        } else {
+            $("#ActivityOthersdiv").hide();
+            $("#SubDomainDivContainer").show();
+        }
+        $("#Scheme_GeneralDetails_DistrictId").change(function () {
+            loadBlock();
+            loadTaluk();
+            loadVillagePanchayat();
+            loadAssemblyConstitutons();
+        });
+
+        $("#Scheme_GeneralDetails_Present_DistrictId").change(function () {
+            loadTaluk_Present();
+        });
+
+        $("#Scheme_GeneralDetails_SubDomainId").change(function () {
+            if ($("#Scheme_GeneralDetails_SubDomainId").val() == "-2") {
+                $("#SubDomainOthersdiv").show();
+            } else {
+                $("#SubDomainOthersdiv").hide();
+            }
+        });
+        $("#Scheme_TradeDetails_ActivityId").change(function () {
+            if ($("#Scheme_TradeDetails_ActivityId option:selected").text().toLowerCase().includes('other')) {
+                $("#ActivityOthersdiv").show();
+                $("#SubDomainDivContainer").hide();
+            } else {
+                $("#ActivityOthersdiv").hide();
+                $("#SubDomainDivContainer").show();
+            }
+        });
+
+
+
+        $("#Scheme_GeneralDetails_BlockId").change(function () {
+            loadVillagePanchayat();
+        });
+        $("#Scheme_TradeDetails_DomainId").change(function () {
+            loadSubdomain();
+        });
+        //$("#Scheme_TradeDetails_SubDomainId").change(function () {
+        //    loadactivity();
+        //});
+        $("#Scheme_EDP_CostDetails_BankId").change(function () {
+            loadBranches();
+        });
+        $("#Scheme_EDP_CostDetails_BranchId").change(function () {
+            ifscget();
+        });
+        $("#Scheme_EDP_CostDetails_SubsidyCost, #Scheme_TradeDetails_CostOfLandBuildingRawMaterial , #Scheme_TradeDetails_CostOfMachinery, #Scheme_TradeDetails_MiscellaneousCost, #Scheme_TradeDetails_WorkingCapital, #Scheme_TradeDetails_CostofFixedAssets").bind("input propertychange", function () {
+            changesum();
+        });
+        $("#Scheme_EDP_CostDetails_Finance_Loan").bind("input propertychange", function () {
+            changesum();
+        });
+        $("#Scheme_EDP_CostDetails_Finance_PromotorsCost").bind("input propertychange", function () {
+            calulateFinanceCost();
+        });
+        $("#Scheme_TradeDetails_ProjectCost").bind("input propertychange", function () {
+            calulateFinanceCost();
+        });
+        $("#Scheme_GeneralDetails_EducationalQualification").change(function () {
+            loadEducationalCourses();
+        });
+        if ($("#LPModel_OwnerDistrict").length > 0) {
+            $("#LPModel_OwnerDistrict").change(function () {
+                loadLandownerTaluk()
+            });
+        }
+        $("#Scheme_GeneralDetails_Caste").change(function () {
+            loadsubCaste();
+        });
+        var minDate = new Date(1950, 1, 1);
+
+        if ($("#isview").val() === 'True' || $("#IsApprovalStatus").val() === 'True') {
+            $("#EDPid :input").prop("disabled", true);
+        }
+
+        $('.daterr').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            maxDate: new Date(),
+            minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY hh:mm A'
+            }
+        });
+        $('.date_only_field').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            maxDate: new Date(),
+            minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+
+        //console.log('@Model.Scheme_GeneralDetails.DateofBirth');
+
+        // var minDate22 = new Date((new Date().getFullYear() - 20), 1, 1);
+        // var minDate22String = minDate22.getDate() + "/" + (minDate22.getMonth() + 1) + "/" + minDate22.getFullYear()
+        // var ddd = $('#Scheme_GeneralDetails_DateofBirth').val();
+        // //console.log(minDate22);
+        // //console.log(minDate22String);
+        // if (ddd.includes("0001")) {
+        //     $('#Scheme_GeneralDetails_DateofBirth').val(minDate22String);
+        // }
+        // $('#Scheme_GeneralDetails_DateofBirth').daterangepicker({
+        //     timePicker: false,
+        //     singleDatePicker: true,
+        //     showDropdowns: true,
+        //     maxDate: new Date(),
+        //     minDate: new Date((new Date().getFullYear() - 100), 1, 1),
+        //     locale: {
+        //         format: 'DD/MM/YYYY'
+        //     }
+        // });
+
+
+
+
+
+        $('.date_only_field_with_future_date').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            maxDate: new Date((new Date().getFullYear() + 10), 12, 31),
+            minDate: new Date((new Date().getFullYear() - 10), 1, 1),
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+
+        $('form').each(function () {
+            var validator = $(this).data('validator');
+            if (validator) {
+                validator.settings.showErrors = function (map, errors) {
+                    this.defaultShowErrors();
+                    if ($('div[data-valmsg-summary=true] li:visible').length) {
+                        this.checkForm();
+                        if (this.errorList.length)
+                            $(this.currentForm).triggerHandler("invalid-form", [this]);
+                        else
+                            $(this.currentForm).resetSummary();
+                    }
+                };
+            }
+        });
+        jQuery.fn.resetSummary = function () {
+            var form = this.is('form') ? this : this.closest('form');
+            form.find("[data-valmsg-summary=true]")
+                .removeClass("validation-summary-errors")
+                .addClass("validation-summary-valid")
+                .find("ul")
+                .empty();
+            return this;
+        };
+
+        // $("#Scheme_GeneralDetails_Educations").multiselect({
+        //     nonSelectedText: 'Select',
+        //     enableCaseInsensitiveFiltering: true,
+        //     disableIfEmpty: true,
+        //     enableClickableOptGroups: true,
+        //     enableCollapsibleOptGroups: true,
+        //     enableFiltering: true,
+        //     includeSelectAllOption: true,
+        // });
+        // $("#Scheme_GeneralDetails_DifferentialAbilities").multiselect({
+        //     nonSelectedText: 'Select',
+        //     enableCaseInsensitiveFiltering: true,
+        //     disableIfEmpty: true,
+        //     enableClickableOptGroups: true,
+        //     enableCollapsibleOptGroups: true,
+        //     enableFiltering: true,
+        //     includeSelectAllOption: true,
+        // });
+        $("#Scheme_GeneralDetails_LocationId").change(function () {
+            if (($("#Scheme_GeneralDetails_LocationId").val()) == "BLOCK") {
+                loadBlock();
+                loadVillagePanchayat();
+                $("#blockshow").show();
+                $("#villageshow").show();
+                $("#municipalityshow").hide();
+                $("#townpanchayatshow").hide();
+                $("#corporationshow").hide();
+            } else if (($("#Scheme_GeneralDetails_LocationId").val()) == "MUNICIPALITY") {
+                loadMinucipality();
+                $("#municipalityshow").show();
+                $("#villageshow").hide();
+                $("#blockshow").hide();
+                $("#corporationshow").hide();
+                $("#townpanchayatshow").hide();
+            } else if (($("#Scheme_GeneralDetails_LocationId").val()) == "TOWN_PANCHAYAT") {
+                loadTownPanchayat();
+                $("#municipalityshow").hide();
+                $("#villageshow").hide();
+                $("#blockshow").hide();
+                $("#corporationshow").hide();
+                $("#townpanchayatshow").show();
+            } else if (($("#Scheme_GeneralDetails_LocationId").val()) == "CORPORATION") {
+                loadCorporation();
+                $("#municipalityshow").hide();
+                $("#villageshow").hide();
+                $("#blockshow").hide();
+                $("#townpanchayatshow").hide();
+                $("#corporationshow").show();
+            } else {
+                $("#Scheme_GeneralDetails_VillagePanchayatId").val("");
+                $("#municipalityshow").hide();
+                $("#villageshow").hide();
+                $("#blockshow").hide();
+                $("#townpanchayatshow").hide();
+                $("#corporationshow").hide();
+            }
+
+        });
+        setvisibility();
+        var ParentId = '@Model?.MasterDetails.ParentId';
+
+        if (Number(ParentId) > 0) {
+            $(".Class_DisableFieldsForSubForm :input").prop("disabled", true);
+            $(".Class_DisableFieldsForSubForm :input").css("background-color", "#e9ecef");
+        }
+
+        var Scheme_TradeDetails_BeneficiaryCategory = $("#Scheme_TradeDetails_BeneficiaryCategory");
+        if (Scheme_TradeDetails_BeneficiaryCategory.val() == "Manual Scavengers") {
+            $(".BeneficiaryCategory_AppendRequiredClassHere").addClass("required");
+        } else {
+            $(".BeneficiaryCategory_AppendRequiredClassHere").removeClass("required");
+        }
+        $("#Scheme_TradeDetails_BeneficiaryCategory").change(function () {
+            $(".MSIdNo_Custome_Error").html("");
+            if ($(this).val() == "Manual Scavengers") {
+                $(".BeneficiaryCategory_AppendRequiredClassHere").addClass("required");
+            } else {
+                $(".BeneficiaryCategory_AppendRequiredClassHere").removeClass("required");
+            }
+
+        });
+
+        //$("#Scheme_GeneralDetails_LocationId").change(function () {
+        //    if ($(this).val() == "BLOCK") {
+        //        $(".TalukId_Container").show();
+        //    } else {
+        //        $(".TalukId_Container").hide();
+        //    }
+        //});
+
+        $("#Scheme_TradeDetails_ActivityId").change(function () {
+            loadDomainSubDomain();
+        });
+
+    });
+
+
+    function setvisibility() {
+        if (($("#Scheme_GeneralDetails_LocationId").val()) == "BLOCK") {
+            $("#blockshow").show();
+            $("#villageshow").show();
+            $("#municipalityshow").hide();
+            $("#townpanchayatshow").hide();
+            $("#corporationshow").hide();
+
+        } else if (($("#Scheme_GeneralDetails_LocationId").val()) == "MUNICIPALITY") {
+            $("#municipalityshow").show();
+            $("#villageshow").hide();
+            $("#blockshow").hide();
+            $("#townpanchayatshow").hide();
+            $("#corporationshow").hide();
+
+        } else if (($("#Scheme_GeneralDetails_LocationId").val()) == "TOWN_PANCHAYAT") {
+            $("#municipalityshow").hide();
+            $("#villageshow").hide();
+            $("#blockshow").hide();
+            $("#townpanchayatshow").show();
+            $("#corporationshow").hide();
+
+        } else if (($("#Scheme_GeneralDetails_LocationId").val()) == "CORPORATION") {
+            $("#municipalityshow").hide();
+            $("#villageshow").hide();
+            $("#blockshow").hide();
+            $("#townpanchayatshow").hide();
+            $("#corporationshow").show();
+
+        } else {
+            $("#Scheme_GeneralDetails_VillagePanchayatId").val("");
+            $("#municipalityshow").hide();
+            $("#villageshow").hide();
+            $("#blockshow").hide();
+            $("#townpanchayatshow").hide();
+            $("#corporationshow").hide();
+
+        }
+    }
+    function loadsubCaste() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'CASTE', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_Caste").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_SubCaste").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#Scheme_GeneralDetails_SubCaste").html(optionString);
+            }
+        });
+    }
+
+    function changesum() {
+
+        var CostOfLandBuildingRawMaterial = 0;
+        var machinecost = 0;
+        var miscilleneouscost = 0;
+        var workingcapital = 0;
+        var fixedassets = 0;
+
+        var SubsidyCost = 0;
+        var PromotorsCost = 0;
+        var projectcost = 0;
+
+        if ($("#Scheme_TradeDetails_CostOfLandBuildingRawMaterial").val() != undefined && $("#Scheme_TradeDetails_CostOfLandBuildingRawMaterial").val() != null) {
+            CostOfLandBuildingRawMaterial = Number($("#Scheme_TradeDetails_CostOfLandBuildingRawMaterial").val());
+        }
+        if ($("#Scheme_TradeDetails_CostOfMachinery").val() != undefined && $("#Scheme_TradeDetails_CostOfMachinery").val() != null) {
+            machinecost = Number($("#Scheme_TradeDetails_CostOfMachinery").val());
+        }
+        if ($("#Scheme_TradeDetails_MiscellaneousCost").val() != undefined && $("#Scheme_TradeDetails_MiscellaneousCost").val() != null) {
+            miscilleneouscost = Number($("#Scheme_TradeDetails_MiscellaneousCost").val());
+        }
+        if ($("#Scheme_TradeDetails_WorkingCapital").val() != undefined && $("#Scheme_TradeDetails_WorkingCapital").val() != null) {
+            workingcapital = Number($("#Scheme_TradeDetails_WorkingCapital").val());
+        }
+        if ($("#Scheme_TradeDetails_CostofFixedAssets").val() != undefined && $("#Scheme_TradeDetails_CostofFixedAssets").val() != null) {
+            fixedassets = Number($("#Scheme_TradeDetails_CostofFixedAssets").val());
+        }
+
+        var sum = CostOfLandBuildingRawMaterial + machinecost + miscilleneouscost + workingcapital + fixedassets;
+
+        $("#Scheme_TradeDetails_Total").val(sum);
+        $("#Scheme_TradeDetails_ProjectCost").val(sum);
+        calulateFinanceCost();
+    }
+
+    //function calculatebasedonbeneficiary(){
+
+    //    var sum = $("#Scheme_TradeDetails_ProjectCost").val();
+    //    var dbc = (Number(sum) / 100) * 5;
+    //    var ebc = 0;
+
+    //    if ($("#Scheme_EDP_CostDetails_Finance_PromotorsCost").length > 0) {
+    //        ebc = Number($("#Scheme_EDP_CostDetails_Finance_PromotorsCost").val());
+    //    }
+
+    //    if (ebc < dbc) {
+    //        $("#Scheme_EDP_CostDetails_Finance_PromotorsCost").val(dbc);
+    //        PromotorsCost = dbc;
+    //    } else {
+    //        PromotorsCost = ebc;
+    //    }
+    //}
+
+    function calulateFinanceCost() {
+
+        var SchemeCode = $("#MasterDetails_SchemeCode").val();
+
+        var SubsidyCostAndPercentage = GetSubsidyAmountByCommunity();
+
+        var sum = 0;
+
+        if ($("#Scheme_TradeDetails_ProjectCost").length > 0) {
+            sum = Number($("#Scheme_TradeDetails_ProjectCost").val());
+        }
+
+        calculateSubsideyCost(SubsidyCostAndPercentage.subsidyCost, SubsidyCostAndPercentage.subsidyPercentage);
+
+        if ($("#Scheme_EDP_CostDetails_SubsidyCost").length > 0) {
+            SubsidyCost = Number($("#Scheme_EDP_CostDetails_SubsidyCost").val());
+        }
+        if ($("#Scheme_TradeDetails_ProjectCost").length > 0) {
+            projectcost = Number($("#Scheme_TradeDetails_ProjectCost").val());
+        }
+        else if ($("#LPModel_ProjectCost").length > 0) {
+            projectcost = Number($("#LPModel_ProjectCost").val());
+        } else {
+            projectcost = sum;
+        }
+
+        var dbc = (projectcost / 100) * 5;
+
+        $("#Scheme_EDP_CostDetails_Finance_PromotorsCost").val(dbc.toFixed(0));
+        PromotorsCost = dbc;
+
+        if (SchemeCode.indexOf("NSFDC") != -1) {
+            var totalLoanAmount = (sum - PromotorsCost) - SubsidyCost;
+            var MaxApprovalPerecntage = Number(GetLoanMaxApprovalPercentage(SchemeCode, totalLoanAmount));
+
+            $("#Scheme_EDP_CostDetails_MarginMoneyLoan").val(MaxApprovalPerecntage.toFixed(0));
+            var NSDFC_Amount = (totalLoanAmount / 100) * MaxApprovalPerecntage;
+            $("#Scheme_EDP_CostDetails_NSDFC").val(NSDFC_Amount);
+            var totalAmount_MF = SubsidyCost + PromotorsCost + NSDFC_Amount;
+            $("#Scheme_EDP_CostDetails_Finance_Total").val(totalAmount_MF.toFixed(0));
+
+            var percentage = (NSDFC_Amount / totalAmount_MF) * 100;
+            $(".Scheme_EDP_CostDetails_NSDFC_percentage").html("(" + percentage.toFixed(0) + "%)");
+
+        } else if (SchemeCode.indexOf("NSKFDC") != -1) {
+
+            var totalLoanAmount = (sum - PromotorsCost) - SubsidyCost;
+            //console.log(totalLoanAmount);
+            //console.log(SchemeCode);
+            var MaxApprovalPerecntage = Number(GetLoanMaxApprovalPercentage(SchemeCode, totalLoanAmount));
+            //console.log(MaxApprovalPerecntage);
+            $("#Scheme_EDP_CostDetails_MarginMoneyLoan").val(MaxApprovalPerecntage.toFixed(0));
+            var NSKFDC_Amount = (totalLoanAmount / 100) * MaxApprovalPerecntage;
+            $("#Scheme_EDP_CostDetails_NSKFDC").val(NSKFDC_Amount.toFixed(0));
+            var totalAmount_MF = SubsidyCost + PromotorsCost + NSKFDC_Amount;
+            $("#Scheme_EDP_CostDetails_Finance_Total").val(totalAmount_MF.toFixed(0));
+
+            var percentage = (NSKFDC_Amount / totalAmount_MF) * 100;
+            $(".Scheme_EDP_CostDetails_NSKFDC_percentage").html("(" + percentage.toFixed(0) + "%)");
+
+        } else if (SchemeCode.indexOf("NSTFDC") != -1) {
+
+            var totalLoanAmount = (sum - PromotorsCost) - SubsidyCost;
+            var MaxApprovalPerecntage = Number(GetLoanMaxApprovalPercentage(SchemeCode, totalLoanAmount));
+
+            $("#Scheme_EDP_CostDetails_MarginMoneyLoan").val(MaxApprovalPerecntage.toFixed(0));
+            var NSTFDC_Amount = (totalLoanAmount / 100) * MaxApprovalPerecntage;
+            $("#Scheme_EDP_CostDetails_NSTFDC").val(NSTFDC_Amount.toFixed(0));
+            var totalAmount_MF = SubsidyCost + PromotorsCost + NSTFDC_Amount;
+            $("#Scheme_EDP_CostDetails_Finance_Total").val(totalAmount_MF.toFixed(0));
+
+            var percentage = (NSTFDC_Amount / totalAmount_MF) * 100;
+            $(".Scheme_EDP_CostDetails_NSTFDC_percentage").html("(" + percentage.toFixed(0) + "%)");
+
+        } else {
+            var totalLoanAmount = (projectcost - PromotorsCost) - SubsidyCost;
+            if (SchemeCode.indexOf("NMNT-O") == -1) {
+                $("#Scheme_EDP_CostDetails_Finance_Loan").val((totalLoanAmount > 0 ? totalLoanAmount : 0).toFixed(0));
+            } else {
+                $("#Scheme_EDP_CostDetails_Finance_Loan").val((0).toFixed(0));
+                $("#Scheme_EDP_CostDetails_Finance_PromotorsCost").val((projectcost - SubsidyCost).toFixed(0));
+            }
+            $("#Scheme_EDP_CostDetails_Finance_Total").val(projectcost.toFixed(0));
+
+        }
+        if (PromotorsCost > projectcost) {
+            var loan = 0;
+            if ($("#Scheme_EDP_CostDetails_Finance_Loan").length > 0) {
+                loan = Number($("#Scheme_EDP_CostDetails_Finance_Loan").val());
+            }
+            $("#Scheme_EDP_CostDetails_Finance_PromotorsCost").val((projectcost - loan - SubsidyCost).toFixed(0));
+        }
+
+    }
+
+    function calculateSubsideyCost(SubsidyCost, SubsidyPercentage) {
+        if ($("#LPModel_ProjectCost").length > 0) {
+            var Scheme_TradeDetails_ProjectCost = Number($("#LPModel_ProjectCost").val()).toFixed(0);
+            var costofsubsidypercentage = Scheme_TradeDetails_ProjectCost * SubsidyPercentage * 0.01;
+            if (costofsubsidypercentage <= SubsidyCost) {
+                $("#Scheme_EDP_CostDetails_SubsidyCost").val(costofsubsidypercentage.toFixed(0));
+            } else {
+                $("#Scheme_EDP_CostDetails_SubsidyCost").val(SubsidyCost.toFixed(0));
+            }
+        } else {
+
+            var Scheme_TradeDetails_ProjectCost = Number($("#Scheme_TradeDetails_ProjectCost").val());
+            var costofsubsidypercentage = Scheme_TradeDetails_ProjectCost * SubsidyPercentage * 0.01;
+            if (costofsubsidypercentage <= SubsidyCost) {
+                $("#Scheme_EDP_CostDetails_SubsidyCost").val(costofsubsidypercentage.toFixed(0));
+            } else {
+                $("#Scheme_EDP_CostDetails_SubsidyCost").val(SubsidyCost.toFixed(0));
+            }
+        }
+    }
+
+    function loadMinucipality() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'MUNICIPALITY', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_DistrictId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_MunicipalityId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                if (arrayLength == 2) {
+                    optionString = optionString.replace("<option value=\"\">Select</option>", "");
+                }
+                $("#Scheme_GeneralDetails_MunicipalityId").html(optionString);
+                $("#Scheme_GeneralDetails_MunicipalityId").val($("#Scheme_GeneralDetails_MunicipalityId option:first").val());
+                HideLoader();
+            }
+        });
+    }
+    function loadTownPanchayat() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'TOWN_PANCHAYAT', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_DistrictId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_TownPanchayatId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                if (arrayLength == 2) {
+                    optionString = optionString.replace("<option value=\"\">Select</option>", "");
+                }
+                $("#Scheme_GeneralDetails_TownPanchayatId").html(optionString);
+                $("#Scheme_GeneralDetails_TownPanchayatId").val($("#Scheme_GeneralDetails_TownPanchayatId option:first").val());
+                HideLoader();
+            }
+        });
+    }
+    function loadCorporation() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'CORPORATION', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_DistrictId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_CorporationId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                if (arrayLength == 2) {
+                    optionString = optionString.replace("<option value=\"\">Select</option>", "");
+                }
+                $("#Scheme_GeneralDetails_CorporationId").html(optionString);
+                $("#Scheme_GeneralDetails_CorporationId").val($("#Scheme_GeneralDetails_CorporationId option:first").val());
+                HideLoader();
+            }
+        });
+    }
+    function loadEducationalCourses() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'EDUCOURSES', schemeid: $("#MasterDetails_SchemeId").val(), isgeneral: 0, configid: $("#Scheme_GeneralDetails_EducationalQualification").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                // $("#Scheme_GeneralDetails_Educations").html("");
+                // $('#Scheme_GeneralDetails_Educations').multiselect('destroy');
+                // var optionString = "";
+                // var arrayLength = data.length;
+                // for (var i = 0; i < arrayLength; i++) {
+                //     if (data[i].value != "") {
+                //         optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                //     }
+                // }
+                // HideLoader();
+                // $("#Scheme_GeneralDetails_Educations").html(optionString);
+                // $("#Scheme_GeneralDetails_Educations").multiselect({
+                //     nonSelectedText: 'Select',
+                //     enableCaseInsensitiveFiltering: true,
+                //     disableIfEmpty: true,
+                //     enableClickableOptGroups: true,
+                //     enableCollapsibleOptGroups: true,
+                //     enableFiltering: true,
+                //     includeSelectAllOption: true,
+                // });
+
+                $("#Scheme_GeneralDetails_Educations").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#Scheme_GeneralDetails_Educations").html(optionString);
+            }
+        });
+    }
+    function loadBlock() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'BLOCK', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_DistrictId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_BlockId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                if (arrayLength == 2) {
+                    optionString = optionString.replace("<option value=\"\">Select</option>", "");
+                }
+                $("#Scheme_GeneralDetails_BlockId").html(optionString);
+                $("#Scheme_GeneralDetails_BlockId").val($("#Scheme_GeneralDetails_BlockId option:first").val());
+
+                HideLoader();
+            }
+        });
+    }
+    function loadTaluk() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'TALUK', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_DistrictId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_TalukId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                if (arrayLength == 2) {
+                    optionString = optionString.replace("<option value=\"\">Select</option>", "");
+                }
+                $("#Scheme_GeneralDetails_TalukId").html(optionString);
+                $("#Scheme_GeneralDetails_TalukId").val($("#Scheme_GeneralDetails_TalukId option:first").val());
+                if ($("#LPModel_Taluk").length > 0) {
+                    $("#LPModel_Taluk").html(optionString);
+                    $("#LPModel_Taluk").val($("#LPModel_Taluk option:first").val());
+                }
+                HideLoader();
+            }
+        });
+    }
+
+    function loadTaluk_Present() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'TALUK', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_Present_DistrictId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_Present_TalukId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+
+                if (arrayLength == 2) {
+                    optionString = optionString.replace("<option value=\"\">Select</option>", "");
+                }
+                $("#Scheme_GeneralDetails_Present_TalukId").html(optionString);
+                $("#Scheme_GeneralDetails_Present_TalukId").val($("#Scheme_GeneralDetails_Present_TalukId option:first").val());
+                HideLoader();
+                //if ($("#LPModel_Taluk").length > 0) {
+                //    $("#LPModel_Taluk").html(optionString);
+                //}
+            }
+        });
+    }
+    function loadLandownerTaluk() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'TALUK', schemeid: -2, isgeneral: 1, configid: $("#LPModel_OwnerDistrict").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#LPModel_OwnerTaluk").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#LPModel_OwnerTaluk").html(optionString);
+            }
+        });
+    }
+    function loadVillagePanchayat() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'VILLPANCHAYAT', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_BlockId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_VillagePanchayatId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#Scheme_GeneralDetails_VillagePanchayatId").html(optionString);
+            }
+        });
+    }
+    function loadAssemblyConstitutons() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'ASSCONST', schemeid: -2, isgeneral: 1, configid: $("#Scheme_GeneralDetails_DistrictId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_GeneralDetails_AssemblyConstitutionId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#Scheme_GeneralDetails_AssemblyConstitutionId").html(optionString);
+            }
+        });
+    }
+    function loadSubdomain() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'SUBDOMAIN', schemeid: $("#MasterDetails_SchemeId").val(), isgeneral: 0, configid: $("#Scheme_TradeDetails_DomainId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_TradeDetails_SubDomainId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                optionString += '<option value="-2">Others</option>';
+                HideLoader();
+                $("#Scheme_TradeDetails_SubDomainId").html(optionString);
+            }
+        });
+    }
+    function loadactivity() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'ACTIVITY', schemeid: $("#MasterDetails_SchemeId").val(), isgeneral: 0, configid: $("#Scheme_TradeDetails_SubDomainId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_TradeDetails_ActivityId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                optionString += '<option value="-2">Others</option>';
+                HideLoader();
+                $("#Scheme_TradeDetails_ActivityId").html(optionString);
+            }
+        });
+    }
+    function loadBranches() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetBranchList", "Status")',
+            data: { type: 'BRANCH', schemeid: -2, districtId: $("#Scheme_GeneralDetails_DistrictId").val(), isgeneral: 1, configid: $("#Scheme_EDP_CostDetails_BankId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_EDP_CostDetails_BranchId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#Scheme_EDP_CostDetails_BranchId").html(optionString);
+            }
+        });
+    }
+    function loadDomainSubDomain() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetDomainSubDomainByTrade", "Settings")',
+            data: { tradeId: Number($("#Scheme_TradeDetails_ActivityId").val()) },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_TradeDetails_DomainId").val(data.domainId);
+                $("#Scheme_TradeDetails_DomainString").val(data.domainName);
+                $("#Scheme_TradeDetails_SubDomainId").val(data.subDomainId);
+                $("#Scheme_TradeDetails_SubDomainString").val(data.subDomainName);
+                HideLoader();
+            }
+        });
+    }
+
+    function GetLoanMaxApprovalPercentage(SchemeCode, loanAmount) {
+
+        var res;
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("Scheme_GetLoanMaxApprovalPercentage", "EDP")',
+            data: {
+                SchemeCode: SchemeCode,
+                loanAmount: loanAmount
+            },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                res = data;
+            }
+        });
+
+        return res;
+    }
+
+    function GetSubsidyAmountByCommunity() {
+
+        var res;
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("Scheme_GetSubsidyAmountByCommunity", "EDP")',
+            data: {
+                Id: $("#MasterDetails_Id").val(),
+                SchemeId: $("#MasterDetails_SchemeId").val()
+            },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                res = data;
+            }
+        });
+
+        return res;
+    }
+
+</script>

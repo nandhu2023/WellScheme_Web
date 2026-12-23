@@ -1,0 +1,86 @@
+﻿@model List<SchemeViewModel>
+
+@{
+    ViewData["Title"] = "Upload UC Page";
+    Layout = "_EligibilityLayout";
+}
+
+<div style="text-align:center;">
+    <h2>Upload UC</h2>
+</div>
+
+<div class="row">
+    <div class="col-md-12 col-lg-12 col-sm-12">
+        <table class="table table-bordered table-hover table-striped" id="example_table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Id</th>
+                    <th>Scheme</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model?.ToList().Count() > 0)
+                {
+                    int num = 1;
+
+                    foreach (var item in Model)
+                    {
+                        var qString_for_view = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.RecordNumber + "~" + "True" + "~" + "True" + "~" + "False");
+                        var masterId = Utils.StringFunctions.EncodeText(item.RecordId.ToString());
+
+                        <tr>
+                            <td>@num</td>
+                            <td>
+                                <a asp-controller="EDP" asp-action="Index" asp-route-q="@qString_for_view" onclick="OptionClick()" style="color:blue;">
+                                    @item.RecordNumber
+                                </a>
+                            </td>
+                            <td>@item.Scheme</td>
+                            <td>@item.Status</td>
+                            <td>@item.Date.ToString("dd-MM-yyyy")</td>
+                            <td>@item.FirstName @item.LastName</td>
+                            <td style="text-align:center;">
+                                <a asp-controller="Applicant" asp-action="UploadUC" asp-route-q="@masterId" onclick="OptionClick()"><span class="fa fa-upload"></span></a>
+                            </td>
+                        </tr>
+
+                        num = num + 1;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7">No Application Records</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div style="text-align:center;">
+    <a style="color:blue;text-decoration:underline;" asp-action="Index" asp-controller="Applicant">Back</a>
+</div>
+
+<script>
+    $(document).ready(function(){
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+    });
+</script>
+
+
+
+
+

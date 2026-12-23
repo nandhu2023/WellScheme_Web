@@ -1,0 +1,121 @@
+﻿@model ReportModel
+
+@{
+    Layout = null;
+}
+
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header">
+            @BrandContext.ShortName Loan Information
+
+        </h4>
+        <p style="text-align: end;">(<b>Note</b>: Search will be applicable for the Scheme Name, Application Id, Application Status columns <b>Only</b>)</p>
+        <p style="text-align: center;"><span class="exportpr" id="Informationprocssdexport" style="display:none"> Export is processing...</span></p>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped" id="table_LoanInformation_Configuration">
+                <thead>
+                    <tr>
+                        <th>S No</th>
+                        <th>Scheme Name</th>
+                        <th>Application Id</th>
+                        <th>Sub-Application Id</th>
+                        <th>Application Status</th>
+                        <th>Submitted Date</th>
+                        <th>Request</th>
+                        <th>Subsidy (Rs.)</th>
+                        <th>Loan (Rs.)</th>
+                        <th>Total Subsidy (Rs.)</th>
+                        <th>Total Loan (Rs.)</th>
+                        <th>Loan Recovery Started ?</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#Informationprocssdexport").hide();
+        var dq = @(Json.Serialize(Model));
+        $('#table_LoanInformation_Configuration').DataTable({
+            serverSide: true,
+            processing: true,
+            ordering: false,
+            "language": {
+            processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span> '
+            },
+            lengthMenu: [[10, 25, 50, 1000], [10, 25, 50, 1000]],
+            ajax: {
+                url: '/report/LoanInformation1',
+                type: "POST",
+                data: function (d) {
+                    d.reportFilterModel = dq.reportFilter;
+                    // You can add more parameters as needed
+                }
+            },
+            dom: 'lBfrtip',
+            "buttons": [
+                {
+                    text: 'Export CSV',
+                    action: function (e, dt, node, config) {
+                        $("#Informationprocssdexport").show();
+                        $.ajax({
+                            "url": "/report/ExportApplicationInfo",
+                            type: "POST",
+                            data: {
+                                reportFilterModel: dq.reportFilter,
+                                reportType: "TAHDCO_LOAN_INFORMATION"
+                                // You can add more parameters as needed
+                            },
+                            xhrFields: {
+                                responseType: 'blob'
+                            },
+                            "success": function (res, status, xhr) {
+
+                                $("#Informationprocssdexport").hide();
+                                $.notify("File downloaded succesfully", "success");
+                                var blob = new Blob([res], { type: "application/octetstream" });
+                                let fileName = "Export_ApplicationLoanInfo_" + moment(new Date()).format("DDMMYYYYHHMMss") + ".xlsx"
+                                //Check the Browser type and download the File.
+                                var isIE = false || !!document.documentMode;
+                                if (isIE) {
+                                    window.navigator.msSaveBlob(blob, fileName);
+                                } else {
+                                    var url = window.URL || window.webkitURL;
+                                    link = url.createObjectURL(blob);
+                                    var a = document.createElement("a");
+                                    a.setAttribute("download", fileName);
+                                    a.setAttribute("href", link);
+                                    document.body.appendChild(a);
+                                    a.click();
+                                    document.body.removeChild(a);
+                                }
+                            },
+                            error: function (data) {
+                                $.notify("failed to downloaded!", "error");
+                            }
+                        });
+                    }
+                },],
+
+            columns: [
+                { data: 'serialNo' },
+                { data: 'scheme_Name' },
+                { data: 'application_Id' },
+                { data: 'sub_Application_Id'},
+                { data: 'application_Status' },
+                { data: 'submittedDate' },
+                { data: 'request'},
+                { data: 'subsidy_Rs' },
+                { data: 'loan_Rs' },
+                { data: 'Subsidy_Rs' },
+                { data: 'Loan_Rs' },
+                { data: 'loan_Recovery_Started' },
+            ],
+        });
+    });
+</script>

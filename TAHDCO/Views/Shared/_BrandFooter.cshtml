@@ -1,0 +1,37 @@
+@*
+    Footer text from Settings > General Configuration (English + Tamil, HTML allowed).
+    ViewData["ShowDevelopedBy"] = true adds the "Developed by" line (hidden when not configured).
+*@
+@{
+    AppGeneralSettings brand = GeneralConfigService.GetSettings();
+    bool showDevelopedBy = ViewData["ShowDevelopedBy"] as bool? ?? false;
+
+    string footerEn = brand.FooterHtml(false);
+    string footerTa = brand.FooterHtml(true);
+
+    // Enquiry line (Settings > Footer > Enquiry Line). Hidden when empty, and skipped for a language
+    // whose footer text already shows the contact details via {PHONE} / {EMAIL} / {CONTACT}.
+    string rawEn = brand.Raw(global::Model.Constants.GeneralConfigConstants.FooterContent);
+    string rawTa = brand.Raw(global::Model.Constants.GeneralConfigConstants.FooterContentTamil);
+    if (string.IsNullOrWhiteSpace(rawTa)) { rawTa = rawEn; }
+    Func<string, bool> placesContact = text => text.Contains("{PHONE}") || text.Contains("{EMAIL}") || text.Contains("{CONTACT}");
+    string enquiryEn = brand.EnquiryHtml(false);
+    string enquiryTa = brand.EnquiryHtml(true);
+    if (enquiryEn.Length > 0 && !placesContact(rawEn)) { footerEn += " <br /> " + enquiryEn; }
+    if (enquiryTa.Length > 0 && !placesContact(rawTa)) { footerTa += " <br /> " + enquiryTa; }
+
+    if (showDevelopedBy && !string.IsNullOrWhiteSpace(brand.DevelopedBy))
+    {
+        string name = System.Net.WebUtility.HtmlEncode(brand.DevelopedBy);
+        string link = string.IsNullOrWhiteSpace(brand.DevelopedByUrl)
+            ? name
+            : "<a href=\"" + System.Net.WebUtility.HtmlEncode(brand.DevelopedByUrl) + "\" style=\"color: blue\"><u>" + name + "</u></a>";
+        footerEn += " <br /> Developed by " + link;
+        footerTa += " <br /> உருவாக்கியவர் " + link;
+    }
+}
+@if (!string.IsNullOrWhiteSpace(brand.FooterLogo))
+{
+    <img src="@brand.FooterLogo" class="brand-footer-logo" alt="@brand.ShortName" />
+}
+<p class="i18n-html" data-en-html="@footerEn" data-ta-html="@footerTa">@Html.Raw(footerEn)</p>

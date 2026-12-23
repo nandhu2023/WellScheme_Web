@@ -1,0 +1,206 @@
+﻿@model BulkApprovalModel
+
+@{
+    Layout = null;
+}
+<style>
+    .validation_error {
+        color: red;
+    }
+</style>
+
+@if (Model?.SchemeList?.ToList().Count() > 0)
+{
+
+    <table class="table table-bordered table-hover table-striped" id="example_table">
+        <thead>
+            <tr>
+                <th style="text-align:center;">
+                    <input type="checkbox" id="checkAllItems" />
+                </th>
+                <th>S.No</th>
+                <th>Id</th>
+                <th>Scheme</th>
+                <th>Status</th>
+                <th>District</th>
+                <th>Date</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.SchemeList?.ToList().Count() > 0)
+            {
+                int num = 1;
+
+                foreach (var item in Model.SchemeList)
+                {
+                    var qString_for_view = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.RecordNumber + "~" + "True" + "~" + "False" + "~" + "False");
+
+                    var qLoanString_for_view = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.LoanId + "~" + "True" + "~" + "False" + "~" + "False" + "~" + item.RecordId);
+                    var qLoanpayString_for_view = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.LoanId + "~" + "True" + "~" + "False" + "~" + "False");
+                    var qString_for_edit = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.RecordNumber + "~" + "False" + "~" + "False" + "~" + "False");
+                    var qString_for_approve = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.RecordNumber + "~" + "False" + "~" + "False" + "~" + "True");
+
+                    <tr>
+                        <td style="text-align:center;">
+                            <input type="checkbox" class="ApplicationChkBox" value="@item.RecordId" />
+                        </td>
+                        <td>@num</td>
+                        <td>
+                            <a style="color:blue;" asp-controller="EDP" title="View" asp-action="Index" asp-route-q="@qString_for_view" onclick="OptionClick()">
+                                @item.RecordNumber
+                            </a>
+                        </td>
+                        <td>@item.Scheme</td>
+                        <td>@item.Status</td>
+                        <td>@item.DistrictName</td>
+                        <td>@item.Date.ToString("dd-MM-yyyy")</td>
+                        <td>@item.FirstName @item.LastName</td>
+                    </tr>
+
+                    num = num + 1;
+                }
+            }
+        </tbody>
+    </table>
+
+    <br />
+    <div class="row">
+        <div class="col-md-12 col-lg-12">
+            <form asp-controller="EDP" asp-action="ApproveRejectBulk" method="post" id="BulkApproveForm">
+
+                <input type="hidden" id="selectedIncidentIds" name="selectedIncidentIds" />
+                <input type="hidden" id="SelectedStatus" name="SelectedStatus" />
+                <input type="hidden" id="SelectedSchemeId" name="SelectedSchemeId" />
+                <input type="hidden" id="ValidationCheck" name="ValidationCheck" value="@Guid.NewGuid().ToString()" />
+
+                <div class="row">
+                    <div class="col-lg-3 col-xs-12 form-group mb-2">
+                        <label>Status  <span class="redtxt">*</span></label>
+                        <select class="form-control" id="AStatus" name="AStatus">
+                            <option value="" selected> Select Status</option>
+                            <option value="APPROVED">Approve</option>
+                            <option value="REJECTED">Reject</option>
+                            <option value="RETURENED">Return</option>
+                        </select>
+                        <span class="validation_error Status_error"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="clearfix"></div>
+                    <br />
+
+                    <div class="col-lg-12 col-xs-12 form-group" align="right">
+                        <span class="validation_error commonError"></span> &nbsp;&nbsp;
+                        <input type="button" class="btn btn-success" value="Submit" onclick="submitUserForm(this)" />
+                        <button type="button" class="btn btn-secondary"><a asp-controller="Revenue" asp-action="Dashboard">Cancel</a></button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+}
+else
+{
+    <div style="text-align:center;">No Application</div>
+}
+
+<script>
+    $(document).ready(function () {
+
+        var appCount = 5;
+
+        $("#checkAllItems").change(function () {
+
+            // if ($(this).prop('checked') == true) {
+            //     if ($(".ApplicationChkBox").length > 0) {
+            //         $(".ApplicationChkBox").prop('checked', true);
+            //         $(".commonError").html("");
+            //     }
+            // } else {
+            //     if ($(".ApplicationChkBox").length > 0) {
+            //         $(".ApplicationChkBox").prop('checked', false);
+            //     }
+            // }
+
+            if ($(this).prop('checked') == true) {
+                if ($(".ApplicationChkBox").length > 0) {
+                    $(".ApplicationChkBox").slice(0, appCount).prop('checked', true);
+                    $(".commonError").html("");
+                }
+                $(".ApplicationChkBox:checkbox:not(:checked)").attr("disabled", true);
+            } else {
+                if ($(".ApplicationChkBox").length > 0) {
+                    $(".ApplicationChkBox").prop('checked', false);
+                }
+                $(".ApplicationChkBox:checkbox:not(:checked)").attr("disabled", false);
+            }
+        });
+
+        $(".ApplicationChkBox").change(function () {
+            // var count = $(".ApplicationChkBox:checkbox:not(:checked)").length;
+            // if (count > 0) {
+            //     $("#checkAllItems").prop('checked', false);
+            // } else if (count == 0) {
+            //     $("#checkAllItems").prop('checked', true);
+            //     $(".commonError").html("");
+            // }
+
+            var checked_count = $(".ApplicationChkBox:checkbox:checked").length;
+
+            if (checked_count < appCount) {
+                $("#checkAllItems").prop('checked', false);
+                $(".ApplicationChkBox:checkbox:not(:checked)").attr("disabled", false);
+            } else if (checked_count == appCount) {
+                $("#checkAllItems").prop('checked', true);
+                $(".ApplicationChkBox:checkbox:not(:checked)").attr("disabled", true);
+                $(".commonError").html("");
+            }
+
+        });
+
+    });
+
+    function submitUserForm(e) {
+        setTimeout(function () {
+            if ($(e).is(':visible')) {
+                $(e).hide();
+                var selectedIncidentIds = "";
+
+                $('.ApplicationChkBox:checked').each(function () {
+                    selectedIncidentIds += this.value + ",";
+                });
+
+                selectedIncidentIds = selectedIncidentIds.slice(0, -1);
+
+                $("#selectedIncidentIds").val(selectedIncidentIds);
+                $("#SelectedStatus").val($(".StatusFilter_XYZ").val());
+                $("#SelectedSchemeId").val($(".SchemeFilter_XYZ").val());
+
+                var valid = true;
+                if ($("#AStatus").val() == "") {
+                    $(".Status_error").html("Please select status");
+                    $("#AStatus").change(function () {
+                        $(".Status_error").html("");
+                    });
+                    valid = false;
+                }
+                if ($("#selectedIncidentIds").val() == "") {
+                    $(".commonError").html("Please select applications");
+                    valid = false;
+                }
+                if (valid == true) {
+
+                    $(e).hide();
+                    ShowLoader();
+                    $("#BulkApproveForm").submit();
+
+                } else {
+
+                    $(e).show();
+                }
+            }
+        }, 0);
+    }
+</script>

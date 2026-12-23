@@ -1,0 +1,193 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_EligibilityLayout";
+    string UserMobile = HttpContextAccessor?.HttpContext?.Session.GetString("UserName")?.ToString() ?? "";
+}
+
+<style>
+    td {
+        background-color: white !important;
+    }
+
+    .vs-custom-btn {
+        width: 90%;
+        margin-bottom: 10px;
+        background-color: #1a6194;
+        border-color: #1a6194;
+    }
+
+        .vs-custom-btn:hover {
+            background-color: #1a6194;
+            border-color: #1a6194;
+        }
+
+        .vs-custom-btn:active {
+            background-color: #1a6194;
+            border-color: #1a6194;
+        }
+
+    .SearchOptionClass {
+        display: none;
+    }
+</style>
+
+<div style="margin-right:10px;font-size:20px;text-align:center;font-weight:bold;text-decoration:underline;">
+    @UserMobile
+</div>
+
+<br />
+
+<div class="row">
+    <div class="col-md-3 col-lg-3 col-sm-12"></div>
+    <div class="col-md-6 col-lg-6 col-sm-12">
+       
+        <div class="row">
+            <div class="col-md-12 col-lg-12">
+                <h3 style="text-align:center;" class="SearchHeading"></h3>
+            </div>
+            <div class="col-md-10 col-lg-10 col-sm-12">
+                <input type="text" style="display:90" class="form-control SearchOptionClass" id="SearchBox" placeholder="Application Number / Mobile Number / Email ID" />
+            </div>
+            <div class="col-md-2 col-lg-2 col-sm-12" style="display: flex;align-items: center;">
+                <a id="SearchBtn" class="btn btn-sm btn-success SearchOptionClass">Search</a>
+            </div>
+        </div>
+
+
+        <br />
+        <br />
+
+
+        <div style="text-align:center;">
+            <div>
+                <button class="btn btn-primary vs-custom-btn" id="TrackYourStatus">Track Your Status</button>
+            </div>
+
+            <div class="EDU_Scheme_Btn">
+                <button class="btn btn-primary vs-custom-btn" id="RequestMoney">Request Money</button>
+            </div>
+            <div class="EDU_Scheme_Btn">
+                <button class="btn btn-primary vs-custom-btn" id="UploadUC">Upload UC</button>
+            </div>
+           @* <div>
+                <button class="btn btn-primary vs-custom-btn" id="LoanRePayment">Loan Re-payment</button>
+            </div>*@
+        </div>
+
+        <div class="row">
+            <div class="col-md-12 col-lg-12 col-sm-12">
+                <div style="text-align: center; padding-top: 10px;">
+                    @*<a id="SearchBtn" class="btn btn-sm btn-success">Search</a>*@
+                    @*<a asp-controller="Eligibility" asp-action="Index" class="btn btn-sm btn-secondary">Apply New</a>*@
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-sm btn-secondary">Back</a>
+                    <a asp-controller="Login" asp-action="ApplicantLogout" class="btn btn-sm btn-danger">Logout</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-md-3 col-lg-3 col-sm-12"></div>
+</div>
+
+<div style="margin-top:10px;">
+    <div class="row">
+        <div class="col-md-1 col-lg-1 col-sm-12"></div>
+        <div class="col-md-10 col-lg-10 col-sm-12" id="ApplicationListBox">
+
+        </div>
+        <div class="col-md-1 col-lg-1 col-sm-12"></div>
+    </div>
+</div>
+
+<script>
+
+    var SearchType = "TrackYourStatus";
+
+    $(document).ready(function () {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        LoadList("Load");
+
+        $("#TrackYourStatus").click(function () {
+            $(".SearchHeading").html("Search Application");
+            SearchType = "TrackYourStatus";
+            $(".SearchOptionClass").show();
+            LoadList("Load");
+        });
+
+        $("#RequestMoney").click(function () {
+            $(".SearchHeading").html("Search Application for Request Money");
+            SearchType = "RequestMoney";
+            $(".SearchOptionClass").show();
+            LoadList("Load");
+        });
+
+        $("#UploadUC").click(function () {
+            $(".SearchHeading").html("Search Application for Upload UC");
+            SearchType = "UploadUC";
+            $(".SearchOptionClass").show();
+            LoadList("Load");
+        });
+
+        $("#LoanRePayment").click(function () {
+            $(".SearchHeading").html("Search Application for Loan Re-Payment");
+            SearchType = "LoanRePayment";
+            $(".SearchOptionClass").show();
+            LoadList("Load");
+        });
+
+
+        $("#SearchBtn").click(function () {
+            LoadList();
+        });
+        $("#SearchBox").keyup(function () {
+            $(this).css("border-color", "#ccc");
+        });
+
+    });
+
+    function LoadList(initLoad) {
+
+        ShowLoader();
+
+        var SearchString = $("#SearchBox").val();
+
+        if (SearchString != "" || initLoad == "Load") {
+            $.ajax({
+                type: 'GET',
+                url: '@Url.Action("ApplicationList", "Applicant")',
+                datatype: 'JSON',
+                data: {
+                    SearchString: SearchString,
+                    SearchType: SearchType
+                },
+                success: function (data) {
+
+                    $('#ApplicationListBox').empty();
+                    $("#ApplicationListBox").html(data);
+
+                    HideLoader();
+                },
+                error: function (data) {
+                    alert("Something went wrong");
+                    HideLoader();
+                }
+
+            });
+        }
+        else {
+            $('#ApplicationListBox').empty();
+            $("#SearchBox").css("border-color", "red");
+        }
+
+    }
+</script>
+

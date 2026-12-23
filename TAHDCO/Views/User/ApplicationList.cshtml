@@ -1,0 +1,207 @@
+﻿@model List<SchemeViewModel>
+
+@{
+    Layout = null;
+    List<string> NSFDC_schemes = new List<string> { "NSFDC-TL", "NSFDC-MCF", "NSFDC-MSY", "NSFDC-MAY", "NSFDC-LVY", "NSFDC-GBS", "NSFDC-SUY", "NSFDC-ELS" };
+    List<string> NSKFDC_schemes = new List<string> { "NSKFDC-MSY", "NSKFDC-MAY", "NSKFDC-MCF", "NSKFDC-GTL", "NSKFDC-EL", "NSKFDC-SUY", "NSKFDC-SPUC", "NSKFDC-SPSRV", "NSKFDC-SM", "NSKFDC-GB", "NSKFDC-SDT" };
+
+}
+
+<!-- Modal -->
+<div id="MessageSentHistory_Model" class="modal fade" style="opacity: 1 !important;" role="dialog">
+    <div class="modal-dialog" style="max-width: 80%;">
+        <div class="modal-content">
+            <div class="modal-header" style="display:block!important;">
+                <button type="button" class="close" id="MessageSentHistory_Model_Close_btn" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Message History</h4>
+            </div>
+            <div class="modal-body" id="MessageSentHistory_Table_Div" style="overflow-x:scroll;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-bordered table-hover table-striped" id="example_table1">
+    <thead>
+        <tr>
+            <th>S No</th>
+            <th>Id</th>
+            <th>Scheme</th>
+            <th>Status</th>
+            <th>District</th>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Approved By</th>
+            <th>Approved Date</th>
+            <th>Approval Type</th>
+            <th>Priority / Submitted Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+</table>
+<table class="table table-bordered table-hover table-striped" id="example_table" style="display:none">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Id</th>
+            <th>Scheme</th>
+            <th>Status</th>
+            <th>District</th>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Approved By</th>
+            <th>Approved Date</th>
+            <th>Approval Type</th>
+            <th>Priority / Submitted Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+<script>
+    $(document).ready(function () {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        //$('#example_table').DataTable();
+
+        $('#example_table1').DataTable({
+            serverSide: true,
+            processing: true,
+            ordering: true, 
+            "aaSorting": [],
+            lengthMenu: [[10, 25, 50, 100], [10, 25, 50, 100]],
+            ajax: {
+                url: '/user/LoadApplicationList1',
+                type: "POST",
+                data: function (d) {
+                    var IsExpired = Number($("#IsExpiredInputId").val()) == 1;
+                    var District = Number($("#District").val());
+                    var Scheme = Number($("#Scheme").val());
+                    var Year = $("#Year").val();
+                    var Status = Number($("#Status").val());
+                    // Add multiple parameters to the data object
+                    d.SchemeId = Scheme;
+                    d.DistrictId = District;
+                    d.Year = Year;
+                    d.Status = Status;
+                    d.IsExpired = IsExpired;
+                    // You can add more parameters as needed
+                }
+            },
+                columns: [ 
+                {
+                    data: 'serialNo', ordering: false,
+                    "sortable": false,
+                },
+                {// row.serialNo;
+                    "searchable": true,
+                    "sortable": true,
+                    mRender: function (data, type, row) {
+
+                        return row.recordNumber;
+                    }
+                },
+                { data: 'scheme' },
+                { data: 'status' },
+                { data: 'districtName' },
+                { data: 'dateString' },
+                { data: 'firstName' },
+                { data: 'isBulkApprovedByName' },
+                { data: 'isBulkApprovedDateString' },
+                { data: 'approvalType' },
+                { data: 'submittedDateString' },
+                {// this is Actions Column
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+
+                        return "<div style='width:220px;'>" + row.actionString + " &nbsp; " + "</div>";
+                    }
+                },
+            ],
+        });
+        //$('#example_table').DataTable();
+
+        $("#MessageSentHistory_Model_Close_btn").click(function () {
+            $("#MessageSentHistory_Model").modal("hide");
+        });
+        $('#MessageSentHistory_Model').on('hidden.bs.modal', function () {
+            $("#MessageSentHistory_Table_Div").html("");
+        })
+    });
+
+    function OptionClick() {
+        ShowLoader();
+    }
+
+    function ConfirmDeleteUser(id) {
+        $.confirm({
+            title: 'User Delete!',
+            content: 'Are you sure want to delete this User!',
+            buttons: {
+
+                yes: {
+                    text: 'Yes',
+                    btnClass: 'btn-red',
+                    action: function () {
+                        $.ajax({
+                            type: 'GET',
+                            url: '@Url.Action("UserDelete", "User")',
+                            datatype: 'JSON',
+                            data: { UserId: id },
+                            success: function (data) {
+                                if (data == 1) {
+                                    $.notify("User is deleted succesfully", "success");
+                                    location.reload();
+                                } else {
+                                    $.notify("failed to delete user!", "error");
+                                    location.reload();
+                                }
+                            },
+                            error: function (data) { alert(data.responseText); }
+
+                        });
+                    }
+                },
+                no: {
+                    text: 'No',
+                    btnClass: 'btn-blue',
+                    action: function () {
+
+                    }
+                }
+            }
+        });
+    }
+
+    function GetSMSEMailLog(id) {
+
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetMailSMSLogList", "User")',
+            async: false,
+            data: { ApplicationId: id },
+            success: function (data) {
+
+                $("#MessageSentHistory_Table_Div").html(data);
+                HideLoader();
+                $("#MessageSentHistory_Model").modal("show");
+            },
+            error: function (data) {
+                alert(data.responseText);
+            }
+        });
+    }
+</script>

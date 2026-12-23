@@ -1,0 +1,135 @@
+﻿@model Model.ApplicantLoginModel
+
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_LoginLayout";
+}
+
+
+<style>
+    .Login_error_style {
+        text-align: center;
+        color: red;
+        margin-bottom: 10px;
+    }
+
+    .ResendOTP_link{
+        color:blue;
+        text-decoration:underline;
+        display:none;
+    }
+
+    .ResendOTP_container{
+        float: right;
+    }
+</style>
+
+@if (!string.IsNullOrEmpty(Model.LoginError))
+{
+    <div class="Login_error_style">@Model.LoginError</div>
+}
+<br />
+<div class="login-content">
+    <div align="center"><span class="ico-login"><i class="fa fa-user" aria-hidden="true"></i></span></div>
+    <h1>Applicant</h1>
+
+    <form class="login-form" method="post" asp-controller="Login" asp-action="ApplicantLogin">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.MobileNumber)
+            @Html.TextBoxFor(m => m.MobileNumber, new { @class = "form-control vs_number_only_field"})
+            @Html.ValidationMessageFor(m => m.MobileNumber,"", new { @class = "text-danger"})
+        </div>
+
+        @if (Model.ShowOTPBox == true)
+        {
+            <input type="hidden" asp-for="IsSubmitWithOTP" value="1" />
+
+            <div class="form-group">
+                @Html.LabelFor(m => m.OTP)
+                @Html.PasswordFor(m => m.OTP, new { @class = "form-control vs_number_only_field"})
+                @Html.ValidationMessageFor(m => m.OTP,"", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group ResendOTP_Section" style="display:none;">
+                <div class="utility">
+                    <p class="ResendOTP_container">
+                        <a href="javascript:void(0);" onclick="ResendOTP()" class="ResendOTP_link">Resend OTP</a> <span id="ResendOTP_CoundDown"></span>
+                    </p>
+                </div>
+            </div>
+        }
+
+        <br />
+
+        @if (Model.ShowOTPBox == true)
+        {
+            <div class="form-group btn-container">
+                <button type="submit" class="btn btn-sub btn-block">Submit</button>
+            </div>
+        }
+        else
+        {
+            <div class="form-group btn-container">
+                <button type="submit" class="btn btn-sub btn-block">Send OTP</button>
+            </div>
+        }
+    </form>
+</div>
+
+<div style="text-align:center; margin-top: 18px;">
+    <a asp-controller="Home" asp-action="Index" class="btn-back-home">
+        <i class="fa fa-arrow-left" aria-hidden="true"></i> Back to Home
+    </a>
+
+</div>
+
+<script>
+    $(document).ready(function(){
+        var ShowOTPBox = '@Model.ShowOTPBox';
+        if (ShowOTPBox == "False") {
+            $(".ResendOTP_Section").hide();
+        }else{
+            $(".ResendOTP_Section").show();
+            //------------------------
+            var timeLeft = 60;
+            var elem = document.getElementById('ResendOTP_CoundDown');
+
+            var timerId = setInterval(countdown, 1000);
+
+            function countdown() {
+                if (timeLeft == 0) {
+                    clearTimeout(timerId);
+                    //doSomething();
+                    elem.style.display = 'none';
+                    $(".ResendOTP_link").show();
+                } else {
+                    elem.innerHTML = '<b>' + timeLeft + '</b> - Seconds remaining to resend OTP';
+                    timeLeft--;
+                }
+            }
+            //------------------------
+        }
+    });
+    function ResendOTP(){
+
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("ResendOTP", "Login")',
+            data: {
+                MobileNumber: $("#MobileNumber").val()
+            },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $(".ResendOTP_link").hide();
+                $.notify("OTP Sent Successfully", "success");
+                HideLoader();
+            }
+        });
+    }
+</script>

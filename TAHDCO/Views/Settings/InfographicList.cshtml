@@ -1,0 +1,74 @@
+﻿@model IEnumerable<InfographicModel>
+
+@{
+    Layout = null;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Group Name </th>
+                <th>Parent Group Name </th>
+                <th>Child Groups</th>
+                <th>Is Leaf</th>
+                <th>Schemes</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.ToList().Count() > 0)
+            {
+                int num = 1;
+
+                foreach (var item in Model)
+                {
+                    var childs = item.ChildNodeNames.Split(',');
+                    var schemes = item.schemes.Split(',');
+                    var childnodestrings = "";
+                    var schemestrings = "";
+
+                    if (childs != null)
+                    {
+                        foreach (var i in childs)
+                        {
+                            childnodestrings += i + " <br />";
+                        }
+                    }
+                    if (schemes != null)
+                    {
+                        foreach (var i in schemes)
+                        {
+                            schemestrings += i + " <br />";
+                        }
+                    }
+
+                    <tr>
+                        <td>@num</td>
+                        <td>@item.NodeName</td>
+                        <td>@item.ParentNodeName</td>
+                        <td>@Html.Raw( childnodestrings)</td>
+                        <td>@(item.IsLeafNode ? "YES" : "NO")</td>
+                        <td>@Html.Raw( schemestrings)</td>
+                        <td>
+                            <a href="javascript:void(0)" onclick="LoadEdit('@item.InfographicId')"><span class="fa fa-pencil"></span></a>
+                            @if (item.IsFromGroup == false)
+                            {
+                                <a href="javascript:void(0)" onclick="DeleteItem('@item.InfographicId')"><span class="fa fa-trash"></span></a>
+                            }
+                        </td>
+                    </tr>
+
+                    num = num + 1;
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        //$('#table_Master_Configuration').DataTable();
+    });
+</script>

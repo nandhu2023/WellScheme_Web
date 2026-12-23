@@ -1,0 +1,860 @@
+﻿@model EDPModel
+
+@{
+    Layout = null;
+}
+
+<div id="Document_Area_Start"></div>
+
+
+@if (Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.Where(x => x.DocumentType == "GENERAL")?.ToList()?.Count > 0)
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="generalDocuments">
+                General Documents
+            </h4>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;" data-i18n="sno">S.No</th>
+                            <th style="width:30%;" data-i18n="documentCategory">Document Category</th>
+                            <th style="width:30%;" data-i18n="documentType">Document Type</th>
+                            @*<th>Document/Cert.No</th>*@
+                            @*<th>Issue Date</th>*@
+                            @*<th>Issue Authority</th>*@
+                            <th style="width:20%;" data-i18n="fileUpload">File Upload</th>
+                            <th style="width:10%;" data-i18n="view">View</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.ToList().Count() > 0)
+                        {
+                            int num = 1;
+
+                            foreach (Scheme_DocumentDetails item in Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.Where(x => x.DocumentType == "GENERAL")?.OrderByDescending(y => y.IsRequired)?.ToList() ?? new List<Scheme_DocumentDetails>())
+                            {
+                                var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                                string IsRequiredClassForOFN = "";
+                                if (item.IsRequired)
+                                {
+                                    IsRequiredClassForOFN = "VS_OriginalFileName_Required";
+                                }
+
+                                <tr class="VS_FormRow">
+                                    <td>
+                                        @num
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].Id" class="form-control VS_Id" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].MasterId" class="form-control VS_MasterId" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentType" class="form-control VS_DocumentType" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentCategoryId" class="form-control VS_DocumentCategoryId" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IsRequired" class="form-control VS_IsRequired" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].SavedFileName" class="form-control VS_SavedFileName" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].OriginalFileName" class="form-control VS_OriginalFileName @IsRequiredClassForOFN" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].FileType" class="form-control VS_FileType" />
+                                    </td>
+                                    <td>
+                                        @Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentCategoryName
+                                        @(Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IsRequired ? Html.Raw("<span style='color:red;'>*<span>") : "")
+                                    </td>
+                                    <td>
+                                        @if (item.IsRequired)
+                                        {
+                                            <select asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId" class="form-control VS_DocumentId" asp-items="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index]?.DocumentTypeList"></select>
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].DocumentId";
+                                            <select name="@nameString" class="form-control VS_DocumentId">
+                                                @foreach (var DocType in Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index]?.DocumentTypeList ?? new List<SelectListItem>())
+                                                {
+                                                    if (DocType.Value == (Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId?.ToString() ?? ""))
+                                                    {
+                                                        <option value="@DocType.Value" selected>@DocType.Text</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@DocType.Value">@DocType.Text</option>
+                                                    }
+                                                }
+                                            </select>
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocOrCertNumber" class="form-control VS_DocOrCertNumber" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocOrCertNumber" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].DocOrCertNumber";
+                                            <input type="text" name="@nameString" class="form-control VS_DocOrCertNumber" />
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueDate" class="form-control date_only_field VS_IssueDate" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueDate" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].IssueDate";
+                                            <input type="text" name="@nameString" class="form-control date_only_field VS_IssueDate" />
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueAuthority" class="form-control VS_IssueAuthority" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueAuthority" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].IssueAuthority";
+                                            <input type="text" name="@nameString" class="form-control VS_IssueAuthority" />
+                                        }
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; margin-top:10px;">
+                                            <div style="margin-top: 3px;">
+                                                @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                                {
+                                                    <spn class="fa fa-check-circle VS_UploadConfirmBtn" style="color:green!important;"></spn>
+                                                }
+                                                else
+                                                {
+                                                    <spn class="fa fa-check-circle VS_UploadConfirmBtn" style="color:green!important;display:none;"></spn>
+                                                }
+                                            </div>
+                                            <div>
+
+                                                @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                                {
+                                                    <input type="file" class="VS_File" style="display:none" accept=".pdf,.png,.jpg,.jpeg" />
+                                                }
+                                                else
+                                                {
+                                                    <input type="file" class="VS_File" accept=".pdf,.png,.jpg,.jpeg" />
+
+                                                }
+                                                <span class="text-danger VS_File_Error"></span>
+                                                <p class="VS_OriginalFileNames"> @item.OriginalFileName</p>
+                                            </div>
+                                            @*<div>
+                                <spn class="fa fa-upload VS_DocumentUploadBtn" onclick="SaveFile(this)"></spn>
+                                </div>*@
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style="margin-top:10px;">
+                                            @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                            {
+                                                var qString = Utils.StringFunctions.EncodeText(item.SavedFileName + "~" + item.FileType + "~" + item.OriginalFileName);
+                                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                                <a class="VS_ViewLink" target="_blank" href="@Url.Action("ViewFile", "EDP", new { q = qString })" title="View"><i class="fa fa-eye" style="color:#337ab7;"></i></a>
+                                                <a href="@Url.Action("DownloadFile", "EDP", new { q = qString })" class="VS_DownloadLink" title="Download"><spn class="fa fa-download"></spn></a>
+                                                <i onclick="removeFile(this)" class="removebtn fa fa-trash" style="cursor:pointer;" title="Remove"></i>
+                                            }
+                                            else
+                                            {
+                                                <a href="" class="VS_ViewLink" style="display:none;"><i class="fa fa-eye" style="color:#337ab7;"></i></a>
+                                                <a href="" class="VS_DownloadLink" style="display:none;"><spn class="fa fa-download"></spn></a>
+                                                <i onclick="removeFile(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                num = num + 1;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+
+@if (Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.Where(x => x.DocumentType == "SCHEME")?.ToList()?.Count > 0)
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="schemeDocuments">
+                Scheme Documents
+            </h4>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped" id="table1_Master_Configuration">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;" data-i18n="sno">S.No</th>
+                            <th style="width:30%;" data-i18n="documentCategory">Document Category</th>
+                            <th style="width:30%;" data-i18n="documentType">Document Type</th>
+                            @*<th>Document/Cert.No</th>*@
+                            @*<th>Issue Date</th>*@
+                            @*<th>Issue Authority</th>*@
+                            <th style="width:20%;"data-i18n="fileUpload">File Upload</th>
+                            <th style="width:10%;" data-i18n="view">View</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.ToList().Count() > 0)
+                        {
+                            int num = 1;
+
+                            foreach (Scheme_DocumentDetails item in Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.Where(x => x.DocumentType == "SCHEME").OrderByDescending(y => y.IsRequired)?.ToList() ?? new List<Scheme_DocumentDetails>())
+                            {
+                                var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                                string IsRequiredClassForOFN = "";
+                                if (item.IsRequired)
+                                {
+                                    IsRequiredClassForOFN = "VS_OriginalFileName_Required";
+                                }
+
+                                <tr class="VS_FormRow">
+                                    <td>
+                                        @num
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].Id" class="form-control VS_Id" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].MasterId" class="form-control VS_MasterId" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentType" class="form-control VS_DocumentType" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentCategoryId" class="form-control VS_DocumentCategoryId" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IsRequired" class="form-control VS_IsRequired" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].SavedFileName" class="form-control VS_SavedFileName" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].OriginalFileName" class="form-control VS_OriginalFileName @IsRequiredClassForOFN" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].FileType" class="form-control VS_FileType" />
+                                    </td>
+                                    <td>
+                                        @Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentCategoryName
+                                        @(Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IsRequired ? Html.Raw("<span style='color:red;'>*<span>") : "")
+                                    </td>
+                                    <td>
+                                        @if (item.IsRequired)
+                                        {
+                                            <select asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId" class="form-control VS_DocumentId" asp-items="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index]?.DocumentTypeList"></select>
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].DocumentId";
+                                            <select name="@nameString" class="form-control VS_DocumentId">
+                                                @foreach (var DocType in Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index]?.DocumentTypeList ?? new List<SelectListItem>())
+                                                {
+                                                    if (DocType.Value == (Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId?.ToString() ?? ""))
+                                                    {
+                                                        <option value="@DocType.Value" selected>@DocType.Text</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@DocType.Value">@DocType.Text</option>
+                                                    }
+                                                }
+                                            </select>
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocOrCertNumber" class="form-control VS_DocOrCertNumber" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocOrCertNumber" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].DocOrCertNumber";
+                                            <input type="text" name="@nameString" class="form-control VS_DocOrCertNumber" />
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueDate" class="form-control date_only_field VS_IssueDate" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueDate" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].IssueDate";
+                                            <input type="text" name="@nameString" class="form-control date_only_field VS_IssueDate" />
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueAuthority" class="form-control VS_IssueAuthority" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueAuthority" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].IssueAuthority";
+                                            <input type="text" name="@nameString" class="form-control VS_IssueAuthority" />
+                                        }
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; margin-top:10px;">
+                                            <div style="margin-top: 3px;">
+                                                @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                                {
+                                                    <spn class="fa fa-check-circle VS_UploadConfirmBtn" style="color:green!important;"></spn>
+                                                }
+                                                else
+                                                {
+                                                    <spn class="fa fa-check-circle VS_UploadConfirmBtn" style="color:green!important;display:none;"></spn>
+                                                }
+                                            </div>
+                                            <div>
+
+                                                @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                                {
+                                                    <input type="file" class="VS_File" style="display:none" accept=".pdf,.png,.jpg,.jpeg" />
+                                                }
+                                                else
+                                                {
+                                                    <input type="file" class="VS_File" accept=".pdf,.png,.jpg,.jpeg" />
+
+                                                }
+                                                <span class="text-danger VS_File_Error"></span>
+                                                <p class="VS_OriginalFileNames"> @item.OriginalFileName</p>
+                                            </div>
+                                            @* <div>
+                                <spn class="fa fa-upload VS_DocumentUploadBtn" onclick="SaveFile(this)"></spn>
+                                </div>*@
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style="margin-top:10px;">
+                                            @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                            {
+                                                var qString = Utils.StringFunctions.EncodeText(item.SavedFileName + "~" + item.FileType + "~" + item.OriginalFileName);
+
+                                                <a class="VS_ViewLink" target="_blank" href="@Url.Action("ViewFile", "EDP", new { q = qString })" title="View"><i class="fa fa-eye" style="color:#337ab7;"></i></a>
+                                                <a class="VS_DownloadLink" target="_blank" href="@Url.Action("DownloadFile", "EDP", new { q = qString })" title="Download"><spn class="fa fa-download"></spn></a>
+                                                <i onclick="removeFile(this)" class="removebtn fa fa-trash" style="cursor:pointer;" title="Remove"></i>
+                                            }
+                                            else
+                                            {
+                                                <a href="" class="VS_ViewLink" style="display:none;"><i class="fa fa-eye" style="color:#337ab7;"></i></a>
+                                                <a href="" class="VS_DownloadLink" style="display:none;"><spn class="fa fa-download"></spn></a>
+                                                <i onclick="removeFile(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                num = num + 1;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+@if (Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.Where(x => x.DocumentType == "OTHERS")?.ToList()?.Count > 0)
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="otherDocuments">
+                Other Documents
+            </h4>
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped" id="table1_Master_Configuration">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;" data-i18n="sno">S.No</th>
+                            <th style="width:30%;" data-i18n="documentCategory">Document Category</th>
+                            <th style="width:30%;" data-i18n="documentType">Document Type</th>
+                            @*<th>Document/Cert.No</th>*@
+                            @*<th>Issue Date</th>*@
+                            @*<th>Issue Authority</th>*@
+                            <th style="width:20%;" data-i18n="fileUpload">File Upload</th>
+                            <th style="width:10%;" data-i18n="view">View</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.ToList().Count() > 0)
+                        {
+                            int num = 1;
+
+                            foreach (Scheme_DocumentDetails item in Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.Where(x => x.DocumentType == "OTHERS")?.OrderByDescending(y => y.IsRequired)?.ToList() ?? new List<Scheme_DocumentDetails>())
+                            {
+                                var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                                string IsRequiredClassForOFN = "";
+                                if (item.IsRequired)
+                                {
+                                    IsRequiredClassForOFN = "VS_OriginalFileName_Required";
+                                }
+
+                                <tr class="VS_FormRow">
+                                    <td>
+                                        @num
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].Id" class="form-control VS_Id" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].MasterId" class="form-control VS_MasterId" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentType" class="form-control VS_DocumentType" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentCategoryId" class="form-control VS_DocumentCategoryId" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IsRequired" class="form-control VS_IsRequired" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].SavedFileName" class="form-control VS_SavedFileName" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].OriginalFileName" class="form-control VS_OriginalFileName @IsRequiredClassForOFN" />
+                                        <input type="hidden" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].FileType" class="form-control VS_FileType" />
+                                    </td>
+                                    <td>
+                                        @Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentCategoryName
+                                        @(Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IsRequired ? Html.Raw("<span style='color:red;'>*<span>") : "")
+                                    </td>
+                                    <td>
+                                        @if (item.IsRequired)
+                                        {
+                                            <select asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId" class="form-control VS_DocumentId" asp-items="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index]?.DocumentTypeList"></select>
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].DocumentId";
+                                            <select name="@nameString" class="form-control VS_DocumentId">
+                                                @foreach (var DocType in Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index]?.DocumentTypeList ?? new List<SelectListItem>())
+                                                {
+                                                    if (DocType.Value == (Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocumentId?.ToString() ?? ""))
+                                                    {
+                                                        <option value="@DocType.Value" selected>@DocType.Text</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value="@DocType.Value">@DocType.Text</option>
+                                                    }
+                                                }
+                                            </select>
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocOrCertNumber" class="form-control VS_DocOrCertNumber" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].DocOrCertNumber" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].DocOrCertNumber";
+                                            <input type="text" name="@nameString" class="form-control VS_DocOrCertNumber" />
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueDate" class="form-control date_only_field VS_IssueDate" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueDate" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].IssueDate";
+                                            <input type="text" name="@nameString" class="form-control date_only_field VS_IssueDate" />
+                                        }
+                                    </td>
+                                    <td style="display:none;">
+                                        @if (item.IsRequired)
+                                        {
+                                            <input type="text" asp-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueAuthority" class="form-control VS_IssueAuthority" />
+                                            <span asp-validation-for="@Model.Scheme_DocumentDetailList.Scheme_DocumentDetailsList[item.Index].IssueAuthority" class="text-danger"></span>
+                                        }
+                                        else
+                                        {
+                                            string nameString = "Scheme_DocumentDetailList.Scheme_DocumentDetailsList[" + @item.Index + "].IssueAuthority";
+                                            <input type="text" name="@nameString" class="form-control VS_IssueAuthority" />
+                                        }
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; margin-top:10px;">
+                                            <div style="margin-top: 3px;">
+                                                @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                                {
+                                                    <spn class="fa fa-check-circle VS_UploadConfirmBtn" style="color:green!important;"></spn>
+                                                }
+                                                else
+                                                {
+                                                    <spn class="fa fa-check-circle VS_UploadConfirmBtn" style="color:green!important;display:none;"></spn>
+                                                }
+                                            </div>
+                                            <div>
+                                                
+                                            @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                            {
+                                                <input type="file" class="VS_File" style="display:none"  accept=".pdf,.png,.jpg,.jpeg" />
+                                            }else{
+                                                <input type="file" class="VS_File"  accept=".pdf,.png,.jpg,.jpeg" />
+
+                                            }
+                                                <span class="text-danger VS_File_Error"></span>
+                                                <p class="VS_OriginalFileNames"> @item.OriginalFileName</p>
+                                            </div>
+                                            @*<div>
+                                <spn class="fa fa-upload VS_DocumentUploadBtn" onclick="SaveFile(this)"></spn>
+                                </div>*@
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div style="margin-top:10px;">
+                                            @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                            {
+                                                var qString = Utils.StringFunctions.EncodeText(item.SavedFileName + "~" + item.FileType + "~" + item.OriginalFileName);
+                                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+                                                <a class="VS_ViewLink" target="_blank" href="@Url.Action("ViewFilex", "EDP", new { q = qString })" title="View"><i class="fa fa-eye" style="color:#337ab7;"></i></a>
+                                                <a href="@Url.Action("DownloadFile", "EDP", new { q = qString })" class="VS_DownloadLink" title="Download"><spn class="fa fa-download"></spn></a>
+                                                <i onclick="removeFile(this)" class="removebtn fa fa-trash" style="cursor:pointer;" title="Remove"></i>
+                                            }
+                                            else
+                                            {
+                                                <a href="" class="VS_ViewLink" style="display:none;"><i class="fa fa-eye" style="color:#337ab7;"></i></a>
+                                                <a href="" class="VS_DownloadLink" style="display:none;"><spn class="fa fa-download"></spn></a>
+                                                <i onclick="removeFile(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                num = num + 1;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+<script>
+
+    $(document).ready(function () {
+
+        $(".VT_RRAFTF").rules("remove", "required");
+
+
+        // On Submit Begin ---------------
+        $("#EDPid").on('submit', (function (e) {
+            
+
+            var canShowLoader = true;
+
+
+            if (confirm('The provided information will be processed and no more edit will be allowed to enter in the application form') == false) {
+
+                canShowLoader = false;
+                // $("#vs_application_submit_btn_1").show();
+                e.preventDefault();
+            }
+
+            var valid = true;
+
+            $('.VS_OriginalFileName_Required').each(function (index, el) {
+                if ($(el).val() == "" || $(el).val() == null) {
+                    valid = false;
+                    canShowLoader = false;
+                    $(el).closest(".VS_FormRow").find(".VS_File_Error").html("Please choose file");
+                    $(el).change(function () {
+                        $(el).closest(".VS_FormRow").find(".VS_File_Error").html("");
+                    });
+                }
+            });
+
+            if (valid == false) {
+
+                const element = document.getElementById("Document_Area_Start");
+                element.scrollIntoView();
+
+                alert("Please select document");
+
+                // $("#vs_application_submit_btn_1").show();
+                canShowLoader = false;
+                e.preventDefault();
+            }
+
+            var IsExist_val = applicationCheckExist();
+
+            if (IsExist_val == 1) {
+
+                alert("You can not submit this application with duplicate values of Aadhar Card, Family Card and Mobile number");
+
+                $("#MobileNumberDisplay").css("border-color", "red");
+                $("#Scheme_GeneralDetails_AadharNumber").css("border-color", "red");
+                $("#Scheme_GeneralDetails_FamilyCardNumber").css("border-color", "red");
+
+                // $("#vs_application_submit_btn_1").show();
+                canShowLoader = false;
+                e.preventDefault();
+            }
+
+            if (Number($("#Scheme_GeneralDetails_AnnualIncome").val()) > 300000) {
+                //alert("Income must be less the 3,00,000 and should not exceed more that that");
+                alert("Income must be less than 3,00,000 and should not exceed that amount");
+
+                // $("#vs_application_submit_btn_1").show();
+                canShowLoader = false;
+                e.preventDefault();
+            }
+
+
+            var SchemeCode = $("#MasterDetails_SchemeCode").val();
+
+            if (SchemeCode.indexOf("NSFDC") != -1) {
+
+                var totalAmount = Number($("#Scheme_EDP_CostDetails_Finance_Total").val());
+                var marginMoneyLoan = Number($("#Scheme_EDP_CostDetails_MarginMoneyLoan").val());
+                var nsdfc_NSDFC = Number($("#Scheme_EDP_CostDetails_NSDFC").val());
+                var loan_approval_amount = (totalAmount / 100) * marginMoneyLoan;
+                if (!(loan_approval_amount >= nsdfc_NSDFC)) {
+
+                    // $("#vs_application_submit_btn_1").show();
+                    canShowLoader = false;
+                    e.preventDefault();
+                    $("#Scheme_EDP_CostDetails_NSDFC").css("border-color", "red");
+                    alert("Loan request Amount " + nsdfc_NSDFC + " is exceeding the loan approval Amount " + loan_approval_amount + ".Correct the error and Submit again");
+                }
+
+
+                var NSDFC_Amount = Number($("#Scheme_EDP_CostDetails_NSDFC").val());
+                if (NSDFC_Amount == 0) {
+
+                    // $("#vs_application_submit_btn_1").show();
+                    canShowLoader = false;
+                    e.preventDefault();
+                    $("#Scheme_EDP_CostDetails_NSDFC").css("border-color", "red");
+                    alert("NSFDC Amount should be greater than 0. Correct the error and Submit again");
+                }
+            }
+
+            if (SchemeCode.indexOf("NSKFDC") != -1) {
+
+                var totalAmount = Number($("#Scheme_EDP_CostDetails_Finance_Total").val());
+                var marginMoneyLoan = Number($("#Scheme_EDP_CostDetails_MarginMoneyLoan").val());
+                var NSKFDC = Number($("#Scheme_EDP_CostDetails_NSKFDC").val());
+                var loan_approval_amount = (totalAmount / 100) * marginMoneyLoan;
+                if (!(loan_approval_amount >= NSKFDC)) {
+
+                    // $("#vs_application_submit_btn_1").show();
+                    canShowLoader = false;
+                    e.preventDefault();
+                    $("#Scheme_EDP_CostDetails_NSKFDC").css("border-color", "red");
+                    alert("Loan request Amount " + NSKFDC + " is exceeding the loan approval Amount " + loan_approval_amount + ".Correct the error and Submit again");
+                }
+
+
+                var NSKFDC_Amount = Number($("#Scheme_EDP_CostDetails_NSKFDC").val());
+                if (NSKFDC_Amount == 0) {
+
+                    // $("#vs_application_submit_btn_1").show();
+                    canShowLoader = false;
+                    e.preventDefault();
+                    $("#Scheme_EDP_CostDetails_NSKFDC").css("border-color", "red");
+                    alert("NSKFDC Amount should be greater than 0. Correct the error and Submit again");
+                }
+
+                var Scheme_TradeDetails_BeneficiaryCategory = $("#Scheme_TradeDetails_BeneficiaryCategory");
+                if (Scheme_TradeDetails_BeneficiaryCategory.val() == "Manual Scavengers") {
+                    var MSIdNo = $("#Scheme_TradeDetails_MSIdNo").val();
+                    if (MSIdNo.trim() == "" || MSIdNo == null) {
+                        $(".MSIdNo_Custome_Error").html("Please enter value");
+                        alert("Please enter MS Id Number");
+
+                        // $("#vs_application_submit_btn_1").show();
+                        canShowLoader = false;
+                        e.preventDefault();
+                    } else {
+                        $(".MSIdNo_Custome_Error").html("");
+                    }
+                }
+            }
+
+            if (SchemeCode.indexOf("NSTFDC") != -1) {
+
+                var totalAmount = Number($("#Scheme_EDP_CostDetails_Finance_Total").val());
+                var marginMoneyLoan = Number($("#Scheme_EDP_CostDetails_MarginMoneyLoan").val());
+                var nsdfc_NSTFDC = Number($("#Scheme_EDP_CostDetails_NSTFDC").val());
+                var loan_approval_amount = (totalAmount / 100) * marginMoneyLoan;
+                if (!(loan_approval_amount >= nsdfc_NSTFDC)) {
+
+                    // $("#vs_application_submit_btn_1").show();
+                    canShowLoader = false;
+                    e.preventDefault();
+                    $("#Scheme_EDP_CostDetails_NSTFDC").css("border-color", "red");
+                    alert("Loan request Amount " + nsdfc_NSTFDC + " is exceeding the loan approval Amount " + loan_approval_amount + ".Correct the error and Submit again");
+                }
+
+
+                var NSKFDC_Amount = Number($("#Scheme_EDP_CostDetails_NSTFDC").val());
+                if (NSKFDC_Amount == 0) {
+
+                    // $("#vs_application_submit_btn_1").show();
+                    canShowLoader = false;
+                    e.preventDefault();
+                    $("#Scheme_EDP_CostDetails_NSTFDC").css("border-color", "red");
+                    alert("NSTFDC Amount should be greater than 0. Correct the error and Submit again");
+                }
+            }
+
+            $("#vs_application_submit_btn_1").hide();
+            $("#vs_application_save_btn_1").hide();
+
+            ShowLoader();
+
+            if (canShowLoader == false) {
+
+                $("#vs_application_submit_btn_1").show();
+                $("#vs_application_save_btn_1").show();
+
+                HideLoader();
+            }
+
+            if ($("#EDPid").valid() == false) {
+
+                $("#vs_application_submit_btn_1").show();
+                $("#vs_application_save_btn_1").show();
+
+                HideLoader();
+            }
+
+        }));
+        // On Submit End ---------------
+
+
+        $(".VS_File").change(function () {
+            SaveFile($(this));
+        });
+
+
+    });
+
+    function removeFile(e) {
+
+        var formDiv = $(e).closest(".VS_FormRow");
+
+        formDiv.find(".VS_SavedFileName").val("");
+        formDiv.find(".VS_OriginalFileName").val("");
+        formDiv.find(".VS_OriginalFileNames").html("");
+        formDiv.find(".VS_FileType").val("");
+        formDiv.find(".VS_DownloadLink").attr("href", "");
+        formDiv.find(".VS_UploadConfirmBtn").hide();
+        formDiv.find(".VS_DownloadLink").hide();
+        formDiv.find(".removebtn").hide();
+        formDiv.find(".VS_File_Error").html("");
+        formDiv.find(".VS_File").show();
+    }
+    function SaveFile(e) {
+
+        var Valid = true;
+
+        var formDiv = $(e).closest(".VS_FormRow");
+
+        var File = formDiv.find(".VS_File");
+
+        if (File.val() == "" || File.val() == null) {
+            Valid = false;
+            formDiv.find(".VS_File_Error").html("Please choose file");
+            File.change(function () {
+                formDiv.find(".VS_File_Error").html("");
+            });
+        }
+
+        if (Valid) {
+
+            ShowLoader();
+
+            var fileData = new FormData();
+
+            var fileUpload = formDiv.find(".VS_File").get(0);
+            var files = fileUpload.files;
+
+            var totalSize=0;
+            for (var i = 0; i < files.length; i++) {
+                fileData.append("File", files[i]);
+                totalSize = totalSize+files[i].size;
+            }
+            if (totalSize > 25000000) {
+                formDiv.find(".VS_File_Error").html("Maximum size: 25MB.");
+                formDiv.find(".VS_File").val("");
+                    formDiv.find(".VS_File").show();
+                HideLoader();
+                return;
+            }
+                formDiv.find(".VS_File_Error").html("");
+
+            fileData.append("Id", formDiv.find(".VS_Id").val());
+            fileData.append("MasterId", formDiv.find(".VS_MasterId").val());
+            fileData.append("DocumentType", formDiv.find(".VS_DocumentType").val());
+            fileData.append("DocumentCategoryId", formDiv.find(".VS_DocumentCategoryId").val());
+            fileData.append("DocumentId", formDiv.find(".VS_DocumentId").val());
+            fileData.append("DocOrCertNumber", formDiv.find(".VS_DocOrCertNumber").val());
+            fileData.append("IssueDate", formDiv.find(".VS_IssueDate").val());
+            fileData.append("IssueAuthority", formDiv.find(".VS_IssueAuthority").val());
+            fileData.append("IsRequired", formDiv.find(".VS_IsRequired").val());
+
+            fileData.append("SavedFileName", formDiv.find(".VS_SavedFileName").val());
+            fileData.append("FileType", formDiv.find(".VS_FileType").val());
+
+            $.ajax({
+                url: '@Url.Action("SaveFile", "EDP")',
+                type: "POST",
+                contentType: false,
+                processData: false,
+                data: fileData,
+                success: function (result) {
+
+                    formDiv.find(".VS_Id").val(result.id);
+                    formDiv.find(".VS_SavedFileName").val(result.savedFileName);
+                    formDiv.find(".VS_OriginalFileName").val(result.originalFileName);
+                    formDiv.find(".VS_OriginalFileNames").html(result.originalFileName);
+                    formDiv.find(".VS_FileType").val(result.fileType);
+                    formDiv.find(".VS_DownloadLink").attr("href", result.documentNameFileType_EncString);
+                    formDiv.find(".VS_ViewLink").attr("href", result.documentNameFileType_EncString);
+                    formDiv.find(".VS_UploadConfirmBtn").show();
+                    formDiv.find(".VS_DownloadLink").show();
+                    formDiv.find(".VS_ViewLink").show();
+                    formDiv.find(".removebtn").show();
+                    formDiv.find(".VS_File_Error").html("");
+                    formDiv.find(".VS_File").val("");
+                    formDiv.find(".VS_File").hide();
+
+                    HideLoader();
+
+                    $.notify("File Uploaded Successfully", "success");
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+    }
+
+    function applicationCheckExist() {
+
+        var res;
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("CheckApplicationExist", "EDP")',
+            data: {
+                schemeId: 0,
+                userId: 0,
+                applicationId: $("#MasterDetails_Id").val(),
+                mobileNumber: $("#MobileNumberDisplay").val(),
+                aadharNumber: $("#Scheme_GeneralDetails_AadharNumber").val(),
+                familyCardNumber: $("#Scheme_GeneralDetails_FamilyCardNumber").val()
+            },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                res = data;
+            }
+        });
+
+        return res;
+    }
+
+</script>

@@ -1,0 +1,21 @@
+﻿
+@{
+    Layout = null;
+
+    string? LoginType = HttpContextAccessor?.HttpContext?.Session.GetString("LoginType")?.ToString();
+    
+}
+
+<div style="text-align:center;background: #e9ebe6;height: 100%;width: 100%;">
+    <img src="~/images/somthing_went_wrong_image.jpg" />
+    <br />
+    @if (LoginType == "APPLICANT")
+    {
+        <a asp-action="Index" asp-controller="Applicant">Go Back</a>
+    }
+    else
+    {
+        <a asp-action="Applications" asp-controller="User">Go Back</a>
+    }
+</div>
+

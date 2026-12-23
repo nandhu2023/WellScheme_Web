@@ -1,0 +1,317 @@
+﻿@model EDPModel
+
+@{
+    Layout = null;
+    List<string> NSFDC_schemes = new List<string> { "NSFDC-TL", "NSFDC-MCF", "NSFDC-MSY", "NSFDC-MAY", "NSFDC-LVY", "NSFDC-GBS", "NSFDC-SUY", "NSFDC-ELS" };
+    List<string> NSKFDC_schemes = new List<string> { "NSKFDC-MSY", "NSKFDC-MAY", "NSKFDC-MCF", "NSKFDC-GTL", "NSKFDC-EL", "NSKFDC-SUY", "NSKFDC-SPUC", "NSKFDC-SPSRV", "NSKFDC-SM", "NSKFDC-GB", "NSKFDC-SDT" };
+    List<string> NSTFDC_schemes = new List<string> { "NSTFDC-TL", "NSTFDC-AMSY", "NSTFDC-ASRY", "NSTFDC-TFDES" };
+}
+
+@if (Model.MasterDetails.SchemeCode != "SHG" && Model.MasterDetails.SchemeCode != "PM-AJAY-GROUP" && Model.MasterDetails.SchemeCode != "NSTFDC-MCSFSGH")
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="tradeDetailsHeader">
+                Trade Details
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.ActivityId, new { @class = "required", data_i18n = "tradeActivity" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.ActivityId, Model.Scheme_TradeDetails.ActivityList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.ActivityId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.DomainId, new { @class = "required", data_i18n = "tradeDomain" })
+                        @Html.HiddenFor(m => m.Scheme_TradeDetails.DomainId)
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.DomainString,  new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.DomainId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6" id="SubDomainDivContainer">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.SubDomainId, new { @class = "required", data_i18n = "tradeSubDomain" })
+                        @Html.HiddenFor(m => m.Scheme_TradeDetails.SubDomainId)
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.SubDomainString,  new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.SubDomainId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6" id="SubDomainOthersdiv">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.SubDomainOthers, new { @class = "required", data_i18n = "subDomainOthers" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.SubDomainOthers,  new { @class = "form-control" , autocomplete ="off"})
+                        <span class="SubDomainOthersError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="ActivityOthersdiv">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.ActivityOthers, new { @class = "", data_i18n = "activityOthers" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.ActivityOthers,  new { @class = "form-control" , autocomplete ="off"})
+                        <span class="ActivityOthersError text-danger"></span>
+                    </div>
+                </div>
+                @* <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.SkillRequirement, new { @class = "required", data_i18n = "tradeSkillRequirement" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.SkillRequirement, Model.Scheme_TradeDetails.SkillRequirement_List,  new { @class = "form-select" , autocomplete ="off"})
+                        <span class="ActivityOthersError text-danger"></span>
+                    </div>
+                </div> *@
+            </div>
+        </div>
+    </div>
+}
+
+@if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+{
+
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="tradeLocationHeader">
+                Trade Location Address
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Street1, new { @class = "required", data_i18n = "tradeStreet1" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.TradeLocation_Street1,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.TradeLocation_Street1,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Street2, new { @class = "required", data_i18n = "tradeStreet2" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.TradeLocation_Street2,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.TradeLocation_Street2,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Village, new { @class = "required", data_i18n = "tradeVillage" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.TradeLocation_Village,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.TradeLocation_Village,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_DistrictId, new { @class = "required", data_i18n = "tradeDistrict" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.TradeLocation_DistrictId, Model.Scheme_GeneralDetails.DistrictList, new { @class = "form-select" , autocomplete ="off", @readonly="readonly"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.TradeLocation_DistrictId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_TalukId, new { @class = "required", data_i18n = "tradeTaluk" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.TradeLocation_TalukId, Model.Scheme_TradeDetails.TradeLocation_TalukList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.TradeLocation_TalukId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Pincode, new { @class = "required", data_i18n = "tradePincode" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.TradeLocation_Pincode,  new { @class = "form-control  vs_pincode_number_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.TradeLocation_Pincode,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+{
+
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="nskfdcSchemeDetailsHeader">
+                Scheme Details
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.IsTrainedUnderNSKFDC, new { @class = "required", data_i18n = "isTrainedUnderNSKFDC" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.IsTrainedUnderNSKFDC, Model.Scheme_TradeDetails.IsTrainedUnderNSKFDC_List,  new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.IsTrainedUnderNSKFDC,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.BeneficiaryCategory, new { @class = "required", data_i18n = "beneficiaryCategory" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.BeneficiaryCategory, Model.Scheme_TradeDetails.BeneficiaryCategory_List,  new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.BeneficiaryCategory,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.MSIdNo, new { @class = "BeneficiaryCategory_AppendRequiredClassHere ", data_i18n = "msIdNo" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.MSIdNo,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.MSIdNo,"", new { @class = "text-danger error_message_box MSIdNo_Custome_Error"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.RelationWithSafaiKaramachari, new { @class = "required", data_i18n = "relationSafaiKaramchari" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.RelationWithSafaiKaramachari, Model.Scheme_TradeDetails.RelationWithSafaiKaramachari_List,  new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.RelationWithSafaiKaramachari,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanDetails, new { @class = "required", data_i18n = "prevNSKFDCLoanDetails" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanDetails,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanDetails,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanAvailedFor, new { @class = "required", data_i18n = "prevNSKFDCLoanAvailedFor" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanAvailedFor, Model.Scheme_TradeDetails.PreviousNSKFDCLoanAvailedFor_List,  new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanAvailedFor,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanTradeAndYear, new { @class = "required", data_i18n = "prevNSKFDCLoanTradeYear" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanTradeAndYear,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanTradeAndYear,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanAmount, new { @class = "required", data_i18n = "prevNSKFDCLoanAmount" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanAmount,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanAmount,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.NameOfTheOrganizationApplicantWorking, new { @class = "required", data_i18n = "applicantOrgName" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.NameOfTheOrganizationApplicantWorking,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.NameOfTheOrganizationApplicantWorking,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.WorkingOrganizationAddress, new { @class = "required", data_i18n = "workingOrgAddress" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.WorkingOrganizationAddress,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.WorkingOrganizationAddress,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.IsPriorExperienceInRelevantField, new { @class = "required", data_i18n = "priorExperienceField" })
+                        @Html.DropDownListFor(m => m.Scheme_TradeDetails.IsPriorExperienceInRelevantField, Model.Scheme_TradeDetails.IsPriorExperienceInRelevantField_List,  new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.IsPriorExperienceInRelevantField,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+}
+
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header" data-i18n="projectCostHeader">
+            Project Cost (Rs.)
+        </h4>
+
+        <div class="row">
+            @if (Model.MasterDetails.SchemeCode == "SHG" || Model.MasterDetails.SchemeCode == "PM-AJAY-GROUP")
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.ProjectCost, new { @class = "required", data_i18n = "projectCost" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.ProjectCost,  new { @class = "form-control vs_number_only_field"  ,@maxlength="10", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.ProjectCost,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+            }
+            else
+            {
+                @Html.HiddenFor(m => m.Scheme_TradeDetails.ProjectCost)
+            }
+
+            @if (Model.MasterDetails.SchemeCode != "SHG" && Model.MasterDetails.SchemeCode != "PM-AJAY-GROUP")
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.CostofFixedAssets, new { @class = "required", data_i18n = "costOfFixedAssets" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.CostofFixedAssets,  new { @class = "form-control vs_number_only_field"  ,@maxlength="10", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.CostofFixedAssets,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.CostOfMachinery, new { @class = "required", data_i18n = "costOfMachinery" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.CostOfMachinery,  new { @class = "form-control vs_number_only_field"  ,@maxlength="10", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.CostOfMachinery,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.CostOfLandBuildingRawMaterial, new { @class = "required", data_i18n = "costOfLandBuildingRawMaterial" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.CostOfLandBuildingRawMaterial,  new { @class = "form-control vs_number_only_field"  ,@maxlength="10", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.CostOfLandBuildingRawMaterial,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.WorkingCapital, new { @class = "required", data_i18n = "workingCapital" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.WorkingCapital,  new { @class = "form-control vs_number_only_field"  ,@maxlength="10", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.WorkingCapital,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.MiscellaneousCost, new { @class = "required", data_i18n = "miscellaneousCost" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.MiscellaneousCost,  new { @class = "form-control vs_number_only_field"  ,@maxlength="10", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.MiscellaneousCost,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_TradeDetails.Total, new { @class = "required", data_i18n = "totalProjectCost" })
+                        @Html.TextBoxFor(m => m.Scheme_TradeDetails.Total,  new { @class = "form-control vs_number_only_field"  ,@maxlength="10", autocomplete ="off", @readonly="readonly"})
+                        @Html.ValidationMessageFor(m => m.Scheme_TradeDetails.Total,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $("#Scheme_TradeDetails_TradeLocation_DistrictId").change(function () {
+            loadTradeLocationTaluk();
+        });
+
+    });
+
+    function loadTradeLocationTaluk() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'TALUK', schemeid: -2, isgeneral: 1, configid: $("#Scheme_TradeDetails_TradeLocation_DistrictId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#Scheme_TradeDetails_TradeLocation_TalukId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#Scheme_TradeDetails_TradeLocation_TalukId").html(optionString);
+            }
+        });
+    }
+</script>

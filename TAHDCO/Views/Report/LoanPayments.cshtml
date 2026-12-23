@@ -1,0 +1,135 @@
+﻿@model ReportModel
+
+@{
+    Layout = null;
+}
+
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header">
+            Loan Recovery - Payments
+
+        </h4>
+        <p style="text-align: end;">(<b>Note</b>: Search will be applicable for the Scheme Name, Application Id, Application Status, Loan Id, Loan Intervals, Mode of Payment columns <b>Only</b>)</p>
+        <p style="text-align: center;"><span class="exportpr" id="Recoveryprocssdexport" style="display:none"> Export is processing...</span></p>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped" id="table_LoanPayments_Configuration">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Scheme Name</th>
+                        <th>Application Id</th>
+                        <th>Application Status</th>
+                        <th>Submitted Date</th>
+                        <th>Loan Id</th>
+                        <th>Loan Amount (Rs.)</th>
+                        <th>Interest Percentage</th>
+                        <th>Loan Payment Tenure</th>
+                        <th>EMI Starts From</th>
+                        <th>Loan Intervals</th>
+                        <th>Period</th>
+                        <th>Principal (Rs.)</th>
+                        <th>Interest  (Rs.)</th>
+                        <th>Total Payment  (Rs.)</th>
+                        <th>Mode of Payment</th>
+                        <th>Paid Amount (Rs.)</th>
+                        <th>Paid date and time</th>
+                        <th>Balance  (Rs.)</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#Recoveryprocssdexport").hide();
+        var dq = @(Json.Serialize(Model));
+        $('#table_LoanPayments_Configuration').DataTable({
+            serverSide: true,
+            processing: true,
+            ordering: false,
+            "language": {
+            processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span> '
+            },
+            lengthMenu: [[10, 25, 50, 1000], [10, 25, 50, 1000]],
+            ajax: {
+                url: '/report/LoanPayments1',
+                type: "POST",
+                data: function (d) {
+                    d.reportFilterModel = dq.reportFilter;
+                    // You can add more parameters as needed
+                }
+            },
+
+            dom: 'lBfrtip',
+            "buttons": [
+                {
+                    text: 'Export CSV',
+                    action: function (e, dt, node, config) {
+                        $("#Recoveryprocssdexport").show();
+                        $.ajax({
+                            "url": "/report/ExportApplicationInfo",
+                            type: "POST",
+                            data: {
+                                reportFilterModel: dq.reportFilter,
+                                reportType: "LOAN_RECOVERY_PAYMENTS"
+                                // You can add more parameters as needed
+                            },
+                            xhrFields: {
+                                responseType: 'blob'
+                            },
+                            "success": function (res, status, xhr) {
+
+                                $("#Recoveryprocssdexport").hide();
+                                $.notify("File downloaded succesfully", "success");
+                                var blob = new Blob([res], { type: "application/octetstream" });
+                                let fileName = "Export_LoanPayments_" + moment(new Date()).format("DDMMYYYYHHMMss") + ".xlsx"
+                                //Check the Browser type and download the File.
+                                var isIE = false || !!document.documentMode;
+                                if (isIE) {
+                                    window.navigator.msSaveBlob(blob, fileName);
+                                } else {
+                                    var url = window.URL || window.webkitURL;
+                                    link = url.createObjectURL(blob);
+                                    var a = document.createElement("a");
+                                    a.setAttribute("download", fileName);
+                                    a.setAttribute("href", link);
+                                    document.body.appendChild(a);
+                                    a.click();
+                                    document.body.removeChild(a);
+                                }
+                            },
+                            error: function (data) {
+                                $.notify("failed to downloaded!", "error");
+                            }
+                        });
+                    }
+                },],
+            columns: [
+                { data: 'serialNo' },
+                { data: 'scheme_Name' },
+                { data: 'application_Id' },
+                { data: 'application_Status' },
+                { data: 'submittedDate' },
+                { data: 'loan_Id' },
+                { data: 'loan_Amount_Rs' },
+                { data: 'interest_Percentage' },
+                { data: 'loan_Payment_Tenure' },
+                { data: 'eMI_Starts_From' },
+                { data: 'loan_Intervals' },
+                { data: 'period' },
+                { data: 'principal_Rs' },
+                { data: 'interest_Rs' },
+                { data: 'total_Payment_Rs' },
+                { data: 'mode_of_Payment' },
+                { data: 'paid_Amount_Rs' },
+                { data: 'paid_date_and_time' },
+                { data: 'balance_Rs' },
+            ],
+        });
+    });
+</script>

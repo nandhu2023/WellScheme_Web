@@ -1,0 +1,85 @@
+﻿@model LoanPaymentScheduleModel
+
+@{
+    Layout = null;
+}
+<div class="col-lg-12 col-xs-12" id="loansummary">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header">
+            Loan Payment Summary
+        </h4>
+        <div class="row">
+            <div class="col-md-4">
+                @{
+                    var emi = Model?.loanPaymentSummary?.EMI;
+                    var TotalInterestPayable = Model?.loanPaymentSummary?.TotalInterestPayable;
+                    var TotalPayment = Model?.loanPaymentSummary?.TotalPayment;
+                }
+                <div class="form-group">
+                    @Html.LabelFor(m => m.loanPaymentSummary.EMI,  new { @class = "required"})
+                    <input name="loanPaymentSchedule.loanPaymentSummary.EMI" value="@emi" class="form-control" readonly autocomplete="off" />
+                    @Html.ValidationMessageFor(m => m.loanPaymentSummary.EMI,"", new { @class = "text-danger FirstNameerror error_message_box"})
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.loanPaymentSummary.TotalInterestPayable,  new { @class = "required"})
+                    <input name="loanPaymentSchedule.loanPaymentSummary.TotalInterestPayable" value="@TotalInterestPayable" class="form-control" readonly autocomplete="off" />
+                    @Html.ValidationMessageFor(m => m.loanPaymentSummary.TotalInterestPayable,"", new { @class = "LastNameerror text-danger" })
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.loanPaymentSummary.TotalPayment,  new { @class = "required"})
+                    <input name="loanPaymentSchedule.loanPaymentSummary.TotalPayment" value="@TotalPayment" class="form-control" readonly autocomplete="off" />
+                    @Html.ValidationMessageFor(m => m.loanPaymentSummary.TotalPayment,"", new { @class = "LastNameerror text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header">
+            Loan Payment by Schedule
+        </h4>
+        <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+            <thead>
+                <tr>
+                    <th>S No</th>
+                    <th>Year</th>
+                    <th>Principal</th>
+                    <th>Interest</th>
+                    <th>Total Payment</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.LoanPaymentScheduleList != null && Model.LoanPaymentScheduleList.Count > 0)
+                {
+                    int num = 1;
+
+                    foreach (LoanPaymentScheduleModel item in Model.LoanPaymentScheduleList)
+                    {
+                        <tr>
+                            <td>@num</td>
+                            <td>@item.year</td>
+                            <td>@item.Principle</td>
+                            <td>@item.Interest</td>
+                            <td>@item.TotalPayment</td>
+                            <td>@item.Balance</td>
+                        </tr>
+
+                        num++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6">No Records</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

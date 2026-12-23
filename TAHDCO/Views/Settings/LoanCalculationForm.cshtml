@@ -1,0 +1,82 @@
+﻿@model LoanCalculationConfigurationModel
+
+@{
+    Layout = null;
+}
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<style>
+    .form-group {
+        margin-bottom: 10px;
+    }
+</style>
+<form class="configuration-form" data-ajax="true" data-ajax-method="post" data-ajax-success="successCalculation" data-ajax-failure="failureCalculation" asp-action="GetLoanCalculationForm" asp-controller="Settings">
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m=>m.Id)
+    @Html.HiddenFor(m=>m.SchemeId, new {id="idd"})
+
+    <div class="row">
+
+        <div class="col-md-12 col-lg-12 col-sm-12">
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.CommunityId,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.DropDownListFor(m => m.CommunityId, Model.CommunityList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.CommunityId,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.ValidFrom,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.ValidFrom,  new { @class = "required form-control" , @onchange="$('#Validationmsg').text('')"})
+                    @Html.ValidationMessageFor(m => m.ValidFrom,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.ValidTo,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.ValidTo,  new { @class = "required form-control" , @onchange="$('#Validationmsg').text('')"})
+                    @Html.ValidationMessageFor(m => m.ValidTo,"", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12" align="right">
+        <br />
+        <p id="Validationmsg" style="font-size: large;" class="text-danger"></p>
+        <div class="form-group btn-container">
+            <button type="submit" class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-secondary" onclick="$('#LoanCalculation_Form_Model_Close_btn').click()" id="ResetButon">Cancel</button>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var minDate = new Date(2000, 1, 1);
+        $('#ValidFrom').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY hh:mm A'
+            }
+        });
+        $('#ValidTo').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY hh:mm A'
+            }
+        });
+    });
+</script>

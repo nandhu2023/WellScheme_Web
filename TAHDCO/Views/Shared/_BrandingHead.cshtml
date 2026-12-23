@@ -1,0 +1,44 @@
+@model TAHDCO.Models.BrandingHeadOptions
+@*
+    Branding values for the <head> of every layout, from Settings > General Configuration:
+    title, meta description, favicon, theme colours and the
+    values used by client-side scripts (window.APP_BRAND).
+    Render it after the layout's stylesheets so css/theme-dynamic.css overrides main.css.
+*@
+@{
+    AppGeneralSettings brand = GeneralConfigService.GetSettings();
+    BrandingHeadOptions options = Model ?? new BrandingHeadOptions();
+    string title = string.IsNullOrWhiteSpace(options.Title) ? brand.TabTitle : options.Title;
+    string description = options.Description ?? brand.MetaDescription;
+
+    var clientBrand = new
+    {
+        shortName = brand.ShortName,
+        shortNameTa = brand.ShortNameTamil,
+        organizationName = brand.OrganizationName,
+        organizationNameTa = brand.OrganizationNameTamil,
+        loaderImage = brand.LoaderImage
+    };
+}
+<title>@title</title>
+@if (!string.IsNullOrWhiteSpace(description))
+{
+    <meta name="description" content="@description" />
+}
+@if (!string.IsNullOrWhiteSpace(brand.Favicon))
+{
+    <link rel="shortcut icon" href="@brand.Favicon" />
+}
+@if (options.IncludeTheme)
+{
+    <style>
+        :root {
+        @foreach (var themeVar in brand.ThemeVariables)
+        {
+            @Html.Raw($"    {themeVar.Key}: {themeVar.Value};\n")
+        }
+        }
+    </style>
+    <link href="~/css/theme-dynamic.css" rel="stylesheet" asp-append-version="true" />
+}
+<script>window.APP_BRAND = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(clientBrand));</script>

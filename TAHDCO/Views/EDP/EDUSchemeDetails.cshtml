@@ -1,0 +1,2192 @@
+@model EDPModel
+
+@{
+}
+
+<style>
+    .TableInputBox {
+        min-width: 100px;
+    }
+</style>
+
+@if (Model.EDUModel != null)
+{
+    @Html.HiddenFor(m=>m.EDUModel.Id)
+
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header">
+                Identification Upload
+            </h4>
+            <div class="row Class_DisableFieldsForSubForm">
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ApplicantAadhar_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            @if (Model.EDUModel.ApplicantAadhar_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="ApplicantAadhar" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.ApplicantAadhar_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.ApplicantAadhar_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.ApplicantAadhar_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.ApplicantAadhar_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.ApplicantAadhar_Saved_FileName + "~" + Model.EDUModel.ApplicantAadhar_FileExtention + "~" + Model.EDUModel.ApplicantAadhar_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.ApplicantAadhar_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ApplicantFamilyCard_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">@if (Model.EDUModel.ApplicantFamilyCard_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="ApplicantFamilyCard" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.ApplicantFamilyCard_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.ApplicantFamilyCard_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.ApplicantFamilyCard_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.ApplicantFamilyCard_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.ApplicantFamilyCard_Saved_FileName + "~" + Model.EDUModel.ApplicantFamilyCard_FileExtention + "~" + Model.EDUModel.ApplicantFamilyCard_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style=" cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.ApplicantFamilyCard_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ApplicantVoterId_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            @if (Model.EDUModel.ApplicantVoterId_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="ApplicantVoterId" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.ApplicantVoterId_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.ApplicantVoterId_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.ApplicantVoterId_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.ApplicantVoterId_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.ApplicantVoterId_Saved_FileName + "~" + Model.EDUModel.ApplicantVoterId_FileExtention + "~" + Model.EDUModel.ApplicantVoterId_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.ApplicantVoterId_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ApplicantPANCard_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+
+                            @if (Model.EDUModel.ApplicantPANCard_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="ApplicantPANCard" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.ApplicantPANCard_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.ApplicantPANCard_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.ApplicantPANCard_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.ApplicantPANCard_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.ApplicantPANCard_Saved_FileName + "~" + Model.EDUModel.ApplicantPANCard_FileExtention + "~" + Model.EDUModel.ApplicantPANCard_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style=" cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.ApplicantPANCard_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 col-xs-12">
+        <h4 class="vs-sub-group-header">
+            Particulars of the Course
+        </h4>
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <div class="row Class_DisableFieldsForSubForm">
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Study,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.Study, Model.EDUModel.StudyList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Study,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-6 StudyExtendFields">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.AccreditationStatusOfUniversity_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.AccreditationStatusOfUniversity_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="AccreditationStatusOfUniversity" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.AccreditationStatusOfUniversity_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.AccreditationStatusOfUniversity_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.AccreditationStatusOfUniversity_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.AccreditationStatusOfUniversity_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.AccreditationStatusOfUniversity_Saved_FileName + "~" + Model.EDUModel.AccreditationStatusOfUniversity_FileExtention + "~" + Model.EDUModel.AccreditationStatusOfUniversity_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.AccreditationStatusOfUniversity_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-md-6 StudyExtendFields">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ConfirmationAdmission_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.ConfirmationAdmission_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="ConfirmationAdmission" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.ConfirmationAdmission_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.ConfirmationAdmission_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.ConfirmationAdmission_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.ConfirmationAdmission_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.ConfirmationAdmission_Saved_FileName + "~" + Model.EDUModel.ConfirmationAdmission_FileExtention + "~" + Model.EDUModel.ConfirmationAdmission_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.ConfirmationAdmission_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-md-6 StudyExtendFields">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.AccreditationStatusOfTheCourse_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.AccreditationStatusOfTheCourse_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="AccreditationStatusOfTheCourse" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.AccreditationStatusOfTheCourse_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.AccreditationStatusOfTheCourse_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.AccreditationStatusOfTheCourse_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.AccreditationStatusOfTheCourse_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.AccreditationStatusOfTheCourse_Saved_FileName + "~" + Model.EDUModel.AccreditationStatusOfTheCourse_FileExtention + "~" + Model.EDUModel.AccreditationStatusOfTheCourse_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.AccreditationStatusOfTheCourse_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.WhetherUnder,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.WhetherUnder, Model.EDUModel.WhetherUnderList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.WhetherUnder,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CourseCategory,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.CourseCategory, Model.EDUModel.CourseCategoryList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CourseCategory,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Course,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.Course, Model.EDUModel.CourseList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Course,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CourseDuration,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CourseDuration, new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CourseDuration,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.AdmissionOfConfirmationYear,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.AdmissionOfConfirmationYear, new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.AdmissionOfConfirmationYear,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.BonafideCertificate_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.BonafideCertificate_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="BonafideCertificate" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.BonafideCertificate_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.BonafideCertificate_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.BonafideCertificate_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.BonafideCertificate_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.BonafideCertificate_Saved_FileName + "~" + Model.EDUModel.BonafideCertificate_FileExtention + "~" + Model.EDUModel.BonafideCertificate_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style=" cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.BonafideCertificate_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.DateOfCommencementOfCourse,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.DateOfCommencementOfCourse, new { @class = "form-control date_only_field_with_future_date" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.DateOfCommencementOfCourse,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.DateOfCompletionOfCourse,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.DateOfCompletionOfCourse, new { @class = "form-control date_only_field_with_future_date" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.DateOfCompletionOfCourse,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.NameOfTheCollege,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.NameOfTheCollege, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.NameOfTheCollege,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ApprovedBy,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.ApprovedBy, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.ApprovedBy,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.AddressOfTheInstitution,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.AddressOfTheInstitution, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.AddressOfTheInstitution,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 col-xs-12">
+        <h4 class="vs-sub-group-header vs_ca_accordion">
+            Applicant Educational/Scholarship Documents
+        </h4>
+        <div class="form-cont-sdw form-cont-sdw-common-fields vs_ca_panel" style="overflow-x: auto;">
+            <div class="row Class_DisableFieldsForSubForm">
+                <div class="col-md-12">
+                    <table class="table table-bordered table-hover table-striped" id="example_table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Examination</th>
+                                <th>Board/Institution/ University</th>
+                                <th>Doc / Cert. No</th>
+                                <th>Year of passing</th>
+                                <th>Percentage of Mark</th>
+                                <th>Upload</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.EDUModel.EducationDocumentList?.ToList().Count() > 0)
+                            {
+                                int num = 1;
+
+                                for (int i = 0; i < Model.EDUModel.EducationDocumentList.Count; i++)
+                                {
+                                    @Html.HiddenFor(m => Model.EDUModel.EducationDocumentList[i].Id)
+                                    @Html.HiddenFor(m => Model.EDUModel.EducationDocumentList[i].MasterId)
+
+                                    <tr>
+                                        <td>@num</td>
+                                        <td>
+                                            @Model.EDUModel.EducationDocumentList[i].Examination
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.EducationDocumentList[i].BoardOrInstitutionOrUniversity,  new { @class = "form-control TableInputBox" , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.EducationDocumentList[i].DocCertNo,  new { @class = "form-control TableInputBox" , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.EducationDocumentList[i].YearOfPassing,  new { @class = "form-control TableInputBox vs_number_only_field" , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.EducationDocumentList[i].PercentageOfMark,  new { @class = "form-control TableInputBox vs_decimal_only_field" , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            <div class="FileUploadContainer">
+
+                                                @if (Model.EDUModel.EducationDocumentList[i].Document_Saved_FileName != null && Model.EDUModel.EducationDocumentList[i].Document_Saved_FileName != "")
+                                                {
+                                                <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                                                }else{
+                                
+                                                <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                                                }
+                                                <input type="hidden" class="InputFieldName" value="EDUDocumentUpload-@Model.EDUModel.EducationDocumentList[i].Id" />
+                                                @Html.HiddenFor(m => Model.EDUModel.EducationDocumentList[i].Document_Saved_FileName, new {@class="Saved_FileName"})
+                                                @Html.HiddenFor(m => Model.EDUModel.EducationDocumentList[i].Document_Original_FileName, new {@class="Original_FileName"})
+                                                @Html.HiddenFor(m => Model.EDUModel.EducationDocumentList[i].Document_FileExtention, new {@class="FileExtention"})
+
+                                                @if (Model.EDUModel.EducationDocumentList[i].Document_Saved_FileName != null && Model.EDUModel.EducationDocumentList[i].Document_Saved_FileName != "")
+                                                {
+                                                    var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.EducationDocumentList[i].Document_Saved_FileName + "~" + Model.EDUModel.EducationDocumentList[i].Document_FileExtention + "~" + Model.EDUModel.EducationDocumentList[i].Document_Original_FileName);
+                                                    var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                                    <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                                    <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                                                }
+                                                else
+                                                {
+                                                    <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;display:none;"></a>
+                                                    <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+
+                                    num = num + 1;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 col-xs-12">
+        <h4 class="vs-sub-group-header vs_ca_accordion">
+            Fees Structure/ Loan Required
+        </h4>
+        <div class="form-cont-sdw form-cont-sdw-common-fields vs_ca_panel" style="overflow-x: auto;">
+            <div class="row">
+
+                <div class="col-md-12">
+                    <table class="table table-bordered table-hover table-striped" id="Table_Fees_Struct">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Data</th>
+                                <th>Tuition</th>
+                                <th>Examination</th>
+                                <th>Book/Stationery/Equipment</th>
+                                <th>Hostel</th>
+                                <th>Mess</th>
+                                <th>Other</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.EDUModel.LoanAmountDetail?.ToList().Count() > 0)
+                            {
+                                for (int i = 0; i < Model.EDUModel.LoanAmountDetail.Count; i++)
+                                {
+                                    @Html.HiddenFor(m => Model.EDUModel.LoanAmountDetail[i].Id)
+                                    @Html.HiddenFor(m => Model.EDUModel.LoanAmountDetail[i].MasterId)
+
+                                    string validClass = "";
+
+                                    if (Model.EDUModel.LoanAmountDetail[i].IsValid)
+                                    {
+                                        validClass = " ValidLoanRecord";
+                                    }
+
+                                    <tr class="CalcParentBox ActualLoanBox">
+                                        <td rowspan="2" style="vertical-align: middle;text-align: center;">
+                                            <div style="width: 45px;">
+                                                @Model.EDUModel.LoanAmountDetail[i].Particulars
+                                            </div>
+                                        </td>
+                                        <td style="vertical-align: middle;">
+                                            <div style="width: 75px;">
+                                                Fees in Rs
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Actual_TuitionFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees TuitionFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Actual_ExaminationFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees ExaminationFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Actual_BookOrStationaryOrEquipmentFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees BookOrStationaryOrEquipmentFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Actual_HostelFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees HostelFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Actual_MessFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees MessFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Actual_OtherFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees OtherFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Actual_TotalFees,  new { @class = "form-control TableInputBox vs_decimal_only_field TotalFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                    </tr>
+
+                                    <tr class="CalcParentBox">
+                                        <td style="vertical-align: middle;">
+                                            <div style="width: 75px;">
+                                                Loan in Rs
+                                            </div>
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Required_TuitionFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees TuitionFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Required_ExaminationFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees ExaminationFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Required_BookOrStationaryOrEquipmentFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees BookOrStationaryOrEquipmentFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Required_HostelFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees HostelFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Required_MessFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees MessFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Required_OtherFees,  new { @class = "form-control TableInputBox vs_decimal_only_field ParticularFees OtherFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(m => Model.EDUModel.LoanAmountDetail[i].Required_TotalFees,  new { @class = "form-control TableInputBox vs_decimal_only_field TotalFees "+validClass , autocomplete ="off"})
+                                        </td>
+                                    </tr>
+
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 col-xs-12">
+        <h4 class="vs-sub-group-header">
+            Fees Document Upload
+        </h4>
+        <div class="form-cont-sdw form-cont-sdw-common-fields" style="overflow-x: auto;">
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.FeesStructure_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.FeesStructure_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="FeesStructure" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.FeesStructure_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.FeesStructure_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.FeesStructure_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.FeesStructure_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.FeesStructure_Saved_FileName + "~" + Model.EDUModel.FeesStructure_FileExtention + "~" + Model.EDUModel.FeesStructure_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.FeesStructure_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.LoanRequired_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.LoanRequired_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="LoanRequired" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.LoanRequired_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.LoanRequired_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.LoanRequired_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.LoanRequired_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.LoanRequired_Saved_FileName + "~" + Model.EDUModel.LoanRequired_FileExtention + "~" + Model.EDUModel.LoanRequired_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style=" cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.LoanRequired_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 col-xs-12">
+        <h4 class="vs-sub-group-header">
+            Course Completion Outcome
+        </h4>
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <div class="row Class_DisableFieldsForSubForm">
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SOBHTCCOCGHOIYPOE,  new { @class = "required"})
+                        @Html.TextAreaFor(m => m.EDUModel.SOBHTCCOCGHOIYPOE, new { @class = "form-control" , autocomplete ="off"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ExpectedIncomePerMonth,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.ExpectedIncomePerMonth, new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.ExpectedIncomePerMonth,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.AnticipatedExpensesPerMonth,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.AnticipatedExpensesPerMonth, new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.AnticipatedExpensesPerMonth,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.AmountAvailableForRepaymentOfLoanPerMonth,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.AmountAvailableForRepaymentOfLoanPerMonth, new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.AmountAvailableForRepaymentOfLoanPerMonth,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 col-xs-12">
+        <h4 class="vs-sub-group-header vs_ca_accordion CoApplicantInformationForm_vs_ca_accordion">
+            Co- Applicant Information
+        </h4>
+        <div class="form-cont-sdw form-cont-sdw-common-fields vs_ca_panel" id="CoApplicantInformationForm">
+            <div class="row Class_DisableFieldsForSubForm">
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.RelationhipToApplicant,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.RelationhipToApplicant, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.RelationhipToApplicant,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssFirstName,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssFirstName, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssFirstName,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssLastName,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssLastName, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssLastName,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.FatherName,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.FatherName, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.FatherName,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssCommunity,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.CoBorrowerssCommunity, Model.Scheme_GeneralDetails.CommunityList, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssCommunity,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssCast,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.CoBorrowerssCast, Model.EDUModel.CoApplicantCastList, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssCast,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssMobile,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssMobile, new { @class = "form-control vs_mobile_number_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssMobile,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssEmailId,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssEmailId, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssEmailId,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssDOB,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssDOB, new { @class = "form-control date_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssDOB,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssAge,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssAge, new { @class = "form-control CoBorrowerssAge vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssAge,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssGender,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.CoBorrowerssGender, Model.EDUModel.GenderList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssGender,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <br>
+                    <h5 class="vs-sub-group-header" style="background: #7a7a7a;">
+                        Co- Applicant Address
+                    </h5>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssStreet1,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssStreet1, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssStreet1,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssStreet2,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssStreet2, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssStreet2,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssVillageOrCity,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssVillageOrCity, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssVillageOrCity,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssDistrict,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.CoBorrowerssDistrict, Model.Scheme_GeneralDetails.DistrictList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssDistrict,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssTaluk,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.CoBorrowerssTaluk, Model.EDUModel.TalukList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssTaluk,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoBorrowerssPincode,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoBorrowerssPincode, new { @class = "form-control vs_pincode_number_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoBorrowerssPincode,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <br>
+                    <h5 class="vs-sub-group-header" style="background: #7a7a7a;">
+                        Co- Applicant Identification
+                    </h5>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoApplicantAadharNumber,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoApplicantAadharNumber, new { @class = "form-control vs_aadhaar_number_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoApplicantAadharNumber,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoApplicantFamilyCardNumber,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoApplicantFamilyCardNumber, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoApplicantFamilyCardNumber,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoApplicantVoterIdNumber,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoApplicantVoterIdNumber, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoApplicantVoterIdNumber,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoApplicantPANCardNumber,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.CoApplicantPANCardNumber, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.CoApplicantPANCardNumber,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <br>
+                    <h5 class="vs-sub-group-header" style="background: #7a7a7a;">
+                        Co-Applicant Identification Upload
+                    </h5>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoApplicantAadhar_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.CoApplicantAadhar_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="CoApplicantAadhar" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.CoApplicantAadhar_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.CoApplicantAadhar_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.CoApplicantAadhar_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.CoApplicantAadhar_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.CoApplicantAadhar_Saved_FileName + "~" + Model.EDUModel.CoApplicantAadhar_FileExtention + "~" + Model.EDUModel.CoApplicantAadhar_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.CoApplicantAadhar_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoApplicantFamilyCard_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.CoApplicantFamilyCard_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="CoApplicantFamilyCard" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.CoApplicantFamilyCard_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.CoApplicantFamilyCard_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.CoApplicantFamilyCard_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.CoApplicantFamilyCard_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.CoApplicantFamilyCard_Saved_FileName + "~" + Model.EDUModel.CoApplicantFamilyCard_FileExtention + "~" + Model.EDUModel.CoApplicantFamilyCard_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.CoApplicantFamilyCard_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoApplicantVoterId_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.CoApplicantVoterId_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="CoApplicantVoterId" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.CoApplicantVoterId_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.CoApplicantVoterId_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.CoApplicantVoterId_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.CoApplicantVoterId_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.CoApplicantVoterId_Saved_FileName + "~" + Model.EDUModel.CoApplicantVoterId_FileExtention + "~" + Model.EDUModel.CoApplicantVoterId_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style=" cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.CoApplicantVoterId_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CoApplicantPANCard_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.CoApplicantPANCard_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="CoApplicantPANCard" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.CoApplicantPANCard_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.CoApplicantPANCard_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.CoApplicantPANCard_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.CoApplicantPANCard_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.CoApplicantPANCard_Saved_FileName + "~" + Model.EDUModel.CoApplicantPANCard_FileExtention + "~" + Model.EDUModel.CoApplicantPANCard_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.CoApplicantPANCard_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-12">
+                    <br>
+                    <h5 class="vs-sub-group-header" style="background: #7a7a7a;">
+                        Co-Applicant Identification Upload
+                    </h5>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ApplicantOccupation,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.ApplicantOccupation, Model.EDUModel.ApplicationOccupationList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.ApplicantOccupation,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6 ApplicantOccupation_Others_box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ApplicantOccupationOthers,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.ApplicantOccupationOthers, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.ApplicantOccupationOthers,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SelfEmployedOrProfession,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.SelfEmployedOrProfession, Model.EDUModel.SelfEmployedProffessionList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.SelfEmployedOrProfession,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6 SelfEmployedOrProfession_Others_box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SelfEmployedOrProfessionOthers,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.SelfEmployedOrProfessionOthers, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.SelfEmployedOrProfessionOthers,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Salaried,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.Salaried, Model.EDUModel.SalariedList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Salaried,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6 Salaried_Others_box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SalariedOthers,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.SalariedOthers, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.SalariedOthers,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.FamilyMembersIncomeOrEarnings,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.FamilyMembersIncomeOrEarnings, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.FamilyMembersIncomeOrEarnings,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.NoOfDepends,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.NoOfDepends, new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.NoOfDepends,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.StatusOfCurrentResidence,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.StatusOfCurrentResidence, Model.EDUModel.StatusOfCurrentResidenceList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.StatusOfCurrentResidence,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.PresentBank,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.PresentBank, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.PresentBank,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.PresentBankBranch,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.PresentBankBranch, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.PresentBankBranch,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.PresentBankAccountNo,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.PresentBankAccountNo, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.PresentBankAccountNo,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.DetailOdEduLoneIfAnyAvailedAlready,  new { @class = "required"})
+                        @Html.TextAreaFor(m => m.EDUModel.DetailOdEduLoneIfAnyAvailedAlready, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.DetailOdEduLoneIfAnyAvailedAlready,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+            </div>
+
+            <br />
+            <br />
+        </div>
+    </div>
+
+    <div class="col-lg-12 col-xs-12">
+        <h4 class="vs-sub-group-header vs_ca_accordion SecurityForm_vs_ca_accordion">
+            Security
+        </h4>
+        <div class="form-cont-sdw form-cont-sdw-common-fields vs_ca_panel" id="SecurityForm">
+
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.FixedDepositOrCollateralSecurity,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.FixedDepositOrCollateralSecurity, Model.EDUModel.FixedDepositOrCollateralSecurityList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.FixedDepositOrCollateralSecurity,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 FixedDeposit_form_Box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.FixedDepositDocument_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.FixedDepositDocument_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="FixedDepositDocument" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.FixedDepositDocument_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.FixedDepositDocument_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.FixedDepositDocument_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName FixedDeposit_form_Box_input" , autocomplete ="off"})
+                            @if (Model.EDUModel.FixedDepositDocument_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.FixedDepositDocument_Saved_FileName + "~" + Model.EDUModel.FixedDepositDocument_FileExtention + "~" + Model.EDUModel.FixedDepositDocument_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style=" cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.FixedDepositDocument_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-md-6 FixedDeposit_form_Box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Installment,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Installment, new { @class = "form-control vs_number_only_field FixedDeposit_form_Box_input" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Installment,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6 FixedDeposit_form_Box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.FDRNo,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.FDRNo, new { @class = "form-control FixedDeposit_form_Box_input" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.FDRNo,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6 FixedDeposit_form_Box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.NameOfBank,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.NameOfBank, new { @class = "form-control FixedDeposit_form_Box_input" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.NameOfBank,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+
+                <div class="col-md-6 CollateralSecurity_form_Box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.CollateralSecurityDocument_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.CollateralSecurityDocument_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="CollateralSecurityDocument" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.CollateralSecurityDocument_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.CollateralSecurityDocument_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.CollateralSecurityDocument_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName CollateralSecurity_form_Box_input" , autocomplete ="off"})
+                            @if (Model.EDUModel.CollateralSecurityDocument_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.CollateralSecurityDocument_Saved_FileName + "~" + Model.EDUModel.CollateralSecurityDocument_FileExtention + "~" + Model.EDUModel.CollateralSecurityDocument_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.CollateralSecurityDocument_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-md-6 CollateralSecurity_form_Box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ValueOfLand,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.ValueOfLand, new { @class = "form-control CollateralSecurity_form_Box_input" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.ValueOfLand,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6 CollateralSecurity_form_Box">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.PropertyTitleToTAHDCORegNo,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.PropertyTitleToTAHDCORegNo, new { @class = "form-control CollateralSecurity_form_Box_input" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.PropertyTitleToTAHDCORegNo,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <br>
+                    <h5 class="vs-sub-group-header" style="background: #7a7a7a;">
+                        Insurance
+                    </h5>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.InsuranceWithStudent_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.InsuranceWithStudent_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="InsuranceWithStudent" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.InsuranceWithStudent_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.InsuranceWithStudent_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.InsuranceWithStudent_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.InsuranceWithStudent_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.InsuranceWithStudent_Saved_FileName + "~" + Model.EDUModel.InsuranceWithStudent_FileExtention + "~" + Model.EDUModel.InsuranceWithStudent_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.InsuranceWithStudent_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-12">
+                    <br>
+                    <h5 class="vs-sub-group-header" style="background: #7a7a7a;">
+                        Government Servent as Surety
+                    </h5>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_Name,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Surety_Name, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_Name,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_DoB,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Surety_DoB, new { @class = "form-control date_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_DoB,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_Age,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Surety_Age, new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_Age,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SuretyPANCardNumber,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.SuretyPANCardNumber, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.SuretyPANCardNumber,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SuretyPANCard_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.SuretyPANCard_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="SuretyPANCard" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.SuretyPANCard_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.SuretyPANCard_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.SuretyPANCard_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.SuretyPANCard_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.SuretyPANCard_Saved_FileName + "~" + Model.EDUModel.SuretyPANCard_FileExtention + "~" + Model.EDUModel.SuretyPANCard_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.SuretyPANCard_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SuretyAadharNumber,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.SuretyAadharNumber, new { @class = "form-control vs_aadhaar_number_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.SuretyAadharNumber,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SuretyAadhar_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.SuretyAadhar_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="SuretyAadhar" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.SuretyAadhar_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.SuretyAadhar_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.SuretyAadhar_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.SuretyAadhar_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.SuretyAadhar_Saved_FileName + "~" + Model.EDUModel.SuretyAadhar_FileExtention + "~" + Model.EDUModel.SuretyAadhar_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.SuretyAadhar_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_Address,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Surety_Address, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_Address,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_Mobile,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Surety_Mobile, new { @class = "form-control vs_mobile_number_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_Mobile,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_Email,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Surety_Email, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_Email,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_Employed,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.EDUModel.Surety_Employed, Model.EDUModel.EmplyeedList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_Employed,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_Designation,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Surety_Designation, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_Designation,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_WorkingAs,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EDUModel.Surety_WorkingAs, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_WorkingAs,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.Surety_WorkPlaceAddress,  new { @class = "required"})
+                        @Html.TextAreaFor(m => m.EDUModel.Surety_WorkPlaceAddress, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.EDUModel.Surety_WorkPlaceAddress,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.SuretyPaySlip_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+                            
+                            @if (Model.EDUModel.SuretyPaySlip_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+                                
+                            <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="SuretyPaySlip" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.SuretyPaySlip_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.SuretyPaySlip_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.SuretyPaySlip_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.SuretyPaySlip_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.SuretyPaySlip_Saved_FileName + "~" + Model.EDUModel.SuretyPaySlip_FileExtention + "~" + Model.EDUModel.SuretyPaySlip_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style=" cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.SuretyPaySlip_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+                <div class="col-md-12">
+                    <br>
+                    <h5 class="vs-sub-group-header" style="background: #7a7a7a;">
+                        Aggrement -Upload
+                    </h5>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EDUModel.ParentAggrementExecuted_Original_FileName,  new { @class = "required"})
+                        <div class="FileUploadContainer">
+
+                            @if (Model.EDUModel.ParentAggrementExecuted_Original_FileName != "")
+                            {
+                            <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }else{
+
+                                <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="ParentAggrementExecuted" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.EDUModel.ParentAggrementExecuted_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.EDUModel.ParentAggrementExecuted_FileExtention" />
+                            @Html.TextBoxFor(m => m.EDUModel.ParentAggrementExecuted_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.EDUModel.ParentAggrementExecuted_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.EDUModel.ParentAggrementExecuted_Saved_FileName + "~" + Model.EDUModel.ParentAggrementExecuted_FileExtention + "~" + Model.EDUModel.ParentAggrementExecuted_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removeFileReset(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.EDUModel.ParentAggrementExecuted_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <br>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+}
+
+
+<script>
+
+    var acc = document.getElementsByClassName("vs_ca_accordion");
+    var ia;
+
+    for (ia = 0; ia < acc.length; ia++) {
+        acc[ia].addEventListener("click", function () {
+            this.classList.toggle("vs_ca_active");
+            var panel = this.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.display = "none";
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.display = "block";
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        });
+    }
+
+    $(document).ready(function () {
+
+        $("#EDUModel_CoBorrowerssDOB").change(function () {
+            var val = $(this).val();
+            const myArray = val.split("/");
+            var dob = new Date(myArray[2], myArray[1], myArray[0]);
+            var today = new Date();
+            var age = Math.floor((today - dob) / (365.25 * 24 * 60 * 60 * 1000));
+            if (age > 0) {
+                $('#EDUModel_CoBorrowerssAge').val(age);
+            }
+
+        });
+
+        if (Number($('#EDUModel_CoBorrowerssAge').val() <= 0)) {
+            $('#EDUModel_CoBorrowerssAge').val("");
+        }
+
+        $("#EDUModel_Surety_DoB").change(function () {
+            var val = $(this).val();
+            const myArray = val.split("/");
+            var dob = new Date(myArray[2], myArray[1], myArray[0]);
+            var today = new Date();
+            var age = Math.floor((today - dob) / (365.25 * 24 * 60 * 60 * 1000));
+            if (age > 0) {
+                $('#EDUModel_Surety_Age').val(age);
+            }
+        });
+
+        if (Number($('#EDUModel_Surety_Age').val() <= 0)) {
+            $('#EDUModel_Surety_Age').val("");
+        }
+
+        $("#EDPid").on('submit', (function (e) {
+
+            //----------------Fees detail validation----------------------
+            var valid = false;
+            var AmountIsExeededValidtion = true;
+            var ErrorMessage = "";
+
+            $(".ActualLoanBox").each(function (idx, e) {
+
+                if (valid == false) {
+
+                    var actualValidtion = true;
+                    var requiredValidtion = true;
+
+                    $(e).find("input[type='text']").each(function (Iidx, Ie) {
+
+                        if ($(Ie).val() == "" || $(Ie).val() == null) {
+                            actualValidtion = false;
+                        }
+                    });
+
+                    var loanElement = $(e).next();
+
+                    var TuitionFees = loanElement.find(".TuitionFees");
+                    var ActualTuitionFees = $(e).find(".TuitionFees");
+                    if (TuitionFees.val() != "" || TuitionFees.val() != null) {
+                        if (Number(TuitionFees.val()) > Number(ActualTuitionFees.val())) {
+                            AmountIsExeededValidtion = false;
+                            TuitionFees.css("border-color", "red");
+                        }
+                    } else {
+                        requiredValidtion = false;
+                    }
+
+                    var ExaminationFees = loanElement.find(".ExaminationFees");
+                    var ActualExaminationFees = $(e).find(".ExaminationFees");
+                    if (ExaminationFees.val() != "" || ExaminationFees.val() != null) {
+                        if (Number(ExaminationFees.val()) > Number(ActualExaminationFees.val())) {
+                            AmountIsExeededValidtion = false;
+                            ExaminationFees.css("border-color", "red");
+                        }
+                    } else {
+                        requiredValidtion = false;
+                    }
+
+                    var BookOrStationaryOrEquipmentFees = loanElement.find(".BookOrStationaryOrEquipmentFees");
+                    var ActualBookOrStationaryOrEquipmentFees = $(e).find(".BookOrStationaryOrEquipmentFees");
+                    if (BookOrStationaryOrEquipmentFees.val() != "" || BookOrStationaryOrEquipmentFees.val() != null) {
+                        if (Number(BookOrStationaryOrEquipmentFees.val()) > Number(ActualBookOrStationaryOrEquipmentFees.val())) {
+                            AmountIsExeededValidtion = false;
+                            BookOrStationaryOrEquipmentFees.css("border-color", "red");
+                        }
+                    } else {
+                        requiredValidtion = false;
+                    }
+
+                    var HostelFees = loanElement.find(".HostelFees");
+                    var ActualHostelFees = $(e).find(".HostelFees");
+                    if (HostelFees.val() != "" || HostelFees.val() != null) {
+                        if (Number(HostelFees.val()) > Number(ActualHostelFees.val())) {
+                            AmountIsExeededValidtion = false;
+                            HostelFees.css("border-color", "red");
+                        }
+                    } else {
+                        requiredValidtion = false;
+                    }
+
+                    var MessFees = loanElement.find(".MessFees");
+                    var ActualMessFees = $(e).find(".MessFees");
+                    if (MessFees.val() != "" || MessFees.val() != null) {
+                        if (Number(MessFees.val()) > Number(ActualMessFees.val())) {
+                            AmountIsExeededValidtion = false;
+                            MessFees.css("border-color", "red");
+                        }
+                    } else {
+                        requiredValidtion = false;
+                    }
+
+                    var OtherFees = loanElement.find(".OtherFees");
+                    var ActualOtherFees = $(e).find(".OtherFees");
+                    if (OtherFees.val() != "" || OtherFees.val() != null) {
+                        if (Number(OtherFees.val()) > Number(ActualOtherFees.val())) {
+                            AmountIsExeededValidtion = false;
+                            OtherFees.css("border-color", "red");
+                        }
+                    } else {
+                        requiredValidtion = false;
+                    }
+
+                    var TotalFees = loanElement.find(".TotalFees");
+                    var ActualTotalFees = $(e).find(".TotalFees");
+                    if (TotalFees.val() != "" || TotalFees.val() != null) {
+                        if (Number(TotalFees.val()) > Number(ActualTotalFees.val())) {
+                            AmountIsExeededValidtion = false;
+                        }
+                    } else {
+                        requiredValidtion = false;
+                    }
+
+
+                    if (actualValidtion == true && requiredValidtion == true) {
+                        valid = true;
+                    }
+                }
+
+            });
+
+            var canShowLoader = true;
+
+            if (valid == false && AmountIsExeededValidtion == false) {
+                canShowLoader = false;
+                e.preventDefault();
+                alert("Please fill atleast one year fees details. You have entered the loan amount is bigger than the fees amount.");
+            }
+            else if (valid == false) {
+                canShowLoader = false;
+                e.preventDefault();
+                alert("Please fill atleast one year fees details.");
+            }
+            else if (AmountIsExeededValidtion == false) {
+                canShowLoader = false;
+                e.preventDefault();
+                alert("You have entered the loan amount is bigger than the fees amount.");
+            }
+            //----------------Fees detail validation----------------------
+
+
+            //----------------Co-Applicant Validation----------------------
+
+            var CoApplicantInformationForm_Valid = true;
+            var ElementID_Navigate = "CoApplicantInformationForm";
+
+            $("#CoApplicantInformationForm").find(`[data-val="true"]`).each(function (idx, e) {
+
+                var value = $(e).val();
+                var Id = $(e).attr("id");
+
+                if (value == "" || value == null) {
+                    var showMessage = false;
+
+                    if (Id == "EDUModel_ApplicantOccupationOthers" || Id == "EDUModel_SelfEmployedOrProfessionOthers" || Id == "EDUModel_SalariedOthers") {
+                        if (Id == "EDUModel_ApplicantOccupationOthers" && $("#EDUModel_ApplicantOccupation").val() == "Others") {
+                            CoApplicantInformationForm_Valid = false;
+                            showMessage = true;
+                        }
+                        if (Id == "EDUModel_SelfEmployedOrProfessionOthers" && $("#EDUModel_SelfEmployedOrProfession").val() == "Others") {
+                            CoApplicantInformationForm_Valid = false;
+                            showMessage = true;
+                        }
+                        if (Id == "EDUModel_SalariedOthers" && $("#EDUModel_Salaried").val() == "Others") {
+                            CoApplicantInformationForm_Valid = false;
+                            showMessage = true;
+                        }
+                    }
+                    else {
+                        CoApplicantInformationForm_Valid = false;
+                        showMessage = true;
+                    }
+
+                    if (showMessage == true) {
+                        ElementID_Navigate = Id;
+                        var error_ele = $(e).parent(".form-group").find(".field-validation-valid");
+                        var error_msg = $(e).attr("data-val-required");
+                        error_ele.text(error_msg);
+
+                    }
+                }
+
+            });
+
+            if (CoApplicantInformationForm_Valid == false) {
+                canShowLoader = false;
+                e.preventDefault();
+                $(".CoApplicantInformationForm_vs_ca_accordion").click();
+                const element = document.getElementById(ElementID_Navigate);
+                element.scrollIntoView();
+                alert("Please fill Co- Applicant Information");
+            }
+            else {
+                //----------------Co-Applicant Validation----------------------
+
+
+                //----------------Security Form Validation----------------------
+
+                var SecurityForm_Valid = true;
+                var SecurityForm_ElementID_Navigate = "SecurityForm";
+
+                $("#SecurityForm").find(`[data-val="true"]`).each(function (idx, e) {
+
+                    var value = $(e).val();
+                    var Id = $(e).attr("id");
+
+                    if (value == "" || value == null) {
+                        SecurityForm_Valid = false;
+                        showMessage = true;
+
+                        SecurityForm_ElementID_Navigate = Id;
+                        var error_ele = $(e).parent(".form-group").find(".field-validation-valid");
+                        var error_msg = $(e).attr("data-val-required");
+                        error_ele.text(error_msg);
+                    }
+
+                });
+
+                if (SecurityForm_Valid == false) {
+                    canShowLoader = false;
+                    e.preventDefault();
+                    $(".SecurityForm_vs_ca_accordion").click();
+                    const element = document.getElementById(SecurityForm_ElementID_Navigate);
+                    element.scrollIntoView();
+                    alert("Please fill Security Information");
+                }
+
+                //----------------Security Form Validation----------------------
+            }
+
+            if (canShowLoader == false) {
+
+                $("#vs_application_submit_btn_1").show();
+                $("#vs_application_save_btn_1").show();
+
+                HideLoader();
+            }
+
+            if ($("#EDPid").valid() == false) {
+
+                $("#vs_application_submit_btn_1").show();
+                $("#vs_application_save_btn_1").show();
+
+                HideLoader();
+            }
+
+
+
+
+
+
+
+
+
+        }));
+
+
+
+
+        $(".ParticularFees").keyup(function () {
+            $(this).css("border-color", "#ccc");
+            var ParentBox = $(this).closest(".CalcParentBox");
+            var totalFees = Number(ParentBox.find(".TuitionFees").val()) + Number(ParentBox.find(".ExaminationFees").val()) + Number(ParentBox.find(".BookOrStationaryOrEquipmentFees").val()) + Number(ParentBox.find(".HostelFees").val()) + Number(ParentBox.find(".MessFees").val()) + Number(ParentBox.find(".OtherFees").val());
+            ParentBox.find(".TotalFees").val(totalFees);
+        });
+
+        $(".ParticularFees:not(.ValidLoanRecord)").each(function (idx, e) {
+            var val = Number($(e).val());
+            if (val == 0) {
+                $(e).val("")
+            }
+        });
+        $(".TotalFees").each(function (idx, e) {
+            var val = Number($(e).val());
+            if (val == 0) {
+                $(e).val("")
+            }
+        });
+
+        $('.Original_FileName,.TotalFees,#EDUModel_Surety_Age,#EDUModel_CoBorrowerssAge').keypress(function (e) {
+            e.preventDefault();
+        });
+        $(".Original_FileName,.TotalFees,#EDUModel_Surety_Age,#EDUModel_CoBorrowerssAge").bind("paste", function (e) {
+            // access the clipboard using the api
+            //var pastedData = e.originalEvent.clipboardData.getData('text');
+            //alert(pastedData);
+            e.preventDefault();
+        });
+
+        $("#EDUModel_CourseCategory").change(function () {
+            loadCoursesList();
+        });
+        $("#EDUModel_CoBorrowerssDistrict").change(function () {
+            loadTaluk_EDU_CoBrrower();
+        });
+        $("#EDUModel_CoBorrowerssCommunity").change(function () {
+            loadCoBorrowerssSubCast();
+        });
+
+        // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+        if ($("#EDUModel_ApplicantOccupation").val() == "Others") {
+            $(".ApplicantOccupation_Others_box").show();
+        } else {
+            $(".ApplicantOccupation_Others_box").hide();
+        }
+        $("#EDUModel_ApplicantOccupation").change(function () {
+            if ($(this).val() == "Others") {
+                $(".ApplicantOccupation_Others_box").show();
+            } else {
+                $(".ApplicantOccupation_Others_box").hide();
+            }
+        });
+        if ($("#EDUModel_SelfEmployedOrProfession").val() == "Others") {
+            $(".SelfEmployedOrProfession_Others_box").show();
+        } else {
+            $(".SelfEmployedOrProfession_Others_box").hide();
+        }
+        $("#EDUModel_SelfEmployedOrProfession").change(function () {
+            if ($(this).val() == "Others") {
+                $(".SelfEmployedOrProfession_Others_box").show();
+            } else {
+                $(".SelfEmployedOrProfession_Others_box").hide();
+            }
+        });
+        if ($("#EDUModel_Salaried").val() == "Others") {
+            $(".Salaried_Others_box").show();
+        } else {
+            $(".Salaried_Others_box").hide();
+        }
+        $("#EDUModel_Salaried").change(function () {
+            if ($(this).val() == "Others") {
+                $(".Salaried_Others_box").show();
+            } else {
+                $(".Salaried_Others_box").hide();
+            }
+        });
+        // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+        $(".FixedDeposit_form_Box").hide();
+        $(".CollateralSecurity_form_Box").hide();
+
+        $(".FixedDeposit_form_Box_input").each(function (i, e) { $(e).attr("data-val", false) });
+        $(".CollateralSecurity_form_Box_input").each(function (i, e) { $(e).attr("data-val", false) });
+
+        if ($("#EDUModel_FixedDepositOrCollateralSecurity").val() == "Fixed Deposit") {
+
+            $(".FixedDeposit_form_Box").show();
+            $(".FixedDeposit_form_Box_input").each(function (i, e) { $(e).attr("data-val", true) });
+
+        } else if ($("#EDUModel_FixedDepositOrCollateralSecurity").val() == "Collateral Security") {
+
+            $(".CollateralSecurity_form_Box").show();
+            $(".CollateralSecurity_form_Box_input").each(function (i, e) { $(e).attr("data-val", true) });
+
+        }
+        $("#EDUModel_FixedDepositOrCollateralSecurity").change(function () {
+
+            $(".FixedDeposit_form_Box").hide();
+            $(".CollateralSecurity_form_Box").hide();
+
+            $(".FixedDeposit_form_Box_input").each(function (i, e) { $(e).attr("data-val", false) });
+            $(".CollateralSecurity_form_Box_input").each(function (i, e) { $(e).attr("data-val", false) });
+
+            if ($(this).val() == "Fixed Deposit") {
+
+                $(".FixedDeposit_form_Box").show();
+                $(".FixedDeposit_form_Box_input").each(function (i, e) { $(e).attr("data-val", true) });
+
+            } else if ($(this).val() == "Collateral Security") {
+
+                $(".CollateralSecurity_form_Box").show();
+                $(".CollateralSecurity_form_Box_input").each(function (i, e) { $(e).attr("data-val", true) });
+
+            }
+        });
+        // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+        if ($("#EDUModel_Study").val() == "Abroad") {
+            $(".StudyExtendFields").show();
+        } else {
+            $(".StudyExtendFields").hide();
+        }
+
+        $("#EDUModel_Study").change(function () {
+            if ($(this).val() == "Abroad") {
+                $(".StudyExtendFields").show();
+            } else {
+                $(".StudyExtendFields").hide();
+            }
+        });
+
+        // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+        $(".vs-custom-file-input").change(function (e) {
+
+            var formDiv = $(this).closest(".FileUploadContainer");
+
+            ShowLoader();
+
+            var fileData = new FormData();
+
+            fileData.append("InputFieldName", formDiv.find(".InputFieldName").val());
+            fileData.append("Saved_FileName", formDiv.find(".Saved_FileName").val());
+            fileData.append("Original_FileName", formDiv.find(".Original_FileName").val());
+            fileData.append("FileExtention", formDiv.find(".FileExtention").val());
+            fileData.append("Id", $("#EDUModel_Id").val());
+            fileData.append("MasterId", $("#MasterDetails_Id").val());
+
+            var fileUpload = formDiv.find(".vs-custom-file-input").get(0);
+            var files = fileUpload.files;
+
+            var totalSize = 0;
+            for (var i = 0; i < files.length; i++) {
+                fileData.append("File", files[i]);
+                totalSize = totalSize + files[i].size;
+            }
+            if (totalSize > 25000000) {
+                formDiv.find(".error_message_box").html("Maximum size: 25MB.");
+                formDiv.find(".vs-custom-file-input").val("");
+                formDiv.find(".vs-custom-file-input").show();
+                HideLoader();
+                return;
+            }
+            formDiv.find(".error_message_box").html("");
+            renderAiValidationBadge(formDiv, {
+                validationStatus: "pending",
+                validationMessage: "Validating document with AI..."
+            });
+
+            $.ajax({
+                url: '@Url.Action("UploadEDUSchemeFiles", "EDP")',
+                type: "POST",
+                contentType: false,
+                processData: false,
+                data: fileData,
+                success: function (result) {
+                    HideLoader();
+
+                    if (result.message == "success") {
+                        formDiv.find(".Saved_FileName").val(result.saved_FileName);
+                        formDiv.find(".Original_FileName").val(result.original_FileName);
+                        formDiv.find(".FileExtention").val(result.fileExtention);
+                        formDiv.find(".error_message_box").html("");
+
+                        formDiv.find(".DownloadLink").html("Download");
+                        formDiv.find(".DownloadLink").attr("href", result.downloadLink);
+                        formDiv.find(".DownloadLink").show();
+
+                        formDiv.find(".removebtn").show();
+                        formDiv.find(".vs-custom-file-input").val("");
+                        formDiv.find(".vs-custom-file-input").hide();
+
+                        renderAiValidationBadge(formDiv, result);
+
+                        if (result.validationStatus === "manual_review") {
+                            $.notify("File uploaded and flagged for manual review.", "warn");
+                        } else {
+                            $.notify("File Uploaded Successfully", "success");
+                        }
+                    } else {
+                        formDiv.find(".Saved_FileName").val("");
+                        formDiv.find(".Original_FileName").val("");
+                        formDiv.find(".FileExtention").val("");
+                        formDiv.find(".DownloadLink").attr("href", "").hide();
+                        formDiv.find(".removebtn").hide();
+                        formDiv.find(".vs-custom-file-input").val("").show();
+
+                        formDiv.find(".ai-validation-badge").remove();
+                        formDiv.find(".error_message_box").html(escapeHtml(result.message || "Document validation failed."));
+                        $.notify(result.message || "Document validation failed.", "error");
+                    }
+                },
+                error: function (err) {
+                    HideLoader();
+                    formDiv.find(".ai-validation-badge").remove();
+                    alert(err.statusText || "Error uploading file.");
+                }
+            });
+
+
+        });
+
+    });
+
+    function escapeHtml(text) {
+        if (!text) return "";
+        return String(text)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+    }
+
+    function renderAiValidationBadge(formDiv, result) {
+        var badge = formDiv.find(".ai-validation-badge");
+        if (badge.length === 0) {
+            badge = $('<div class="ai-validation-badge" style="margin-top:6px; padding:6px 10px; border-radius:4px; font-size:12px; line-height:1.4;"></div>');
+            formDiv.append(badge);
+        }
+
+        var status = (result.validationStatus || "").toLowerCase();
+        var message = escapeHtml(result.validationMessage || result.message || "");
+
+        if (status === "pending") {
+            badge.css({ background: "#eef4ff", color: "#0b5394", border: "1px solid #b6d4fe" });
+            badge.html('<i class="fa fa-spinner fa-spin"></i> ' + message);
+        } else if (status === "valid" || result.isDocumentValid === true) {
+            badge.css({ background: "#e8f5e9", color: "#146c43", border: "1px solid #badbcc" });
+            badge.html('<i class="fa fa-check-circle"></i> <strong>AI Verified:</strong> ' + (message || "Document matches the required field profile."));
+        } else if (status === "manual_review") {
+            badge.css({ background: "#fff3cd", color: "#664d03", border: "1px solid #ffecb5" });
+            badge.html('<i class="fa fa-exclamation-triangle"></i> <strong>Manual Review:</strong> ' + (message || "Uploaded for officer verification."));
+        } else if (status === "unavailable") {
+            badge.css({ background: "#cff4fc", color: "#055160", border: "1px solid #b6effb" });
+            badge.html('<i class="fa fa-info-circle"></i> ' + (message || "AI validation unavailable; uploaded for manual review."));
+        } else {
+            badge.remove();
+        }
+    }
+
+    function removeFileReset(e) {
+        var formDiv = $(e).closest(".FileUploadContainer");
+
+        formDiv.find("input[type=file]").val("");
+        formDiv.find("input[type=file]").show();
+
+        formDiv.find(".Saved_FileName").val("");
+        formDiv.find(".Original_FileName").val("");
+        formDiv.find(".VS_SGH_OriginalFileNames").html("");
+        formDiv.find(".FileExtention").val("");
+        formDiv.find(".DownloadLink").attr("href", "");
+        formDiv.find(".DownloadLink").hide();
+        formDiv.find(".removebtn").hide();
+        formDiv.find(".error_message_box").html("");
+        formDiv.find(".ai-validation-badge").remove();
+        formDiv.find(".vs-custom-file-input").show();
+    }
+
+    function loadTaluk_EDU_CoBrrower() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'TALUK', schemeid: -2, isgeneral: 1, configid: $("#EDUModel_CoBorrowerssDistrict").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#EDUModel_CoBorrowerssTaluk").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#EDUModel_CoBorrowerssTaluk").html(optionString);
+            }
+        });
+    }
+
+    function loadCoursesList() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'EDUCOURSES', schemeid: $("#MasterDetails_SchemeId").val(), isgeneral: 0, configid: $("#EDUModel_CourseCategory").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#EDUModel_Course").html("");
+                var optionString = "<option value=''>Select Course</option>";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    if (data[i].value != "") {
+                        optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                    }
+                }
+                HideLoader();
+                $("#EDUModel_Course").html(optionString);
+
+            }
+        });
+    }
+
+    function loadCoBorrowerssSubCast() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: 'CASTE', schemeid: -2, isgeneral: 1, configid: $("#EDUModel_CoBorrowerssCommunity").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#EDUModel_CoBorrowerssCast").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#EDUModel_CoBorrowerssCast").html(optionString);
+            }
+        });
+    }
+</script>

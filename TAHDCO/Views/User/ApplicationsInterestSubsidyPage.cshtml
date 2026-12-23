@@ -1,0 +1,235 @@
+﻿@model SchemeCountFilterModel
+
+@{
+    ViewData["Title"] = "Applications Modified";
+}
+
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Applications Interest Subsidy Required</h1>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+
+            <div class="row">
+                <div class="col-md-3 col-lg-2 col-sm-12">
+                    <input type="text" id="FromDate" class="daterr form-control" />
+                </div>
+                <div class="col-md-3 col-lg-2 col-sm-12">
+                    <input type="text" id="ToDate" class="daterr form-control" />
+                </div>
+                <div class="col-md-3 col-lg-3 col-sm-12">
+                    @Html.DropDownList("Scheme", Model.SchemeList, new { @class = "form-select mb-3" , autocomplete ="off"})
+                </div>
+                <div class="col-md-3 col-lg-2 col-sm-12">
+                    @Html.DropDownList("District", Model.DistrictList, new { @class = "form-select mb-3" , autocomplete ="off"})
+                </div>
+                <div class="col-md-3 col-lg-3 col-sm-12">
+                    @Html.DropDownList("Status", Model.StatusList, new { @class = "form-select mb-3" , autocomplete ="off"})
+                </div>
+                <div class="col-md-12 col-lg-12 col-sm-12">
+                    <button type="button" class="btn btn-success" style="float:right;" onclick="LoadCount()">Apply</button>
+                </div>
+            </div>
+
+            <br />
+            <br />
+
+            <div class="row">
+                <div class="col-md-12" id="ApplicationListBox" style="overflow-x: scroll;"></div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div id="Interest_Subsidary_Form_Model" class="modal fade" style="opacity: 1 !important;" role="dialog">
+    <div class="modal-dialog" style="max-width: 95%;">
+        <div class="modal-content">
+            <div class="modal-header" style="display:block!important;">
+                <button type="button" class="close" id="Interest_Subsidary_Form_Model_Close_btn" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Loan Detail Form &nbsp; / &nbsp; <span style="color:#0b68a9;" class="ApplicationMasterNumberHeader"></span></h4>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" class="ApplicationMasterId_Hidden" />
+                <div id="Interest_Subsidary_Form_Model_Form_Div">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        $('.daterr').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            //maxDate: new Date(),
+            //minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+
+        //LoadCount();
+
+        //$("#Scheme").change(function () {
+        //    LoadCount();
+        //});
+
+        //$("#District").change(function () {
+        //    LoadCount();
+        //});
+
+        //$("#Status").change(function () {
+        //    LoadCount();
+        //});
+
+        //$("#FromDate").change(function () {
+        //    LoadCount();
+        //});
+
+        //$("#ToDate").change(function () {
+        //    LoadCount();
+        //});
+
+
+        $("#Interest_Subsidary_Form_Model_Close_btn").click(function () {
+            $("#Interest_Subsidary_Form_Model_Form_Div").html("");
+            $("#Interest_Subsidary_Form_Model").modal("hide");
+            $(".ApplicationMasterId_Hidden").val(0);
+        });
+
+        $("#Interest_Subsidary_Form_Model").on("hidden.bs.modal", function () {
+            LoadCount();
+            $(".ApplicationMasterId_Hidden").val(0);
+        });
+
+    });
+
+    function closePopUp(){
+        $("#Interest_Subsidary_Form_Model_Form_Div").html("");
+        $("#Interest_Subsidary_Form_Model").modal("hide");
+        $(".ApplicationMasterId_Hidden").val(0);
+    }
+
+    function loadBranches() {
+        //ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetBranchList", "Status")',
+            data: { type: 'BRANCH', schemeid: -2, districtId: 0, isgeneral: 1, configid: $("#SI_Bank").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#SI_BankBranch").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                //HideLoader();
+                $("#SI_BankBranch").html(optionString);
+            }
+        });
+    }
+
+    function ifscget() {
+
+        var BranchId = Number($('#SI_BankBranch').val());
+
+        if (BranchId > 0) {
+
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '@Url.Action("GetBranchById", "Settings")',
+                data: { BranchId: BranchId },
+                async: false,
+                traditional: true,
+                success: function (data) {
+                    //console.log(data);
+                    $("#SI_BankIFSC").val("");
+                    $("#SI_BankIFSC").val(data.ifsc);
+
+                    // $("#Scheme_EDP_CostDetails_BranchAddress").val("");
+                    // $("#Scheme_EDP_CostDetails_BranchAddress").val(data.address);
+                }
+            });
+        } else {
+            $("#SI_BankIFSC").val("");
+        }
+    }
+
+    function ShowLoanDetailForm(ApplicationMasterId, RecordNumber) {
+
+        $(".ApplicationMasterId_Hidden").val(ApplicationMasterId);
+        $(".ApplicationMasterNumberHeader").html(RecordNumber);
+
+        $.ajax({
+            type: 'GET',
+            url: '@Url.Action("ApplicationsInterestSubsidyForm", "User")',
+            datatype: 'JSON',
+            data: {
+                MasterId: ApplicationMasterId
+            },
+            success: function (data) {
+
+                $('#Interest_Subsidary_Form_Model_Form_Div').empty();
+                $("#Interest_Subsidary_Form_Model_Form_Div").html(data);
+
+                $("#Interest_Subsidary_Form_Model").modal("show");
+            },
+            error: function (data) {
+                alert("Something went wrong");
+                console.log(data.responseText);
+                HideLoader();
+            }
+        });
+    }
+
+    function LoadCount() {
+
+        var District = Number($("#District").val());
+        var Scheme = Number($("#Scheme").val());
+        var Status = Number($("#Status").val());
+        var FromDate = $("#FromDate").val();
+        var ToDate = $("#ToDate").val();
+
+        $.ajax({
+            type: 'GET',
+            url: '@Url.Action("ApplicationsInterestSubsidyList", "User")',
+            datatype: 'JSON',
+            data: {
+                SchemeId: Scheme,
+                DistrictId: District,
+                Status: Status,
+                FromDate: FromDate,
+                ToDate: ToDate
+            },
+            success: function (data) {
+
+                $('#ApplicationListBox').empty();
+                $("#ApplicationListBox").html(data);
+
+            },
+            error: function (data) {
+                alert("Something went wrong");
+                console.log(data.responseText);
+                HideLoader();
+            }
+
+        });
+    }
+</script>
+

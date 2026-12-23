@@ -1,0 +1,159 @@
+﻿@model List<SchemeConfigurationModel>
+@{
+    Layout = null;
+}
+<link href="~/lib/infographic/s8cyrcleinfobox.css" rel="stylesheet" />
+<script src="~/lib/infographic/s8cyrcleinfobox.js"></script>
+
+<style>
+    .container {
+        padding: 50px;
+        background-color: #f1f1f1;
+        border-radius: 5px;
+        font-family: sans-serif;
+    }
+
+    p.title {
+        text-align: center;
+        font-weight: 700;
+        font-size: 20px;
+        color: #777;
+    }
+
+    .wStyle1 {
+        border: 3px solid #06568e;
+    }
+
+    .fStyle1 {
+        background-color: #06568e;
+        color: #fff;
+        font-weight: 600;
+        line-height: normal !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .circle2 {
+        box-sizing: border-box;
+    }
+
+    .fStyle2 {
+        background: #fff;
+        border: 2px dotted #aaa;
+    }
+
+    .wStyle2 {
+        border: 2px dotted #aaa;
+    }
+
+    .innerStyle2 {
+        background-color: green;
+        color: white;
+        width: 70% !important;
+        height: 70% !important;
+        -webkit-border-radius: 50%;
+        -moz-border-radius: 50%;
+        border-radius: 50%;
+        padding: 15% 22px;
+        font-weight: bold;
+        font-size: 18px;
+
+    }
+
+    .innerStyle3 {
+        font-size: 25px;
+        font-weight: 900;
+    }
+
+    .circleSelect3 {
+        background-color: #fafafa;
+    }
+
+    .fStyle4 {
+        background-color: #00b786;
+        color: #fff;
+    }
+
+        .fStyle4 span {
+            font-size: 23px;
+        }
+
+    .wStyle4 {
+        border: 2px solid #00b786;
+    }
+
+    .circleSelect4:after {
+        content: "";
+        width: 80%;
+        height: 80%;
+        border: 2px solid #fff;
+        position: absolute;
+        z-index: 999;
+        border-radius: 50%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+    }
+
+    .InfoGraphicBodyContainer{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        height: 100%;
+        width: 100%;
+    }
+
+
+</style>
+
+@if (Model != null && Model.Count > 0)
+{
+    int Num = 1;
+
+    <div class="circle1">
+        <ul class="circleWrapper wStyle1">
+
+            @foreach (SchemeConfigurationModel item in Model.Take(10))
+            {
+                string boxId = "f" + Num;
+                string OuterCircleClass = "";
+                if(Num == 1){
+                    OuterCircleClass = "circleSelect";
+                }
+
+                <li>
+                    <div class="circleFeature fStyle1 @OuterCircleClass" data-cyrcleBox="@boxId">
+                        <div>@item.SchemeCode</div>
+                    </div>
+                    <div class="circleBox innerStyle2" id="@boxId">
+                        <div class="InfoGraphicBodyContainer">
+                            <div>
+                                <span>@Num , @item.SchemeName</span>
+                                <br />
+                                <br />
+                                <button class="btn btn-success" type="button" onclick="SelectScheme(@item.SchemeId)">Select</button>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                Num = Num + 1;
+            }
+        </ul>
+    </div>
+
+
+    <script>
+        $(document).ready(function () {
+            $(".circle1").s8CircleInfoBox({
+                autoSlide: false,
+                action: "click"
+            });
+        });
+
+    </script>
+
+}

@@ -1,0 +1,202 @@
+﻿@model IEnumerable<SchemeStatusMappingModel>
+@{
+    Layout = null;
+}
+
+<style>
+    .StatusItem {
+        padding: 5px;
+        border: 1px solid gray;
+        margin: 2px;
+        cursor: pointer;
+    }
+
+    .StatusItem_CantOrder{
+        padding: 5px;
+        border: 1px solid gray;
+        margin: 2px;
+        cursor: not-allowed;
+        background-color: #d6d6d6;
+    }
+
+        .StatusItem:hover {
+            background-color: gray;
+            color: white;
+            font-weight: bold;
+        }
+
+    .StatusShortOrder_disp{
+        padding: 3px 12px 5px 12px;
+        background-color: #b5b5b5;
+        border-radius: 50%;
+        color: white;
+        font-weight: bolder;
+    }
+</style>
+
+<div id="StatusContainer">
+    @if (Model != null && Model.ToList().Count > 0)
+    {
+        @foreach (SchemeStatusMappingModel item in Model.ToList())
+        {
+            @if (item.IsDisabled)
+            {
+                <div class="StatusItem_CantOrder StatusItem_Getter" style="">
+                    <input type="hidden" class="StatusShortOrder_Hidden DisabledStatusShortOrder_Hidden" value="@item.SortOrder" />
+                    <input type="hidden" class="StatusId_Hidden" value="@item.Id" />
+                    <input type="hidden" class="MappingId_Hidden" value="@item.MappingId" />
+                    <span class="fa fa-braille"></span> &nbsp; <span class="StatusShortOrder_disp">@item.SortOrder</span> &nbsp;&nbsp; @item.StatusName
+                </div>
+            }
+            else
+            {
+                <div class="StatusItem StatusItem_Getter" style="">
+                    <input type="hidden" class="StatusShortOrder_Hidden" value="@item.SortOrder" />
+                    <input type="hidden" class="StatusId_Hidden" value="@item.Id" />
+                    <input type="hidden" class="MappingId_Hidden" value="@item.MappingId" />
+                    <span class="fa fa-braille"></span> &nbsp; <span class="StatusShortOrder_disp">@item.SortOrder</span> &nbsp;&nbsp; @item.StatusName
+                </div>
+            }
+        }
+    }
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        var fixHelperModified = function (e, tr) {
+            var $originals = tr.children();
+            var $helper = tr.clone();
+            $helper.children().each(function (index) {
+                $(this).width($originals.eq(index).width())
+            });
+            return $helper;
+        },
+            updateIndex = function (e, ui) {
+
+                var max_i = $(".DisabledStatusShortOrder_Hidden").map(function (ele, inx) {
+                    return $(this).val();
+                }).get();
+
+                var max = Math.max.apply(Math, max_i);
+
+                let i = max;
+
+                $('.StatusItem', ui.item.parent()).each(function (iin) {
+                    $(this).find(".StatusShortOrder_Hidden").val(i + 1);
+                    $(this).find(".StatusShortOrder_disp").html(i + 1);
+
+                    i++;
+                });
+
+
+                var StageContainer = ui;
+
+                //$('.acc_section').each(function () {
+                //    i++;
+                //    StageContainer = $(this).closest("ul");
+                //    $(this).find(".StageShortOrder").val(i);
+                //});
+
+                //SaveStatusOrder(StageContainer);
+
+
+                //$("#btnQuickSave").show();
+                //CalculateTotal();
+            };
+
+        $("#StatusContainer").sortable({
+            items: ".StatusItem",
+            helper: fixHelperModified,
+
+            stop: updateIndex
+        }).disableSelection();
+    });
+
+    function SaveOrder() {
+        var StageOrderData = $('.StatusItem_Getter', $("#StatusContainer")).map(function (i) {
+
+            return {
+
+                ShortOrder: Number($(this).find(".StatusShortOrder_Hidden").val()),
+                StatusId: Number($(this).find(".StatusId_Hidden").val()),
+                MappingId: Number($(this).find(".MappingId_Hidden").val()),
+                SchemeId: Number($("#SchemeId").val())
+            }
+
+        }).get();
+
+        var StageShortOrderString = JSON.stringify(StageOrderData);
+
+        if (StageOrderData != null && StageOrderData.length > 0) {
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                contentType: 'application/json charset=utf-8',
+                url: '@Url.Action("SchemeStatusOrderSave", "Settings")',
+                datatype: 'text',
+                data: {
+                    orderListString: StageShortOrderString
+                },
+                traditional: true,
+                success: function (data) {
+
+                    SetStatus();
+                    $.notify("Saved succesfully", "success");
+
+                }
+            });
+        }
+    }
+
+    function SaveStatusOrder(ui) {
+
+        //console.log(ui.item.parent());
+
+        var StageOrderData = $('.StatusItem', $("#StatusContainer")).map(function (i) {
+
+            return {
+
+                ShortOrder: $(this).find(".StatusShortOrder_Hidden").val(),
+                StatusId: $(this).find(".StatusId_Hidden").val(),
+                MappingId: $(this).find(".MappingId_Hidden").val()
+            }
+
+        }).get();
+
+        var StageShortOrderString = JSON.stringify(StageOrderData);
+
+        //console.log(StageOrderData);
+
+        if (StageShortOrderString != "") {
+
+            // $.ajax({
+            //     type: 'GET',
+            //     cache: false,
+            //     contentType: 'application/json charset=utf-8',
+            //     url: '@Url.Action("SchemeStatusConfigurationView", "Settings")',
+            //     datatype: 'text',
+            //     data: {
+            //         StageShortOrderString: StageShortOrderString
+            //     },
+            //     traditional: true,
+            //     success: function (data) {
+
+            //         if (data.ErrorMessage)
+            //             location.reload();
+            //         else {
+            //             if (data == 1) {
+
+
+            //             }
+
+            //         }
+            //     }
+            // });
+        }
+
+    }
+
+
+</script>
+

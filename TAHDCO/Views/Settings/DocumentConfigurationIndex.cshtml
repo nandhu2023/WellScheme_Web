@@ -1,0 +1,202 @@
+﻿@model DocumentConfigurationModel
+
+@{
+    ViewData["Title"] = "Document Configuration";
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Document Configuration</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+            <li>Document Configuration</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div>
+                <form class="configuration-form" data-ajax="true" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure" asp-action="DocumentConfigurationIndex" asp-controller="Settings">
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.Id)
+
+                    <div class="row" style="margin-bottom: 40px;">
+                        <div class="offset-md-4 col-md-4 offset-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.SchemeId,  new { @class = "required"})
+                                @Html.DropDownListFor(m => m.SchemeId, Model.SchemeList, new { @class = "form-select" , autocomplete ="off"})
+                                @Html.ValidationMessageFor(m => m.SchemeId,"", new { @class = "text-danger error_message_box"})
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.DocumentGroup,  new { @class = "required"})
+                                @Html.DropDownListFor(m => m.DocumentGroup, Model.DocumentGroupList, new { @class = "form-select" , autocomplete ="off"})
+                                @Html.ValidationMessageFor(m => m.DocumentGroup,"", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.DocumentCategory,  new { @class = "required"})
+                                @Html.DropDownListFor(m => m.DocumentCategory, Model.DocumentCategoryList, new { @class = "form-select" , autocomplete ="off"})
+                                @Html.ValidationMessageFor(m => m.DocumentCategory,"", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                        <div class="col-md-2" style="margin-top: 2%;margin-left: 10%;">
+                            <div class="form-group">
+                                @Html.CheckBoxFor(m => m.IsRequired, new { @class = "form-check-input" , autocomplete ="off"})
+                                @Html.LabelFor(m => m.IsRequired,  new { @class = "required"})
+                                @Html.ValidationMessageFor(m => m.IsRequired,"", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="col-md-12" align="right">
+                            <br />
+                            <div class="form-group btn-container">
+                                <button type="submit" class="btn btn-success">Save</button>
+                                <button type="button" class="btn btn-secondary" id="ResetButon">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div id="DocumentConfigurationList"></div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        LoadList();
+        $("#SchemeId").change(function () {
+            $("#Id").val(0);
+            LoadList();
+        });
+
+        $("#ResetButon").click(function () {
+            $("#Id").val(0);
+            $("#SchemeId").val("");
+            $("#DocumentCategory").val("");
+            $("#IsRequired").prop("checked", false);
+            $(".configuration-form").find(".field-validation-error").find("span").html("");
+        });
+
+    });
+
+    function LoadList() {
+
+        var SchemeId = $("#SchemeId").val();
+
+        if (SchemeId != "") {
+
+            ShowLoader();
+
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '@Url.Action("DocumentConfigurationList", "Settings")',
+                data: { SchemeId: SchemeId },
+                async: false,
+                traditional: true,
+                success: function (data) {
+
+                    $("#DocumentConfigurationList").html("");
+                    $("#DocumentConfigurationList").html(data);
+
+                    HideLoader();
+                }
+            });
+        } else {
+            $("#DocumentConfigurationList").html("");
+        }
+    }
+
+    function LoadEdit(IdString) {
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetDocumentConfigurationById", "Settings")',
+            data: { IdString: IdString },
+            async: false,
+            traditional: true,
+            success: function (data) {
+                $("#Id").val(data.id);
+                $("#SchemeId").val(data.schemeId);
+                $("#DocumentGroup").val(data.documentGroup);
+                $("#DocumentCategory").val(data.documentCategory);
+                if (data.isRequired==1) {
+                    $("#IsRequired").prop("checked", true);
+                } else {
+                    $("#IsRequired").prop("checked", false);
+                }
+            }
+        });
+    }
+
+    function DeleteItem(IdString) {
+
+        $.confirm({
+            title: 'Delete!',
+            content: 'Are you sure want to delete this record!',
+            buttons: {
+                yes: {
+                    text: 'Yes',
+                    btnClass: 'btn-red',
+                    action: function () {
+                        $.ajax({
+                            type: 'GET',
+                            url: '@Url.Action("DeleteDocumentConfigurationById", "Settings")',
+                            datatype: 'JSON',
+                            data: { IdString: IdString },
+                            success: function (data) {
+                                if (data == 1) {
+                                    $.notify("Deleted succesfully", "success");
+                                    LoadList();
+                                } else {
+                                    $.notify("Failed to delete, Please try again.", "error");
+                                    LoadList();
+                                }
+                            },
+                            error: function (data) { alert(data.responseText); }
+                        });
+                    }
+                },
+                no: {
+                    text: 'No',
+                    btnClass: 'btn-blue',
+                    action: function () {
+
+                    }
+                }
+            }
+        });
+    }
+
+    function success(e) {
+        if (e > 0) {
+            $("#Id").val(0);
+            $("#DocumentCategory").val("");
+            $("#IsRequired").prop("checked", false);
+            LoadList();
+            $.notify("Saved Successfully", "success");
+        }
+        else {
+
+            $.notify("Failed to Save / Duplicate Data , Please try again!", "error");
+        }
+    }
+    function failure() {
+
+        $.notify("Something went wrong, Please try again!", "error");
+    }
+
+</script>

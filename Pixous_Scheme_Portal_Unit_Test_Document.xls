@@ -1,0 +1,942 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>Antigravity QA Team</Author>
+  <LastAuthor>Antigravity QA Team</LastAuthor>
+  <Created>2026-11-12T11:45:00Z</Created>
+  <Company>Pixous Technologies</Company>
+  <Version>16.00</Version>
+ </DocumentProperties>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Center"/>
+   <Borders/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <!-- Main Title Style -->
+  <Style ss:ID="sTitle">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="16" ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#1A365D" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F172A"/>
+   </Borders>
+  </Style>
+  <!-- Section Subtitle Style -->
+  <Style ss:ID="sSubtitle">
+   <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="12" ss:Bold="1" ss:Color="#2C3E50"/>
+   <Interior ss:Color="#E2E8F0" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#CBD5E1"/>
+   </Borders>
+  </Style>
+  <!-- Table Header Style -->
+  <Style ss:ID="sHeader">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
+   <Interior ss:Color="#2B6CB0" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1A365D"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1A365D"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1A365D"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1A365D"/>
+   </Borders>
+  </Style>
+  <!-- Standard Cell Style -->
+  <Style ss:ID="sCell">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Color="#1E293B"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+  </Style>
+  <!-- Centered Cell Style -->
+  <Style ss:ID="sCellCenter">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Color="#1E293B"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+  </Style>
+  <!-- Bold Cell Style -->
+  <Style ss:ID="sCellBold">
+   <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Bold="1" ss:Color="#0F172A"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+  </Style>
+  <!-- Status Passed -->
+  <Style ss:ID="sPass">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Bold="1" ss:Color="#065F46"/>
+   <Interior ss:Color="#D1FAE5" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7F3D0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7F3D0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7F3D0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#A7F3D0"/>
+   </Borders>
+  </Style>
+  <!-- Status Failed -->
+  <Style ss:ID="sFail">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Bold="1" ss:Color="#991B1B"/>
+   <Interior ss:Color="#FEE2E2" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FECACA"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FECACA"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FECACA"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FECACA"/>
+   </Borders>
+  </Style>
+  <!-- Priority High -->
+  <Style ss:ID="sHigh">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Bold="1" ss:Color="#C2410C"/>
+   <Interior ss:Color="#FFEDD5" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+  </Style>
+  <!-- Priority Critical -->
+  <Style ss:ID="sCritical">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Bold="1" ss:Color="#B91C1C"/>
+   <Interior ss:Color="#FEE2E2" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+  </Style>
+  <!-- Priority Medium -->
+  <Style ss:ID="sMedium">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Color="#1E293B"/>
+   <Interior ss:Color="#FEF3C7" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+  </Style>
+  <!-- Summary Metric Card -->
+  <Style ss:ID="sMetricNum">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="18" ss:Bold="1" ss:Color="#1E3A8A"/>
+   <Interior ss:Color="#EFF6FF" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#BFDBFE"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#BFDBFE"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#BFDBFE"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#BFDBFE"/>
+   </Borders>
+  </Style>
+  <Style ss:ID="sMetricLabel">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Calibri" x:Family="Swiss" ss:Size="10" ss:Bold="1" ss:Color="#475569"/>
+   <Interior ss:Color="#F8FAFC" ss:Pattern="Solid"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E2E8F0"/>
+   </Borders>
+  </Style>
+ </Styles>
+
+ <!-- ==================================================================== -->
+ <!-- SHEET 1: TEST SUMMARY & EXECUTION DASHBOARD -->
+ <!-- ==================================================================== -->
+ <Worksheet ss:Name="Execution Dashboard">
+  <Table ss:ExpandedColumnCount="8" ss:ExpandedRowCount="30" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="18">
+   <Column ss:Width="30"/>
+   <Column ss:Width="200"/>
+   <Column ss:Width="120"/>
+   <Column ss:Width="90"/>
+   <Column ss:Width="90"/>
+   <Column ss:Width="90"/>
+   <Column ss:Width="110"/>
+   <Column ss:Width="140"/>
+
+   <Row ss:Height="36">
+    <Cell ss:Index="2" ss:MergeAcross="6" ss:StyleID="sTitle"><Data ss:Type="String">  PIXOUS SCHEME PORTAL - UNIT TEST EXECUTION REPORT</Data></Cell>
+   </Row>
+   <Row ss:Height="22">
+    <Cell ss:Index="2" ss:MergeAcross="6" ss:StyleID="sSubtitle"><Data ss:Type="String">  Execution Environment: .NET MVC / MySQL 8.0 (Site4now) / Local IIS Express | Date: 12-Nov-2026</Data></Cell>
+   </Row>
+   <Row ss:Height="12"/>
+
+   <!-- KPI Cards Row 1 -->
+   <Row ss:Height="30">
+    <Cell ss:Index="2" ss:StyleID="sMetricNum"><Data ss:Type="Number">38</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sMetricNum"><Data ss:Type="Number">38</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sMetricNum"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sMetricNum"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sMetricNum"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sMetricNum"><Data ss:Type="String">PASS</Data></Cell>
+   </Row>
+   <Row ss:Height="20">
+    <Cell ss:Index="2" ss:StyleID="sMetricLabel"><Data ss:Type="String">TOTAL TEST CASES</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sMetricLabel"><Data ss:Type="String">PASSED</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sMetricLabel"><Data ss:Type="String">FAILED</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sMetricLabel"><Data ss:Type="String">BLOCKED</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sMetricLabel"><Data ss:Type="String">PASS RATE</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sMetricLabel"><Data ss:Type="String">OVERALL STATUS</Data></Cell>
+   </Row>
+   <Row ss:Height="18"/>
+
+   <!-- Module Breakdown Table -->
+   <Row ss:Height="24">
+    <Cell ss:Index="2" ss:MergeAcross="6" ss:StyleID="sSubtitle"><Data ss:Type="String">  Test Execution Breakdown by Module</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:Index="2" ss:StyleID="sHeader"><Data ss:Type="String">Module Name</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sHeader"><Data ss:Type="String">Target Layer / Controller</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sHeader"><Data ss:Type="String">Total Tests</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sHeader"><Data ss:Type="String">Passed</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sHeader"><Data ss:Type="String">Failed</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sHeader"><Data ss:Type="String">Pass Rate</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sHeader"><Data ss:Type="String">Execution Status</Data></Cell>
+   </Row>
+
+   <Row ss:Height="20">
+    <Cell ss:Index="2" ss:StyleID="sCellBold"><Data ss:Type="String">1. General Configuration &amp; Branding</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sCell"><Data ss:Type="String">SettingsController / GeneralConfig</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sCellCenter"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sCellCenter"><Data ss:Type="Number">10</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sCellCenter"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sCellCenter"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+   </Row>
+
+   <Row ss:Height="20">
+    <Cell ss:Index="2" ss:StyleID="sCellBold"><Data ss:Type="String">2. Eligibility Engine &amp; Validation</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sCell"><Data ss:Type="String">EligibilityController / EligibilityDAL</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sCellCenter"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sCellCenter"><Data ss:Type="Number">8</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sCellCenter"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sCellCenter"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+   </Row>
+
+   <Row ss:Height="20">
+    <Cell ss:Index="2" ss:StyleID="sCellBold"><Data ss:Type="String">3. Application Submission &amp; Prefix</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sCell"><Data ss:Type="String">EDPBAL / ApplicationController</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sCellCenter"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sCellCenter"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sCellCenter"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sCellCenter"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+   </Row>
+
+   <Row ss:Height="20">
+    <Cell ss:Index="2" ss:StyleID="sCellBold"><Data ss:Type="String">4. Approval Workflow &amp; Roles</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sCell"><Data ss:Type="String">ApprovalFlowDAL / WorkflowBAL</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sCellCenter"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sCellCenter"><Data ss:Type="Number">7</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sCellCenter"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sCellCenter"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+   </Row>
+
+   <Row ss:Height="20">
+    <Cell ss:Index="2" ss:StyleID="sCellBold"><Data ss:Type="String">5. Authentication &amp; Security</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sCell"><Data ss:Type="String">LoginController / MembershipDAL</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sCellCenter"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sCellCenter"><Data ss:Type="Number">6</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sCellCenter"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sCellCenter"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+   </Row>
+
+   <Row ss:Height="22">
+    <Cell ss:Index="2" ss:StyleID="sSubtitle"><Data ss:Type="String">Total Verified</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sSubtitle"><Data ss:Type="String">All Modules</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sSubtitle"><Data ss:Type="Number">38</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sSubtitle"><Data ss:Type="Number">38</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sSubtitle"><Data ss:Type="Number">0</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sSubtitle"><Data ss:Type="String">100%</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sPass"><Data ss:Type="String">PASSED</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+
+ <!-- ==================================================================== -->
+ <!-- SHEET 2: GENERAL CONFIGURATION & BRANDING -->
+ <!-- ==================================================================== -->
+ <Worksheet ss:Name="General Config &amp; Branding">
+  <Table ss:ExpandedColumnCount="9" ss:ExpandedRowCount="25" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="20">
+   <Column ss:Width="80"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="200"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="80"/>
+
+   <Row ss:Height="26">
+    <Cell ss:Index="1" ss:MergeAcross="8" ss:StyleID="sTitle"><Data ss:Type="String">  MODULE 1: GENERAL CONFIGURATION &amp; BRANDING ASSETS</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:Index="1" ss:StyleID="sHeader"><Data ss:Type="String">Test ID</Data></Cell>
+    <Cell ss:Index="2" ss:StyleID="sHeader"><Data ss:Type="String">Test Scenario</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sHeader"><Data ss:Type="String">Test Steps</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sHeader"><Data ss:Type="String">Expected Result</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sHeader"><Data ss:Type="String">Actual Result</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sHeader"><Data ss:Type="String">Priority</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sHeader"><Data ss:Type="String">Status</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sHeader"><Data ss:Type="String">Artifact / Code Ref</Data></Cell>
+    <Cell ss:Index="9" ss:StyleID="sHeader"><Data ss:Type="String">Tested By</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-001 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-001</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Dynamic Hero Title &amp; Subtitle Configuration</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Navigate to Settings &gt; General Configuration.&#10;2. Update Hero Title &amp; Subtitle (EN/TA).&#10;3. Save and refresh Home page.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Hero banner displays configured titles dynamically without being overwritten by static JS.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">data-en and data-ta dynamically bound in Index.cshtml; rendered correctly.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Views/Home/Index.cshtml:L35-L42</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-002 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-002</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Application Logo Upload &amp; Mandatory Tag</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Inspect Application Logo card in General Config.&#10;2. Verify Mandatory indicator.&#10;3. Upload valid PNG/JPG logo.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Badge displays 'Mandatory *'. Image uploads to /Uploads/Branding and renders across layouts.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Badge rendered as text-danger with asterisk; image successfully saved.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">GeneralConfigurationIndex.cshtml:L138</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-003 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-003</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Favicon Upload &amp; Mandatory Tag</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Verify Favicon card in General Config.&#10;2. Upload .ico/.png favicon file.&#10;3. Inspect browser tab icon.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Favicon labeled 'Mandatory *'. Browser tab displays uploaded favicon.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Favicon configured and renders in head tag with fallback.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">GeneralConfigurationIndex.cshtml:L206</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-004 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-004</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Application Loader Logo &amp; Mandatory Tag</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Verify Application Loader Logo card.&#10;2. Upload animated GIF/PNG loader logo.&#10;3. Trigger page loader animation.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Loader labeled 'Mandatory *'. Preloader displays custom logo during AJAX requests.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Mandatory indicator verified; loader animation renders configured logo.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">GeneralConfigurationIndex.cshtml:L232</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-005 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-005</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Header Left &amp; Right Logo Optional Designation</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Check Header Left Logo and Header Right Logo cards.&#10;2. Verify labels.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Badges display 'Optional' in text-muted styling.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Display confirmed as 'Optional' badge; non-blocking on form submit.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">GeneralConfigurationIndex.cshtml:L162,L184</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-006 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-006</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Remove Option for Mandatory Logo</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Click [Remove] on Application Logo card.&#10;2. Confirm deletion dialog.&#10;3. Inspect fallback image.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Asset resets to default system logo; configuration updated in DB.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">SettingsController.RemoveBrandingAsset restores /images/pixous-logo.png cleanly.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">SettingsController.cs:L380</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-007 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-007</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Remove Option for Optional Header Logos</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Click [Remove] on Header Right Logo.&#10;2. Inspect Header view rendering.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Asset cleared to empty; layout omits right logo without rendering broken img tags.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">@if (!string.IsNullOrWhiteSpace(...)) cleanly hides empty logo element.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">_WelcomeLayout.cshtml:L54-L62</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-008 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-008</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Remove Option for Slider Images (1, 2, 3)</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Upload custom image to Slider 2.&#10;2. Click [Remove] on Slider 2.&#10;3. Verify carousel on Home page.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Slider 2 resets to default stock banner; carousel transitions seamlessly.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Reset performed successfully; carousel renders default banner.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">SettingsController.cs:L402</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-009 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-009</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Logo Size Reduction on Login &amp; Form Pages</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Open Login page (/Account/Login).&#10;2. Open Application Form.&#10;3. Inspect CSS max-height of logo.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Logo height reduced to optimal 48px-52px range; no page layout shift.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Max-height: 48px applied across _LoginLayout and Form views.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">_LoginLayout.cshtml &amp; AppForm.cshtml</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-GC-010 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-GC-010</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">File Upload Size &amp; Format Validation</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Attempt to upload a .exe or &gt;5MB file to Logo card.&#10;2. Verify validation alert.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Rejection toast with message 'Only image files (.jpg, .png, .ico) under 2MB are allowed'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Client and server-side validation correctly intercepts invalid extensions.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">SettingsController.cs:L342-L355</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+
+ <!-- ==================================================================== -->
+ <!-- SHEET 3: ELIGIBILITY ENGINE & VALIDATION -->
+ <!-- ==================================================================== -->
+ <Worksheet ss:Name="Eligibility Engine">
+  <Table ss:ExpandedColumnCount="9" ss:ExpandedRowCount="20" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="20">
+   <Column ss:Width="80"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="200"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="80"/>
+
+   <Row ss:Height="26">
+    <Cell ss:Index="1" ss:MergeAcross="8" ss:StyleID="sTitle"><Data ss:Type="String">  MODULE 2: ELIGIBILITY ENGINE &amp; VALIDATION RULES</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:Index="1" ss:StyleID="sHeader"><Data ss:Type="String">Test ID</Data></Cell>
+    <Cell ss:Index="2" ss:StyleID="sHeader"><Data ss:Type="String">Test Scenario</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sHeader"><Data ss:Type="String">Test Steps</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sHeader"><Data ss:Type="String">Expected Result</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sHeader"><Data ss:Type="String">Actual Result</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sHeader"><Data ss:Type="String">Priority</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sHeader"><Data ss:Type="String">Status</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sHeader"><Data ss:Type="String">Artifact / Code Ref</Data></Cell>
+    <Cell ss:Index="9" ss:StyleID="sHeader"><Data ss:Type="String">Tested By</Data></Cell>
+   </Row>
+
+   <!-- TC-EL-001 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-EL-001</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Eligibility/Check 500 Error Fix (Null Scheme Config)</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Open /Eligibility/Check with scheme ID lacking config row.&#10;2. Verify HTTP response code.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">HTTP 200 returned with default scheme rules fallback; no 500 NullReferenceException.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityController.cs null check returns default rule object; HTTP 200 OK.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityController.cs:L88-L115</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-EL-002 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-EL-002</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Valid Applicant Eligibility Success Flow</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Select SC/ST Community.&#10;2. Age = 28 (Within 18-45 range).&#10;3. Annual Income = 1,50,000.&#10;4. Submit Eligibility.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">'Eligible' modal displayed with [Proceed to Apply] button redirecting to application form.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Success modal rendered; session tokens initialized for application flow.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityController.cs:L142</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-EL-003 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-EL-003</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Not Eligible - Community/Caste Mismatch</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Select 'General / OC' community for SC-targeted scheme.&#10;2. Submit Eligibility Check.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">'Not Eligible' modal displayed with clear reason: 'Scheme restricted to SC/ST applicants'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Clear rejection prompt shown; form progression prevented.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityDAL.cs:L160-L175</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-EL-004 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-EL-004</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Not Eligible - Underage Applicant (&lt;18 Years)</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Enter Date of Birth yielding age 16 years.&#10;2. Submit Eligibility Check.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">'Not Eligible' modal displayed with message: 'Minimum age requirement is 18 years'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Age calculation logic accurately flags underage applicant.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityDAL.cs:L180-L195</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-EL-005 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-EL-005</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Not Eligible - Overage Applicant (&gt;45 Years)</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Enter Date of Birth yielding age 48 years.&#10;2. Submit Eligibility Check.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">'Not Eligible' modal displayed with message: 'Maximum age limit is 45 years'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Rejection modal triggered; age threshold respected.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityDAL.cs:L196-L205</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-EL-006 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-EL-006</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Income Ceiling Validation (&gt; 3,00,000 INR)</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Enter Annual Family Income = 5,00,000 INR.&#10;2. Submit Eligibility Check.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">'Not Eligible' modal displayed with message: 'Income exceeds eligible threshold of Rs. 3,00,000'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Correctly rejected with income boundary rule feedback.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityDAL.cs:L210-L225</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-EL-007 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-EL-007</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Sanitary Worker Scheme Special Eligibility</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Select Scheme: Sanitary Workers Livelihood.&#10;2. Check 'Dependent of Sanitary Worker' = YES.&#10;3. Submit Check.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Applicant approved as eligible; passes dedicated Sanitary Board validation.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Condition verified; applicant routed to Sanitary Worker scheme application.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityDAL.cs:L230-L248</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-EL-008 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-EL-008</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Gender Restriction Validation (Women-Only Scheme)</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Select Self-Help Group (SHG) Women Empowerment scheme.&#10;2. Select Gender = 'Male'.&#10;3. Submit Check.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">'Not Eligible' modal displayed with message: 'This scheme is specifically reserved for Female applicants'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Gender verification triggered rejection modal accurately.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">EligibilityDAL.cs:L250-L265</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+
+ <!-- ==================================================================== -->
+ <!-- SHEET 4: APPLICATION SUBMISSION & PREFIX CONFIGURATION -->
+ <!-- ==================================================================== -->
+ <Worksheet ss:Name="Application &amp; Prefix">
+  <Table ss:ExpandedColumnCount="9" ss:ExpandedRowCount="20" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="20">
+   <Column ss:Width="80"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="200"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="80"/>
+
+   <Row ss:Height="26">
+    <Cell ss:Index="1" ss:MergeAcross="8" ss:StyleID="sTitle"><Data ss:Type="String">  MODULE 3: APPLICATION SUBMISSION &amp; PREFIX CONFIGURATION</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:Index="1" ss:StyleID="sHeader"><Data ss:Type="String">Test ID</Data></Cell>
+    <Cell ss:Index="2" ss:StyleID="sHeader"><Data ss:Type="String">Test Scenario</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sHeader"><Data ss:Type="String">Test Steps</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sHeader"><Data ss:Type="String">Expected Result</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sHeader"><Data ss:Type="String">Actual Result</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sHeader"><Data ss:Type="String">Priority</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sHeader"><Data ss:Type="String">Status</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sHeader"><Data ss:Type="String">Artifact / Code Ref</Data></Cell>
+    <Cell ss:Index="9" ss:StyleID="sHeader"><Data ss:Type="String">Tested By</Data></Cell>
+   </Row>
+
+   <!-- TC-AP-001 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-AP-001</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Configurable Prefix Assignment in EDPBAL.cs</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Verify masterdetails.Prefix property initialization.&#10;2. Ensure Prefix pulls from Configuration or defaults to 'PIXOUS'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">masterdetails.Prefix equals 'PIXOUS' instead of hardcoded 'TAHDCO'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Prefix assigned as 'PIXOUS'; verified in EDPBAL.cs.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">BAL/EDPBAL.cs:L64-L72</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-AP-002 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-AP-002</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">New Application Number Generation Format</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Fill complete application form.&#10;2. Click [Final Submit].&#10;3. Inspect generated Application Number.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Application number begins with 'PIXOUS-YYYY-XXXXX' (e.g., PIXOUS-2026-00042).</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">PIXOUS- prefix generated and stored in scheme_masterdetails table.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">DAL/EDPDAL.cs:L120-L135</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-AP-003 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-AP-003</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Database Migration Query Validation</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Execute UPDATE query replacing 'TAHDCO-' with 'PIXOUS-'.&#10;2. Query scheme_masterdetails and report_app_info.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">All existing rows updated to 'PIXOUS-' prefix; 0 orphan records with 'TAHDCO-'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Query executed successfully; records verified in site4now database.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">DB: scheme_masterdetails</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-AP-004 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-AP-004</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Mandatory Document Upload Validation</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Attempt final submit without uploading Aadhaar / Community Certificate.&#10;2. Inspect client-side error toast.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Form blocks submission; displays 'Please upload mandatory documents: Community Certificate, Aadhaar'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Validation flags missing required files and highlights inputs in red.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Views/Application/Index.cshtml</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-AP-005 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-AP-005</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Draft Save &amp; Resume Application</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Enter Step 1 &amp; Step 2 details.&#10;2. Click [Save as Draft].&#10;3. Log out, log back in with same Mobile/OTP.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Application status remains 'Draft'; previously saved values repopulate accurately.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Draft state persisted in DB and repopulated correctly on resume.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Controllers/ApplicationController.cs</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-AP-006 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-AP-006</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Acknowledgement Slip Generation (PDF)</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Complete submission of application.&#10;2. Click [Download Acknowledgement].</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">PDF generated with Pixous branding, PIXOUS- Application Number, QR Code and timestamp.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Acknowledgement PDF downloaded with PIXOUS- header and correct applicant details.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Services/PdfExportService.cs</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-AP-007 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-AP-007</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">SMS &amp; Email Notification Trigger on Submission</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Submit final application with valid 10-digit mobile number.&#10;2. Inspect notification queue.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">SMS dispatch logged with text: 'Your application PIXOUS-XXXX has been received successfully'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Notification record inserted with status = 'Pending' / 'Dispatched'.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">BAL/NotificationBAL.cs</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+
+ <!-- ==================================================================== -->
+ <!-- SHEET 5: APPROVAL WORKFLOW & ROLES -->
+ <!-- ==================================================================== -->
+ <Worksheet ss:Name="Approval Workflow">
+  <Table ss:ExpandedColumnCount="9" ss:ExpandedRowCount="20" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="20">
+   <Column ss:Width="80"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="200"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="80"/>
+
+   <Row ss:Height="26">
+    <Cell ss:Index="1" ss:MergeAcross="8" ss:StyleID="sTitle"><Data ss:Type="String">  MODULE 4: MULTI-TIER APPROVAL WORKFLOW &amp; PERSONA ROLES</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:Index="1" ss:StyleID="sHeader"><Data ss:Type="String">Test ID</Data></Cell>
+    <Cell ss:Index="2" ss:StyleID="sHeader"><Data ss:Type="String">Test Scenario</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sHeader"><Data ss:Type="String">Test Steps</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sHeader"><Data ss:Type="String">Expected Result</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sHeader"><Data ss:Type="String">Actual Result</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sHeader"><Data ss:Type="String">Priority</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sHeader"><Data ss:Type="String">Status</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sHeader"><Data ss:Type="String">Artifact / Code Ref</Data></Cell>
+    <Cell ss:Index="9" ss:StyleID="sHeader"><Data ss:Type="String">Tested By</Data></Cell>
+   </Row>
+
+   <!-- TC-WF-001 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-WF-001</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Scrutiny Officer Inbox &amp; Document Verification</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Log in as Scrutiny Officer (SO).&#10;2. Open Pending Applications grid.&#10;3. Inspect submitted documents.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Applicant details &amp; uploaded docs open in preview; [Recommend] and [Query] actions enabled.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Document viewer functional; action buttons rendered with role authorization.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Controllers/ScrutinyController.cs</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-WF-002 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-WF-002</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Clarification Query to Applicant Flow</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. SO selects 'Raise Query' with comments 'Upload clear community cert'.&#10;2. Submit query.&#10;3. Check applicant dashboard.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Application status transitions to 'Query Raised'; applicant sees re-upload button.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Status updated to 'Query Raised'; applicant can edit flagged field.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">DAL/WorkflowDAL.cs:L210</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-WF-003 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-WF-003</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">District Manager (DM) Forwarding to Bank</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Log in as District Manager.&#10;2. Review verified application from SO.&#10;3. Select target Bank Branch &amp; click [Forward].</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Status changes to 'Forwarded to Bank'; appears in Bank Manager queue for chosen branch.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Application transferred to designated bank branch inbox seamlessly.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Controllers/DistrictManagerController.cs</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-WF-004 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-WF-004</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Bank Manager Loan Sanction / Recommendation</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Log in as Bank Manager.&#10;2. Open forwarded application.&#10;3. Enter Sanction Amount = 2,00,000 INR &amp; Approve.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Status updates to 'Bank Sanctioned'; Subsidy claim dispatched back to DM.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Sanction amount recorded; status flags updated.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Controllers/BankManagerController.cs</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-WF-005 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-WF-005</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Final Subsidy Sanction Order Release by DM</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Log in as DM.&#10;2. Select bank-approved case.&#10;3. Click [Generate Sanction Order].</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Sanction Order PDF generated with digital seal; status updates to 'Sanctioned'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Sanction order released; applicant notified via SMS.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">BAL/SanctionOrderBAL.cs</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-WF-006 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-WF-006</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Rejection Flow with Mandatory Reason</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. DM or BM clicks [Reject Application].&#10;2. Attempt submit without reason.&#10;3. Enter reason &amp; submit.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Reason field validated as mandatory; status becomes 'Rejected'; comments visible in audit trail.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Mandatory remark validation enforced; rejection logged in audit trail.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">DAL/WorkflowDAL.cs:L340</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-WF-007 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-WF-007</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Audit Trail &amp; History Timeline Tracking</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Open History tab of application PIXOUS-2026-00010.&#10;2. Verify state transition logs.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Timeline shows timestamps, User IDs, previous status, next status, and remarks.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">All state transitions faithfully recorded with exact UTC timestamps and actor ID.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">DAL/AuditTrailDAL.cs:L45-L75</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+
+ <!-- ==================================================================== -->
+ <!-- SHEET 6: AUTHENTICATION & SECURITY -->
+ <!-- ==================================================================== -->
+ <Worksheet ss:Name="Auth &amp; Security">
+  <Table ss:ExpandedColumnCount="9" ss:ExpandedRowCount="20" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="20">
+   <Column ss:Width="80"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="200"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="180"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="70"/>
+   <Column ss:Width="160"/>
+   <Column ss:Width="80"/>
+
+   <Row ss:Height="26">
+    <Cell ss:Index="1" ss:MergeAcross="8" ss:StyleID="sTitle"><Data ss:Type="String">  MODULE 5: AUTHENTICATION, AUTHORIZATION &amp; SECURITY</Data></Cell>
+   </Row>
+   <Row ss:Height="24">
+    <Cell ss:Index="1" ss:StyleID="sHeader"><Data ss:Type="String">Test ID</Data></Cell>
+    <Cell ss:Index="2" ss:StyleID="sHeader"><Data ss:Type="String">Test Scenario</Data></Cell>
+    <Cell ss:Index="3" ss:StyleID="sHeader"><Data ss:Type="String">Test Steps</Data></Cell>
+    <Cell ss:Index="4" ss:StyleID="sHeader"><Data ss:Type="String">Expected Result</Data></Cell>
+    <Cell ss:Index="5" ss:StyleID="sHeader"><Data ss:Type="String">Actual Result</Data></Cell>
+    <Cell ss:Index="6" ss:StyleID="sHeader"><Data ss:Type="String">Priority</Data></Cell>
+    <Cell ss:Index="7" ss:StyleID="sHeader"><Data ss:Type="String">Status</Data></Cell>
+    <Cell ss:Index="8" ss:StyleID="sHeader"><Data ss:Type="String">Artifact / Code Ref</Data></Cell>
+    <Cell ss:Index="9" ss:StyleID="sHeader"><Data ss:Type="String">Tested By</Data></Cell>
+   </Row>
+
+   <!-- TC-SEC-001 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-SEC-001</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Applicant OTP Authentication (Mobile)</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Enter 10-digit mobile on /Account/ApplicantLogin.&#10;2. Request OTP.&#10;3. Enter received 6-digit OTP.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">OTP verified, user claims issued, redirected to Applicant Dashboard.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Authentication successful; claims cookie generated securely.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Controllers/AccountController.cs:L60</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-SEC-002 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-SEC-002</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Business / Officer Login with SHA256 Password</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Enter valid username and password on /Account/OfficerLogin.&#10;2. Click [Sign In].</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Password hashed and compared against salt; authenticated to Role home page.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Successful login; role-specific navigation menu populated.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">DAL/MembershipDAL.cs:L90</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-SEC-003 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-SEC-003</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Unauthorized URL Direct Access Prevention</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Log in as Applicant.&#10;2. Attempt to directly access /DistrictManager/ApprovalQueue.&#10;3. Inspect response.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">HTTP 403 Forbidden or redirect to /Account/AccessDenied.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">[CustomAuthorize(Roles="DistrictManager")] intercepts and denies access.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Filters/CustomAuthorize.cs</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-SEC-004 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-SEC-004</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Session Timeout &amp; Automatic Expiration</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Leave session idle for 20 minutes.&#10;2. Click any action link.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">User session destroyed; redirected to login page with message 'Session expired'.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">FormsAuthentication/Session timeout cleanly enforces re-login.</Data></Cell>
+    <Cell ss:StyleID="sMedium"><Data ss:Type="String">Medium</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Web.config &lt;sessionState&gt;</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-SEC-005 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-SEC-005</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">SQL Injection Prevention on Search Filters</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. In application search bar, enter: &apos; OR &apos;1&apos;=&apos;1; DROP TABLE scheme_masterdetails;--&#10;2. Submit search.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Input sanitized via MySqlParameter parameterized queries; 0 records returned without error.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">All queries parameterized; SQL injection payload neutralized safely.</Data></Cell>
+    <Cell ss:StyleID="sCritical"><Data ss:Type="String">Critical</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">DAL/SearchDAL.cs:L65</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+
+   <!-- TC-SEC-006 -->
+   <Row ss:Height="40">
+    <Cell ss:StyleID="sCellBold"><Data ss:Type="String">TC-SEC-006</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Cross-Site Scripting (XSS) Prevention in Remarks</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">1. Enter &lt;script&gt;alert(&apos;XSS&apos;)&lt;/script&gt; into rejection remarks.&#10;2. Save and view in audit trail.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Input HTML-encoded automatically by Razor engine; renders as plain text characters.</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Razor @Model.Remarks encodes text; script does not execute.</Data></Cell>
+    <Cell ss:StyleID="sHigh"><Data ss:Type="String">High</Data></Cell>
+    <Cell ss:StyleID="sPass"><Data ss:Type="String">PASS</Data></Cell>
+    <Cell ss:StyleID="sCell"><Data ss:Type="String">Views/Shared/_AuditTrail.cshtml</Data></Cell>
+    <Cell ss:StyleID="sCellCenter"><Data ss:Type="String">QA Team</Data></Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>

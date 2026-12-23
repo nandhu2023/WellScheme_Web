@@ -1,0 +1,58 @@
+﻿@model CallLetterPrintModel
+@{
+    ViewData["Title"] = "Call Letter Print";
+    Layout = "_PrintLayout";
+}
+<style>
+    .printTable td{
+        background-color:white;
+    }
+</style>
+<h3 style="text-align:center;">Meeting Details</h3>
+<table class="table table-bordered printTable">
+    @* <thead>
+        <tr>
+            <th>Info</th>
+            <th>Value</th>
+        </tr>
+    </thead> *@
+    <tbody>
+        <tr>
+            <td>Application number</td>
+            <td>@Model.ApplicationId</td>
+        </tr>
+         <tr>
+            <td>Applicant</td>
+            <td>@Model.FirstName @Model.LastName</td>
+        </tr>
+        <tr>
+            <td>Meeting date</td>
+            <td>@Model.MeetingDate</td>
+        </tr>
+        <tr>
+            <td>Meeting time</td>
+            <td>@Model.MeetingTimeFrom - @Model.MeetingTimeTo</td>
+        </tr>
+        <tr>
+            <td>Manager</td>
+            <td>@Model.ManagerName</td>
+        </tr>
+        <tr>
+            <td>Meeting contact</td>
+            <td>@Model.ManagerContact</td>
+        </tr>
+        <tr>
+            <td>Meeting e-mail</td>
+            <td>@Model.ManagerEmail</td>
+        </tr>
+        <tr>
+            <td>Other Information</td>
+            <td>@Model.Comment</td>
+        </tr>
+        <tr>
+            <td>Applicant link</td>
+            <td>@Model.ApplicationUrl</td>
+        </tr>
+    </tbody>
+</table>
+

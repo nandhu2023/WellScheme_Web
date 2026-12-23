@@ -1,0 +1,225 @@
+name: Build & Deploy Pipeline
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Select environment to deploy"
+        required: true
+        default: "dev"
+        type: choice
+        options:
+          - dev
+          - QA
+          - TEST-TOD
+          - prod
+
+jobs:
+  # =========================================
+  # 🚀 Deployment: auto → dev on push to main; manual → any env
+  # =========================================
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    name: Deploy .NET App via FTP
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-${{ github.event.inputs.environment || 'dev' }}
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Load environment configuration (JSON secret)
+      - name: Load Environment Config
+        id: load_config
+        run: |
+          case "${{ github.event.inputs.environment || 'dev' }}" in
+            dev)       CONFIG_JSON='${{ secrets.DEV_CONFIG }}' ;;
+            QA)        CONFIG_JSON='${{ secrets.QA_CONFIG }}' ;;
+            TEST-TOD)  CONFIG_JSON='${{ secrets.TEST_TOD_CONFIG }}' ;;
+            prod)      CONFIG_JSON='${{ secrets.PROD_CONFIG }}' ;;
+            *) echo "Invalid environment"; exit 1 ;;
+          esac
+
+          {
+            echo "CONFIG_JSON<<EOF"
+            echo "$CONFIG_JSON"
+            echo "EOF"
+          } >> $GITHUB_ENV
+        shell: bash
+
+      # Parse environment secrets
+      - name: Parse Environment Config
+        run: |
+          SERVER=$(jq -r '.SERVER' <<< "$CONFIG_JSON")
+          USERNAME=$(jq -r '.USERNAME' <<< "$CONFIG_JSON")
+          PASSWORD=$(jq -r '.PASSWORD' <<< "$CONFIG_JSON")
+          SITE_URL=$(jq -r '.SITE_URL // empty' <<< "$CONFIG_JSON")
+
+          echo "SERVER=$SERVER" >> $GITHUB_ENV
+          echo "USERNAME=$USERNAME" >> $GITHUB_ENV
+          echo "PASSWORD=$PASSWORD" >> $GITHUB_ENV
+          echo "SITE_URL=$SITE_URL" >> $GITHUB_ENV
+        shell: bash
+
+      - name: Debug - Print Environment Config
+        run: |
+          echo "Deploying to server: $SERVER"
+          echo "Using username: $USERNAME"
+        shell: bash
+
+      # Setup .NET environment
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      # Build .NET project (no file injection)
+      - name: Restore & Publish API
+        working-directory: ./TAHDCO
+        run: |
+          dotnet restore
+          dotnet publish -c Release -o ./publish
+
+      # =========================================
+      # 🏷️ Stamp build version into wwwroot
+      # =========================================
+      - name: Stamp build version
+        run: |
+          {
+            echo "commit: ${{ github.sha }}"
+            echo "built:  $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+          } > ./TAHDCO/publish/wwwroot/version.txt
+          cat ./TAHDCO/publish/wwwroot/version.txt
+        shell: bash
+
+      # =========================================
+      # 🐞 TEMP DEBUG: verify version.txt after stamping
+      # =========================================
+      - name: Debug - version.txt after stamp (TEMP)
+        run: |
+          ls -la ./TAHDCO/publish/wwwroot
+          echo "--- version.txt content ---"
+          cat ./TAHDCO/publish/wwwroot/version.txt
+        shell: bash
+
+      # =========================================
+      # 📦 Keep publish output for traceability/rollback
+      # =========================================
+      - name: Upload publish artifact
+        continue-on-error: true   # storage quota full aanaalum deploy block aaga koodathu
+        uses: actions/upload-artifact@v4
+        with:
+          name: publish-${{ github.event.inputs.environment || 'dev' }}
+          path: ./TAHDCO/publish/
+          retention-days: 7
+          if-no-files-found: error
+
+      # =========================================
+      # 🧩 Stop IIS App (put offline)
+      # =========================================
+      - name: Put site offline (create app_offline.htm)
+        id: offline
+        run: |
+          echo "<html><body><h2>Application temporarily offline for deployment.</h2></body></html>" > ./TAHDCO/publish/app_offline.htm
+          echo "Uploading app_offline.htm..."
+          curl -T "./TAHDCO/publish/app_offline.htm" \
+            --ftp-create-dirs \
+            -u "${USERNAME}:${PASSWORD}" \
+            "ftp://${SERVER}/app_offline.htm"
+
+      # =========================================
+      # 🐞 TEMP DEBUG: verify version.txt right before FTP sync
+      # =========================================
+      - name: Debug - version.txt before FTP deploy (TEMP)
+        run: |
+          if [ ! -f ./TAHDCO/publish/wwwroot/version.txt ]; then
+            echo "::error::version.txt is MISSING from the publish folder right before FTP deploy!"
+            exit 1
+          fi
+          echo "version.txt still exists. Content:"
+          cat ./TAHDCO/publish/wwwroot/version.txt
+          echo "--- publish/wwwroot listing ---"
+          ls -la ./TAHDCO/publish/wwwroot
+        shell: bash
+
+      # =========================================
+      # 🚀 Deploy via FTP
+      # =========================================
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        with:
+          server: ${{ env.SERVER }}
+          username: ${{ env.USERNAME }}
+          password: ${{ env.PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./TAHDCO/publish/
+          server-dir: /
+          security: loose
+          state-name: .ftp-deploy-sync.json
+          timeout: 120000
+          log-level: verbose
+          exclude: |
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            README.md
+            LICENSE
+
+      # =========================================
+      # ✅ Bring site online
+      # =========================================
+      - name: Bring site online (delete app_offline.htm)
+        # build fail aana site offline aagave illa - so delete pannave thevai illa
+        if: ${{ always() && steps.offline.outcome != 'skipped' }}
+        run: |
+          echo "Removing app_offline.htm..."
+          curl -u "${USERNAME}:${PASSWORD}" \
+            -Q "-DELE app_offline.htm" \
+            "ftp://${SERVER}/"
+
+      # =========================================
+      # 🔎 Post-deployment verification
+      # =========================================
+      - name: Verify deployment (version + health check)
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "::warning::SITE_URL is not set in the environment config secret - skipping post-deploy verification."
+            echo "Add \"SITE_URL\": \"https://your-site\" to the *_CONFIG secret JSON to enable verification."
+            exit 0
+          fi
+
+          echo "Waiting for $SITE_URL to come back online..."
+          for i in $(seq 1 10); do
+            if curl -fsS -m 30 "$SITE_URL/version.txt" -o deployed-version.txt; then
+              break
+            fi
+            echo "Attempt $i/10 failed; retrying in 15s..."
+            sleep 15
+          done
+
+          if [ ! -f deployed-version.txt ]; then
+            echo "::error::version.txt is not reachable at $SITE_URL/version.txt - deployment verification FAILED."
+            exit 1
+          fi
+
+          echo "Deployed version info:"
+          cat deployed-version.txt
+
+          if ! grep -q "${{ github.sha }}" deployed-version.txt; then
+            echo "::error::Deployed version.txt does not contain commit ${{ github.sha }} - the live site is NOT serving this build."
+            exit 1
+          fi
+          echo "Version check passed."
+
+          STATUS=$(curl -s -o /dev/null -m 30 -w "%{http_code}" "$SITE_URL/")
+          if [ "$STATUS" != "200" ]; then
+            echo "::error::Health check failed - homepage returned HTTP $STATUS."
+            exit 1
+          fi
+          echo "Health check passed (HTTP 200)."
+        shell: bash

@@ -1,0 +1,189 @@
+﻿@model ReportModel
+
+@{
+    Layout = null;
+}
+<style>
+    .btmvbr {
+        border-bottom: solid 3px black;
+        width: 120px;
+        padding-bottom: 10px;
+    }
+</style>
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header">
+            Educational Fees and Loan
+
+        </h4>
+        <p style="text-align: end;">(<b>Note</b>: Search will be applicable for the Scheme Name, Application Id, Application Status, Year columns <b>Only</b>)</p>
+        <p style="text-align: center;"><span class="exportpr" id="Feesprocssdexport" style="display:none"> Export is processing...</span></p>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped" id="table_FeesLoan_Configuration">
+                <thead>
+                    <tr>
+                        <th>S No</th>
+                        <th>Scheme Name</th>
+                        <th>Application Id</th>
+                        <th>Sub-Application Id</th>
+                        <th>Application Status</th>
+                        <th>Submitted Date</th>
+                        <th>Year</th>
+                        <th>Data</th>
+                        <th>Tuition Fees (Rs.)</th>
+                        <th>Examination Fees (Rs.)</th>
+                        <th>Book/ Stationery/ Equipment Fees (Rs.)</th>
+                        <th>Hostel Fees (Rs.)</th>
+                        <th>Mess Fees (Rs.)</th>
+                        <th>Other Fees (Rs.)</th>
+                        <th>Total Fees (Rs.)</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#Feesprocssdexport").hide();
+        var dq = @(Json.Serialize(Model));
+        $('#table_FeesLoan_Configuration').DataTable({
+            serverSide: true,
+            processing: true,
+            ordering: false,
+            "language": {
+                processing: '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i><span class="sr-only">Loading...</span> '
+            },
+            lengthMenu: [[10, 25, 50, 1000], [10, 25, 50, 1000]],
+            ajax: {
+                url: '/report/EducationalFeesAndLoan1',
+                type: "POST",
+                data: function (d) {
+                    d.reportFilterModel = dq.reportFilter;
+                    // You can add more parameters as needed
+                }
+            },
+
+            dom: 'lBfrtip',
+            "buttons": [
+                {
+                    text: 'Export CSV',
+                    action: function (e, dt, node, config) {
+                        $("#Feesprocssdexport").show();
+                        $.ajax({
+                            "url": "/report/ExportApplicationInfo",
+                            type: "POST",
+                            data: {
+                                reportFilterModel: dq.reportFilter,
+                                reportType: "EDUCATIONAL_FEES_AND_LOAN"
+                                // You can add more parameters as needed
+                            },
+                            xhrFields: {
+                                responseType: 'blob'
+                            },
+                            "success": function (res, status, xhr) {
+
+                                $("#Feesprocssdexport").hide();
+                                $.notify("File downloaded succesfully", "success");
+                                var blob = new Blob([res], { type: "application/octetstream" });
+                                let fileName = "Export_ApplicationFeeAndLoanInfo_" + moment(new Date()).format("DDMMYYYYHHMMss") + ".xlsx"
+                                //Check the Browser type and download the File.
+                                var isIE = false || !!document.documentMode;
+                                if (isIE) {
+                                    window.navigator.msSaveBlob(blob, fileName);
+                                } else {
+                                    var url = window.URL || window.webkitURL;
+                                    link = url.createObjectURL(blob);
+                                    var a = document.createElement("a");
+                                    a.setAttribute("download", fileName);
+                                    a.setAttribute("href", link);
+                                    document.body.appendChild(a);
+                                    a.click();
+                                    document.body.removeChild(a);
+                                }
+                            },
+                            error: function (data) {
+                                $.notify("failed to downloaded!", "error");
+                            }
+                        });
+                    }
+                },],
+            columns: [
+                { data: 'serialNo' },
+                { data: 'schemeName' },
+                { data: 'applicationNumber' },
+                { data: 'applicationNumber' },
+                { data: 'applicationStatus' },
+                { data: 'submittedDate' },
+                { data: 'particulars' },
+                {
+                    // Fees vs loan
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+                        return '<div class="btmvbr">Fees in Rs </div> </br><div >Loan in Rs </div>';
+                    }
+                },
+                {
+                    // Fees vs loan
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+                        return '<div  class="btmvbr">' + row.actual_TuitionFees + '</div> </br><div >' + row.required_TuitionFees + ' </div>';
+                    }
+                },
+                {
+                    // exam Fees vs exam loan
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+                        return '<div class="btmvbr">' + row.actual_ExaminationFees + '</div> </br><div >' + row.required_ExaminationFees + ' </div>';
+                    }
+                },
+                {
+                    // book Fees vs book loan
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+                        return '<div class="btmvbr">' + row.actual_BookOrStationaryOrEquipmentFees + '</div> </br><div >' + row.required_BookOrStationaryOrEquipmentFees + ' </div>';
+                    }
+                },
+                {
+                    // hoste Fees vs hoste loan
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+                        return '<div class="btmvbr">' + row.actual_HostelFees + '</div> </br><div >' + row.required_HostelFees + ' </div>';
+                    }
+                },
+                {
+                    // mess Fees vs mess loan
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+                        return '<div class="btmvbr">' + row.actual_MessFees + '</div> </br><div >' + row.required_MessFees + ' </div>';
+                    }
+                },
+                {
+                    // other Fees vs other loan
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+                        return '<div class="btmvbr">' + row.actual_OtherFees + '</div> </br><div >' + row.required_OtherFees + ' </div>';
+                    }
+                },
+                {
+                    // total Fees vs total loan
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+                        return '<div class="btmvbr">' + row.actual_TotalFees + '</div> </br><div >' + row.required_TotalFees + ' </div>';
+                    }
+                },
+            ],
+        });
+    });
+</script>

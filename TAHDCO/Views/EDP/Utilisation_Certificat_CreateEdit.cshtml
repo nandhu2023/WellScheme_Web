@@ -1,0 +1,159 @@
+﻿@model SchemeUtilisationCertificateModel
+@{
+    Layout = null;
+}
+
+<style>
+    #UtilisationCertificateForm .form-control {
+        background-color: white !important;
+    }
+</style>
+
+
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <form id="UtilisationCertificateForm">
+            @Html.HiddenFor(m=>m.Id)
+            @Html.HiddenFor(m=>m.SchemeId)
+            @Html.HiddenFor(m=>m.ApplicationId)
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.NameAndAddress, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.NameAndAddress, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.NameAndAddress,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.NameOfTrade, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.NameOfTrade, new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.NameOfTrade,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.NodalNumber, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.NodalNumber, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.NodalNumber,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.Subsidy, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.Subsidy, new { @class = "form-control vs_decimal_only_field_UC" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Subsidy,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.PromotorContribution, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.PromotorContribution, new { @class = "form-control vs_decimal_only_field_UC" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.PromotorContribution,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.BankLoan, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.BankLoan, new { @class = "form-control vs_decimal_only_field_UC" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.BankLoan,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.TotalAmountReleased, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.TotalAmountReleased, new { @class = "form-control vs_decimal_only_field_UC" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.TotalAmountReleased,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.DateOfLoanSanction, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.DateOfLoanSanction, new { @class = "form-control date_only_field_uc_form" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.DateOfLoanSanction,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.DateOfDisbursement, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.DateOfDisbursement, new { @class = "form-control date_only_field_uc_form" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.DateOfDisbursement,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.DateOfAssetCreated, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.DateOfAssetCreated, new { @class = "form-control date_only_field_uc_form" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.DateOfAssetCreated,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.DateOfAssetVerified, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.DateOfAssetVerified, new { @class = "form-control date_only_field_uc_form" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.DateOfAssetVerified,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.LoanAccountNumber, new { @class = ""})
+                        @Html.TextBoxFor(m =>m.LoanAccountNumber, new { @class = "form-control vs_decimal_only_field_UC" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.LoanAccountNumber,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <br />
+                <div class="col-md-12" style="text-align:right;">
+                    <button type="button" onclick="Save_UC_Form(@Model.ApplicationId);" class="btn btn-success">Save</button> &nbsp;&nbsp;
+                    <button type="button" onclick="ClosePopuUp_UC_Form3();" class="btn btn-secondary">Close</button>
+                </div>
+
+            </div>
+        </form>
+
+
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        const date = new Date();
+        let day = date.getDate().toString().padStart(2, '0');
+        let month = (date.getMonth() + 1).toString().padStart(2, '0');
+        let year = date.getFullYear();
+        let currentDateString = `${day}/${month}/${year}`;
+
+        var minDate = new Date(1950, 1, 1);
+        $('.date_only_field_uc_form').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            maxDate: new Date(),
+            minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+
+        // $('.date_only_field_uc_form').each(function (inx, ele) {
+        //     if ($(ele).val() == currentDateString) {
+        //         $(ele).val("");
+        //     }
+        // });
+
+        $('.vs_decimal_only_field_UC').each(function (inx, ele) {
+            if (Number($(ele).val()) == 0) {
+                $(ele).val("");
+            }
+        });
+
+        // Allow decimal values only (with Dot)
+        $('.vs_decimal_only_field_UC').keypress(function (event) {
+            if ((event.which != 46 || $(this).val().indexOf('.') != -1) && (event.which < 48 || event.which > 57)) {
+                event.preventDefault();
+            }
+        });
+
+    });
+</script>

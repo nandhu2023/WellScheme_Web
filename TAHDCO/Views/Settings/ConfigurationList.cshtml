@@ -1,0 +1,70 @@
+﻿@model IEnumerable<ConfigurationModel>
+
+@{
+    Layout = null;
+    // Configuration -> General -> Scheme Icons: show the image, no edit (upload a new one instead)
+    bool isSchemeIcon = ViewBag.IsSchemeIcon is bool b && b;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                @* <th>Id</th> *@
+                @if (isSchemeIcon)
+                {
+                    <th>Icon</th>
+                    <th>File Name</th>
+                }
+                else
+                {
+                    <th>Value (in English)</th>
+                    <th>Value (தமிழில்)</th>
+                }
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.ToList().Count() > 0)
+            {
+                int num = 1;
+
+                foreach (var item in Model)
+                {
+                    var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                    <tr>
+                        <td>@num</td>
+                        @* <td>@item.Id</td> *@
+                        @if (isSchemeIcon)
+                        {
+                            <td><img src="~/schemegroupicons/@item.Value" alt="@item.Value" style="width:50px;height:50px;object-fit:contain;" onerror="this.style.visibility='hidden'" /></td>
+                            <td>@item.Value</td>
+                            <td>
+                                <a href="javascript:void(0)" onclick="DeleteItem('@idString')" title="Delete"><span class="fa fa-trash"></span></a>
+                            </td>
+                        }
+                        else
+                        {
+                            <td>@item.Value</td>
+                            <td>@item.Value_Ta</td>
+                            <td>
+                                <a href="javascript:void(0)" onclick="LoadEdit('@idString')"><span class="fa fa-pencil"></span></a>
+                                <a href="javascript:void(0)" onclick="DeleteItem('@idString')"><span class="fa fa-trash"></span></a>
+                            </td>
+                        }
+                    </tr>
+
+                    num = num + 1;
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#table_Master_Configuration').DataTable();
+    });
+</script>

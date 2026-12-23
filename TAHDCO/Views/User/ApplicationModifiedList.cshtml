@@ -1,0 +1,74 @@
+﻿@model List<ApplicationSubsidyDetailModel>
+
+@{
+    Layout = null;
+    decimal totalSubsidy = Model.Sum(x => x.SubsidyAmount);
+}
+
+<div>
+    <h3>Subsidy: @totalSubsidy</h3>
+</div>
+<br />
+<table class="table table-bordered table-hover table-striped" id="example_table">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Id</th>
+            <th>Scheme</th>
+            <th>Status</th>
+            <th>District</th>
+            <th>Updated Date</th>
+            <th>Name</th>
+            <th>Subsidy</th>
+            <th>Loan</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model?.ToList().Count() > 0)
+        {
+            int num = 1;
+
+            foreach (var item in Model)
+            {
+                var qString_for_view = Utils.StringFunctions.EncodeText(item.SchemeId.ToString() + "~" + item.RecordNumber + "~" + "True" + "~" + "False" + "~" + "False");
+
+                <tr>
+                    <td>@num</td>
+                    <td>
+                        <a style="color:blue;" asp-controller="EDP" title="View" asp-action="Index" asp-route-q="@qString_for_view" onclick="OptionClick()">
+                            @item.RecordNumber
+                        </a>
+                    </td>
+                    <td>@item.Scheme</td>
+                    <td>@item.Status</td>
+                    <td>@item.DistrictName</td>
+                    <td>@item.UpdatedDate.ToString("dd-MM-yyyy")</td>
+                    <td>@item.FirstName @item.LastName</td>
+                    <td>@item.SubsidyAmount</td>
+                    <td>@item.Finance_Loan</td>
+                    <td>@item.Finance_Total</td>
+                </tr>
+
+                num = num + 1;
+            }
+        }
+    </tbody>
+</table>
+
+<script>
+    $(document).ready(function () {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        $('#example_table').DataTable();
+    });
+
+</script>

@@ -1,0 +1,288 @@
+@{
+    ViewData["Title"] = "Scheduled Reports";
+}
+<link href="~/css/beneficiary-console.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="bc-page">
+    <div class="bc-header-row">
+        <div>
+            <h1 class="bc-title">Scheduled Reports</h1>
+            <p class="bc-subtitle">Configure automated Excel &amp; PDF report emails delivered to respective officers on an IST schedule.</p>
+        </div>
+        <div class="d-flex align-items-center" style="gap:8px;">
+            <a href="/BeneficiaryConsole/Reports" class="btn btn-outline-secondary btn-sm">
+                <i class="fa fa-bar-chart"></i> Console Reports
+            </a>
+            <button type="button" id="bcNewScheduleBtn" class="btn btn-primary btn-sm">
+                <i class="fa fa-plus"></i> New Schedule
+            </button>
+        </div>
+    </div>
+
+    <div class="bc-card mb-0">
+        <div id="bcSchedAlert" class="alert d-none small mb-3"></div>
+        <div class="bc-table-wrap">
+            <table class="bc-table">
+                <thead>
+                    <tr>
+                        <th>Schedule</th>
+                        <th>Report &amp; Format</th>
+                        <th>Cadence (IST)</th>
+                        <th>Recipients</th>
+                        <th>Next Run (IST)</th>
+                        <th>Last Run</th>
+                        <th>Enabled</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="bcSchedBody">
+                    <tr><td colspan="8"><div class="bc-skeleton"></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Create / Edit Schedule Modal -->
+<div class="modal fade" id="bcScheduleModal" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title fw-bold mb-0" id="bcSchedModalTitle">New Report Schedule</h5>
+                    <div class="small text-muted">Delivered with officer district/scheme scoping and privacy masking</div>
+                </div>
+                <button type="button" class="close btn-close" id="bcSchedModalX" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="bcSchedId" value="0" />
+                <div id="bcSchedModalErr" class="alert alert-danger small d-none"></div>
+
+                <div class="row">
+                    <div class="col-md-8 mb-3">
+                        <label class="bc-label">Schedule Name <span class="text-danger">*</span></label>
+                        <input type="text" id="bcSchedName" class="form-control form-control-sm" placeholder="e.g. Daily District Beneficiary Summary" maxlength="200" />
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex align-items-end">
+                        <div class="form-check mb-1">
+                            <input type="checkbox" class="form-check-input" id="bcSchedEnabled" checked />
+                            <label class="form-check-label small fw-bold" for="bcSchedEnabled">Schedule Active</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-2" />
+                <h6 class="fw-bold small text-uppercase text-muted mb-2">1. Report &amp; Format</h6>
+                <div class="bc-filter-grid">
+                    <div>
+                        <label class="bc-label">Report Type</label>
+                        <select id="bcSchedKind" class="form-control form-control-sm">
+                            <option value="member_detail">Beneficiary Details (Detailed)</option>
+                            <option value="scheme_detail">Scheme Details (Detailed)</option>
+                            <option value="summary">Summary Report (16 Insights)</option>
+                        </select>
+                    </div>
+                    <div id="bcSchedSummaryWrap" class="d-none">
+                        <label class="bc-label">Summary Report</label>
+                        <select id="bcSchedSummaryKey" class="form-control form-control-sm"></select>
+                    </div>
+                    <div>
+                        <label class="bc-label">Attachment Format</label>
+                        <select id="bcSchedFormat" class="form-control form-control-sm">
+                            <option value="Excel">Excel (.xlsx)</option>
+                            <option value="Pdf">PDF (.pdf)</option>
+                            <option value="Both">Both (Excel + PDF)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="bc-label">Rolling Date Window</label>
+                        <select id="bcSchedDateWindow" class="form-control form-control-sm">
+                            <option value="all">All dates</option>
+                            <option value="yesterday">Yesterday</option>
+                            <option value="last_7_days">Last 7 days</option>
+                            <option value="last_30_days">Last 30 days</option>
+                            <option value="current_fy">Current Financial Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bc-filter-grid mt-2">
+                    <div>
+                        <label class="bc-label">District Filter (Optional)</label>
+                        <div id="bcSchedDistricts"></div>
+                    </div>
+                    <div id="bcSchedStatusWrap">
+                        <label class="bc-label">Application Status</label>
+                        <div id="bcSchedStatuses"></div>
+                    </div>
+                    <div id="bcSchedSchemeWrap" class="d-none">
+                        <label class="bc-label">Scheme Filter</label>
+                        <div id="bcSchedSchemes"></div>
+                    </div>
+                    <div id="bcSchedDupWrap">
+                        <label class="bc-label">Duplicates</label>
+                        <select id="bcSchedDup" class="form-control form-control-sm">
+                            <option value="all">All records</option>
+                            <option value="duplicates">Duplicates only</option>
+                            <option value="non_duplicates">Non-duplicates only</option>
+                        </select>
+                    </div>
+                    <div id="bcSchedMissingWrap">
+                        <label class="bc-label">Missing Info</label>
+                        <select id="bcSchedMissing" class="form-control form-control-sm">
+                            <option value="any">Any record</option>
+                            <option value="missing_any">Missing anything required</option>
+                            <option value="no_mobile">No mobile</option>
+                            <option value="no_aadhaar">No Aadhaar</option>
+                            <option value="no_district">No district</option>
+                            <option value="no_gender">No gender</option>
+                            <option value="no_local_body">No local body</option>
+                        </select>
+                    </div>
+                    <div id="bcSchedMembershipWrap" class="d-none">
+                        <label class="bc-label">Membership</label>
+                        <select id="bcSchedMembership" class="form-control form-control-sm">
+                            <option value="active">Active</option>
+                            <option value="all">All</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr class="my-3" />
+                <h6 class="fw-bold small text-uppercase text-muted mb-2">2. Schedule Interval (IST +05:30)</h6>
+                <div class="bc-filter-grid">
+                    <div>
+                        <label class="bc-label">Frequency</label>
+                        <select id="bcSchedFreq" class="form-control form-control-sm">
+                            <option value="Daily">Daily</option>
+                            <option value="Weekly">Weekly</option>
+                            <option value="Monthly">Monthly</option>
+                            <option value="IntervalMinutes">Every N Minutes</option>
+                        </select>
+                    </div>
+                    <div id="bcSchedDowWrap" class="d-none">
+                        <label class="bc-label">Day of Week</label>
+                        <select id="bcSchedDow" class="form-control form-control-sm">
+                            <option value="1">Monday</option>
+                            <option value="2">Tuesday</option>
+                            <option value="3">Wednesday</option>
+                            <option value="4">Thursday</option>
+                            <option value="5">Friday</option>
+                            <option value="6">Saturday</option>
+                            <option value="0">Sunday</option>
+                        </select>
+                    </div>
+                    <div id="bcSchedDomWrap" class="d-none">
+                        <label class="bc-label">Day of Month</label>
+                        <select id="bcSchedDom" class="form-control form-control-sm">
+                            @for (int d = 1; d <= 28; d++)
+                            {
+                                <option value="@d">Day @d</option>
+                            }
+                            <option value="0">Last day of month</option>
+                        </select>
+                    </div>
+                    <div id="bcSchedTimeWrap">
+                        <label class="bc-label">Run Time (IST)</label>
+                        <input type="time" id="bcSchedTime" class="form-control form-control-sm" value="08:00" />
+                    </div>
+                    <div id="bcSchedIntWrap" class="d-none">
+                        <label class="bc-label">Interval (Minutes)</label>
+                        <input type="number" id="bcSchedIntMin" class="form-control form-control-sm" min="1" max="10080" value="60" />
+                    </div>
+                </div>
+
+                <hr class="my-3" />
+                <h6 class="fw-bold small text-uppercase text-muted mb-2">3. Officer Recipients &amp; Scoping</h6>
+                <div class="bc-filter-grid">
+                    <div>
+                        <label class="bc-label">Recipient Mode</label>
+                        <select id="bcSchedRecMode" class="form-control form-control-sm">
+                            <option value="ByRole">By Officer Role (Auto-resolve officers)</option>
+                            <option value="SpecificUsers">Specific Officers</option>
+                            <option value="CustomEmails">Custom Email Addresses Only</option>
+                        </select>
+                    </div>
+                    <div id="bcSchedRolesWrap">
+                        <label class="bc-label">Target Roles</label>
+                        <div id="bcSchedRoles"></div>
+                    </div>
+                    <div id="bcSchedUsersWrap" class="d-none">
+                        <label class="bc-label">Target Officers</label>
+                        <div id="bcSchedUsers"></div>
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <label class="bc-label">Additional / Custom Email Addresses (comma-separated)</label>
+                    <input type="text" id="bcSchedEmails" class="form-control form-control-sm" placeholder="e.g. director@pixous.tech, audit@pixous.tech" />
+                </div>
+
+                <div class="d-flex flex-wrap mt-3" style="gap:20px;">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="bcSchedRespectScope" checked />
+                        <label class="form-check-label small" for="bcSchedRespectScope">
+                            <strong>Respect each officer's district &amp; scheme scope</strong> (each DM receives only their districts)
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="bcSchedSkipEmpty" />
+                        <label class="form-check-label small" for="bcSchedSkipEmpty">
+                            Skip sending email if 0 matching rows
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="bcSchedModalClose">Cancel</button>
+                <button type="button" class="btn btn-primary btn-sm" id="bcSchedSaveBtn">
+                    <i class="fa fa-save"></i> Save Schedule
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delivery Logs Modal -->
+<div class="modal fade" id="bcScheduleLogsModal" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title fw-bold mb-0" id="bcLogsTitle">Delivery Logs</h5>
+                    <div class="small text-muted">Recent email dispatches for this schedule</div>
+                </div>
+                <button type="button" class="close btn-close" id="bcLogsX" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="bc-table-wrap">
+                    <table class="bc-table">
+                        <thead>
+                            <tr>
+                                <th>Executed (IST)</th>
+                                <th>Recipient</th>
+                                <th>Format</th>
+                                <th>Attachment(s)</th>
+                                <th>Rows</th>
+                                <th>Status</th>
+                                <th>Error / Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bcLogsBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="bcLogsClose">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/beneficiary-console/console-common.js" asp-append-version="true"></script>
+<script src="~/js/beneficiary-console/report-schedules.js" asp-append-version="true"></script>

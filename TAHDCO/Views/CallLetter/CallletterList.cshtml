@@ -1,0 +1,104 @@
+﻿@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-hover table-striped" id="example_table1">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Call Letter Status</th>
+            <th>Message</th>
+            <th>Scheme</th>
+            <th>District</th>
+            <th>Date</th>
+            <th>Time From</th>
+            <th>Time To</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+</table>
+
+<script>
+    $(document).ready(function () {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        $('#example_table1').DataTable({
+            serverSide: true,
+            processing: true,
+            ordering: true,
+            "aaSorting": [],
+            lengthMenu: [[10, 25, 50, 100], [10, 25, 50, 100]],
+            ajax: {
+                url: '/callLetter/LoadCallLetterList',
+                type: "POST",
+                data: function (d) {}
+            },
+            columns: [
+                {
+                    data: 'serialNo', ordering: false,
+                    "sortable": false,
+                },
+                {
+
+                    "searchable": true,
+                    "sortable": true,
+                    mRender: function (data, type, row) {
+
+                        if (row.meetingStatus == "CANCELED") {
+                            return "<span style='color:gray;font-weight:bolder;'>Canceled</span>";
+                        }
+                        else if (row.meetingStatus == "EXPIRED") {
+                            return "<span style='color:red;font-weight:bolder;'>Expired</span>";
+                        }
+                        else if (row.meetingStatus == "ACTIVE") {
+                            return "<span style='color:green;font-weight:bolder;'>Active</span>";
+                        }
+                        else { 
+                            return "<span style='color:green;font-weight:bolder;'>Active</span>";
+                        }
+                    }
+                },
+                {
+                    "searchable": true,
+                    "sortable": true,
+                    mRender: function (data, type, row) {
+
+                        if (row.isMessageSentForAll) {
+                            return "<span style='color:green;font-weight:bolder;'>Message Sent For All</span>";
+                        }
+                        else {
+                            return "<span style='color:red;font-weight: bolder;'>Message Not Sent For All</span>"
+                        }
+                    }
+                },
+                { data: 'schemeName' },
+                { data: 'districtName' },
+                { data: 'meetingDateString' },
+                { data: 'meetingTimeFromString' },
+                { data: 'meetingTimeToString' },
+                {
+                    "searchable": false,
+                    "sortable": false,
+                    mRender: function (data, type, row) {
+
+                        return "<div>" + row.actionString + " &nbsp; " + "</div>";
+                    }
+                },
+            ],
+        });
+        //$('#example_table').DataTable();
+    });
+
+    function OptionClick() {
+        ShowLoader();
+    }
+
+</script>

@@ -1,0 +1,1055 @@
+﻿@model EDPViewModel
+@{
+    Layout = "_EmptyLayout";
+    List<string> NSFDC_schemes = new List<string> { "NSFDC-TL", "NSFDC-MCF", "NSFDC-MSY", "NSFDC-MAY", "NSFDC-LVY", "NSFDC-GBS", "NSFDC-SUY", "NSFDC-ELS" };
+    List<string> NSKFDC_schemes = new List<string> { "NSKFDC-MSY", "NSKFDC-MAY", "NSKFDC-MCF", "NSKFDC-GTL", "NSKFDC-EL", "NSKFDC-SUY", "NSKFDC-SPUC", "NSKFDC-SPSRV", "NSKFDC-SM", "NSKFDC-GB", "NSKFDC-SDT" };
+    List<string> NSTFDC_schemes = new List<string> { "NSTFDC-TL", "NSTFDC-AMSY", "NSTFDC-ASRY", "NSTFDC-TFDES" };
+
+    List<string> Edpreleatedschemes = new List<string> {
+        "CM-ARISE",
+        "EDP",
+        "SEPY",
+        "SEPY-C",
+        "NSFDC-TL", "NSFDC-MCF", "NSFDC-MSY", "NSFDC-MAY", "NSFDC-LVY", "NSFDC-GBS", "NSFDC-SUY", "NSFDC-ELS",
+        "NSKFDC-MSY", "NSKFDC-MAY", "NSKFDC-MCF", "NSKFDC-GTL", "NSKFDC-EL", "NSKFDC-SUY", "NSKFDC-SPUC", "NSKFDC-SPSRV", "NSKFDC-SM", "NSKFDC-GB", "NSKFDC-SDT",
+        "NSTFDC-TL","NSTFDC-AMSY","NSTFDC-ASRY","NSTFDC-TFDES",
+        "NSTFDC-MCSFSGH",
+        "SHG","PM-AJAY", "PM-AJAY-GROUP"
+    };
+    List<string> LPreleatedschemes = new List<string> { "LPS", "NNMT", "PMA", "FPI", "NMNT-O"  };
+
+}
+<div class="container">
+    <div class="card mb-4">
+        <div class="card-header">
+            Applicant Information
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.FirstName,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.FirstName</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.LastName,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.LastName</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.FathersName,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.FathersName</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.EmalId,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.EmalId</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Caste,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Caste</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.DateofBirth,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.DateofBirth</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Age,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Age</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Mobile,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Mobile</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.AlternateMobile,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.AlternateMobile</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.EducationalQualification,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.EducationalQualification</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Educations,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Educations</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.IsMemberInSGH,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.IsMemberInSGH</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.DifferentialAbilities,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Educations</span>
+                </div>
+                @* <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.MakkaludanMudhalvar,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.MakkaludanMudhalvar</span>
+                </div> *@
+                @* @if (Model.MasterDetails.SchemeCode == "CM-ARISE")
+                {
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Tncwwb, new { @class = "label-bold" }):
+                        <span>@Model.Scheme_GeneralDetails.Tncwwb</span>
+                    </div>
+                } *@
+                @if (Model.MasterDetails.SchemeCode == "CM-ARISE")
+                {
+                    <div class="col-6 mb-3">
+                        <label class="label-bold">Are you a cleanliness worker ?</label>:
+                        <span>@(string.IsNullOrWhiteSpace(Model.Scheme_GeneralDetails.Tncwwb) ? "NO" : "YES")</span>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Scheme_GeneralDetails.Tncwwb))
+                    {
+                        <div class="col-6 mb-3">
+                            <label class="label-bold">Card Number</label>:
+                            <span>@Model.Scheme_GeneralDetails.Tncwwb</span>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header">
+            @(Model.MasterDetails.SchemeCode == "NSES" ? "Permanent address" : "Address")
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Street1,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Street1</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Street2,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Street2</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.District,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.District</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Taluk,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Taluk</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Village,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Village</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Pincode,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Pincode</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.LocalBody,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.LocalBody</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Location,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Location</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Block,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Block</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.VillagePanchayat,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.VillagePanchayat</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Municipality,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Municipality</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Corporation,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Corporation</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.TownPanchayat,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.TownPanchayat</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Ward,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Ward</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.AssemblyConstitution,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.AssemblyConstitution</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.ParliamentaryConstitution,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.ParliamentaryConstitution</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.MasterDetails.SchemeCode == "NSES")
+    {
+        <div class="card mb-4">
+            <div class="card-header ">
+                Present Address
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        @Html.CheckBoxFor(m => m.Scheme_GeneralDetails.SameAsPermenentAddress, new { autocomplete ="off" }) &nbsp;&nbsp; Copy Permanent Address
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Street1,  new { @class = "label-bold"}):
+                        <span>@Model.Scheme_GeneralDetails.Present_Street1</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Street2,  new { @class = "label-bold"}):
+                        <span>@Model.Scheme_GeneralDetails.Present_Street2</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Village,  new { @class = "label-bold"}):
+                        <span>@Model.Scheme_GeneralDetails.Present_Village</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_District,  new { @class = "label-bold"}):
+                        <span>@Model.Scheme_GeneralDetails.Present_District</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Taluk,  new { @class = "label-bold"}):
+                        <span>@Model.Scheme_GeneralDetails.Present_Taluk</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Pincode,  new { @class = "label-bold"}):
+                        <span>@Model.Scheme_GeneralDetails.Present_Pincode</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    <div class="card mb-4">
+        <div class="card-header ">
+            Family Income
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Occupation,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.Occupation</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.AnnualIncome,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.AnnualIncome</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mb-4">
+        <div class="card-header ">
+            Document numbers
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.AadharNumber,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.AadharNumber</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.FamilyCardNumber,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.FamilyCardNumber</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.VoterId,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.VoterId</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.PANNumber,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.PANNumber</span>
+                </div>
+                <div class="col-6 mb-3">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.EBNo,  new { @class = "label-bold"}):
+                    <span>@Model.Scheme_GeneralDetails.EBNo</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    @if (Edpreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0)
+    {
+        @if (Model.MasterDetails.SchemeCode != "SHG" && Model.MasterDetails.SchemeCode != "PM-AJAY-GROUP" && Model.MasterDetails.SchemeCode != "NSTFDC-MCSFSGH")
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    Trade Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.Activity,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.Activity</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.Domain,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.Domain</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.SubDomain,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.SubDomain</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.SubDomainOthers,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.SubDomainOthers</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.ActivityOthers,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.ActivityOthers</span>
+                        </div>
+                        @* <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.SkillRequirement,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.SkillRequirement</span>
+                        </div> *@
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    Trade Location Address
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Street1,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.TradeLocation_Street1</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Street2,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.TradeLocation_Street2</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Village,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.TradeLocation_Village</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_District,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.TradeLocation_District</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Taluk,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.TradeLocation_Taluk</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.TradeLocation_Pincode,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.TradeLocation_Pincode</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    Scheme Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.IsTrainedUnderNSKFDC,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.IsTrainedUnderNSKFDC</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.BeneficiaryCategory,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.BeneficiaryCategory</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.MSIdNo,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.MSIdNo</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.RelationWithSafaiKaramachari,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.RelationWithSafaiKaramachari</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanDetails,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.PreviousNSKFDCLoanDetails</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanAvailedFor,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.PreviousNSKFDCLoanAvailedFor</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanTradeAndYear,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.PreviousNSKFDCLoanTradeAndYear</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.PreviousNSKFDCLoanAmount,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.PreviousNSKFDCLoanAmount</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.NameOfTheOrganizationApplicantWorking,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.NameOfTheOrganizationApplicantWorking</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.WorkingOrganizationAddress,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.WorkingOrganizationAddress</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.IsPriorExperienceInRelevantField,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.IsPriorExperienceInRelevantField</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="card mb-4">
+            <div class="card-header ">
+                Project Cost (Rs.)
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @if (Model.MasterDetails.SchemeCode == "SHG" || Model.MasterDetails.SchemeCode == "PM-AJAY-GROUP")
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.ProjectCost,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.ProjectCost</span>
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode != "SHG" && Model.MasterDetails.SchemeCode != "PM-AJAY-GROUP")
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.CostofFixedAssets,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.CostofFixedAssets</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.CostOfMachinery,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.CostOfMachinery</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.CostOfLandBuildingRawMaterial,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.CostOfLandBuildingRawMaterial</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.WorkingCapital,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.WorkingCapital</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.MiscellaneousCost,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.MiscellaneousCost</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_TradeDetails.Total,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_TradeDetails.Total</span>
+                        </div>
+
+                    }
+                </div>
+            </div>
+        </div>
+    }
+    @if (LPreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0)
+    {
+
+        <div class="card mb-4">
+            <div class="card-header ">
+                Land Details
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.DetailsOfLandOwner,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.DetailsOfLandOwner</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.ClassificationOfLand,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.ClassificationOfLand</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.District, new { @class = "label-bold" }):
+                        <span>@Model.LPModel.District</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.Taluk,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.Taluk</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.Village,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.Village</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.SurveyNumber,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.SurveyNumber</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.Extend,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.Extend</span>
+                    </div>
+                    @if (Model.MasterDetails.SchemeCode == "NNMT")
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.LPModel.DetailsOfDevelopmentActivities,  new { @class = "label-bold"}):
+                            <span>@Model.LPModel.DetailsOfDevelopmentActivities</span>
+                        </div>
+                    }
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.GuidelineValue, new { @class = "label-bold" }):
+                        <span>@(Model.LPModel.GuidelineValue?.ToString("N2") ?? "N/A")</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.MarketValue, new { @class = "label-bold" }):
+                        <span>@(Model.LPModel.MarketValue?.ToString("N2") ?? "N/A")</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.FairValue, new { @class = "label-bold" }):
+                        <span>@(Model.LPModel.FairValue?.ToString("N2") ?? "N/A")</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.ForcedValue, new { @class = "label-bold" }):
+                        <span>@(Model.LPModel.ForcedValue?.ToString("N2") ?? "N/A")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card mb-4">
+            <div class="card-header ">
+                    Land Seller Details
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.OwnerName,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.OwnerName</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.Street1,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.Street1</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.Street2,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.Street2</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.OwnerVillage,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.OwnerVillage</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.OwnerSurveyNumber,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.OwnerSurveyNumber</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.OwnerDistrict,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.OwnerDistrict</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.OwnerTaluk,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.OwnerTaluk</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.LPModel.Pincode,  new { @class = "label-bold"}):
+                        <span>@Model.LPModel.Pincode</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.MasterDetails.SchemeCode != "NSTFDC")
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                            Land Seller Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.LPModel.ProjectCost,  new { @class = "label-bold"}):
+                            <span>@Model.LPModel.ProjectCost</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    }
+
+    @if (Model.MasterDetails.SchemeCode == "FTPS")
+    {
+        <div class="card mb-4">
+            <div class="card-header ">
+                EB Details
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.SurveyNumber,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.SurveyNumber</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.LandPattaNo,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.LandPattaNo</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.WellOrBoreWell,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.WellOrBoreWell</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.EBRegistrationNumber,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.EBRegistrationNumber</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.AreaEBOfficeApplicantRegistered,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.AreaEBOfficeApplicantRegistered</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.WaitingListNumber,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.WaitingListNumber</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.ConcernEBOffice,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.ConcernEBOffice</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.EBLoadApplied,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.EBLoadApplied</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.FTPSModel.NameOfTheVillageEBConnection,  new { @class = "label-bold"}):
+                        <span>@Model.FTPSModel.NameOfTheVillageEBConnection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    @if (Model.MasterDetails.SchemeCode != "NSES")
+    {
+        <div class="card mb-4">
+            <div class="card-header ">
+                Source of Finance (Rs.)
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.SubsidyCost,  new { @class = "label-bold"}):
+                        <span>@Model.Scheme_EDP_CostDetails.SubsidyCost</span>
+                    </div>
+
+                    @if (Model.MasterDetails.SchemeCode != "FTPS" && !NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Finance_Loan,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.Finance_Loan</span>
+                        </div>
+                    }
+                    @if (Model.MasterDetails.SchemeCode != "FTPS" || true)
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Finance_PromotorsCost,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.Finance_PromotorsCost</span>
+                        </div>
+                    }@if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.MarginMoneyLoan,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.MarginMoneyLoan</span>
+                        </div>
+                    }@if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.NSDFC,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.NSDFC</span>
+                        </div>
+                    }@if (NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.NSDFC,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.NSDFC</span>
+                        </div>
+                    }@if (NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.NSKFDC,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.Finance_Loan</span>
+                        </div>
+                    }@if (NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.NSTFDC,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.NSTFDC</span>
+                        </div>
+                    }@if (Model.MasterDetails.SchemeCode != "FTPS")
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Finance_Total,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.Finance_Total</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (Model.MasterDetails.SchemeCode != "FTPS" && Model.MasterDetails.SchemeCode != "NMNT-O" && !NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    Benificiary Lending Bank Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Bank,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.Bank</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Branch,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.Branch</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.BranchAddress,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.BranchAddress</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.IFSC,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.IFSC</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.AccountNumber,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.AccountNumber</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    Details of Profitability
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.SalesRevenue,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.SalesRevenue</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.ExpenditureForNormalYearOfOpre,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.ExpenditureForNormalYearOfOpre</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    Technical Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.SkillRequirement,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.SkillRequirement</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.RawMaterialRequirment,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.RawMaterialRequirment</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.PowerRequirment,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.PowerRequirment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        }
+
+        @if (Edpreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0 || Model.MasterDetails.SchemeCode == "PMA" || Model.MasterDetails.SchemeCode == "FPI" || NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || (NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && Model.MasterDetails.SchemeCode != "NSTFDC-MCSFSGH"))
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    Quotation Info
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.ProjectOrQuotationAmount,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.ProjectOrQuotationAmount</span>
+                        </div>
+                        @if (!NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                        {
+                            <div class="col-6 mb-3">
+                                @Html.LabelFor(m => m.Scheme_EDP_CostDetails.CompanyName,  new { @class = "label-bold"}):
+                                <span>@Model.Scheme_EDP_CostDetails.CompanyName</span>
+                            </div>
+                        }
+
+                        @if (!NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                        {
+                            <div class="col-6 mb-3">
+                                @Html.LabelFor(m => m.Scheme_EDP_CostDetails.CompanyGST,  new { @class = "label-bold"}):
+                                <span>@Model.Scheme_EDP_CostDetails.CompanyGST</span>
+                            </div>
+                        }
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Date,  new { @class = "label-bold"}):
+                            <span>@Model.Scheme_EDP_CostDetails.Date</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.QuotationFile_Original_FileName,  new { @class = "label-bold"}):
+                            <span style="color:blue">@Model.Scheme_EDP_CostDetails.QuotationFile_Original_FileName</span>
+                        </div>
+
+                        @if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                        {
+                            <div class="col-6 mb-3">
+                                @Html.LabelFor(m => m.Scheme_EDP_CostDetails.TINNo,  new { @class = "label-bold"}):
+                                <span>@Model.Scheme_EDP_CostDetails.TINNo</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+
+        }
+    }
+    @if (Model.MasterDetails.SchemeCode == "SHG" || Model.MasterDetails.SchemeCode == "PM-AJAY-GROUP" || Model.MasterDetails.SchemeCode == "NSTFDC-MCSFSGH")
+    {
+        <div class="card mb-4">
+            <div class="card-header ">
+                Details of Profitability
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.SHGModel.NameOftheSGH,  new { @class = "label-bold"}):
+                        <span>@Model.SHGModel.NameOftheSGH</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.SHGModel.NoOfMembers,  new { @class = "label-bold"}):
+                        <span>@Model.SHGModel.NoOfMembers</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.SHGModel.CertificationGrade,  new { @class = "label-bold"}):
+                        <span>@Model.SHGModel.CertificationGrade</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.SHGModel.DatetofIssue,  new { @class = "label-bold"}):
+                        <span>@Model.SHGModel.DatetofIssue</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.SHGModel.BankAccountNumber,  new { @class = "label-bold"}):
+                        <span>@Model.SHGModel.BankAccountNumber</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.SHGModel.DateOFOpeningOfBankAccount,  new { @class = "label-bold"}):
+                        <span>@Model.SHGModel.DateOFOpeningOfBankAccount</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.SHGModel.IsGroupReccomended,  new { @class = "label-bold"}):
+                        <span>@Model.SHGModel.IsGroupReccomended</span>
+                    </div>
+                    <div class="col-6 mb-3">
+                        @Html.LabelFor(m => m.SHGModel.AcitivityforWhichFinancial,  new { @class = "label-bold"}):
+                        <span>@Model.SHGModel.AcitivityforWhichFinancial</span>
+                    </div>
+                    @if (Model.MasterDetails.SchemeCode == "NSTFDC-MCSFSGH")
+                    {
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.SHGModel.SkillRequirement,  new { @class = "label-bold"}):
+                            <span>@Model.SHGModel.SkillRequirement</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (Model.MasterDetails.SchemeCode == "NSTFDC-MCSFSGH")
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    SHG Profitability Last 3 years
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.SHGModel.Year1,  new { @class = "label-bold"}):
+                            <span>@Model.SHGModel.Year1</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.SHGModel.Year1NetProfit,  new { @class = "label-bold"}):
+                            <span>@Model.SHGModel.Year1NetProfit</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.SHGModel.Year2,  new { @class = "label-bold"}):
+                            <span>@Model.SHGModel.Year2</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.SHGModel.Year2NetProfit,  new { @class = "label-bold"}):
+                            <span>@Model.SHGModel.Year2NetProfit</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.SHGModel.Year3,  new { @class = "label-bold"}):
+                            <span>@Model.SHGModel.Year3</span>
+                        </div>
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.SHGModel.Year3NetProfit,  new { @class = "label-bold"}):
+                            <span>@Model.SHGModel.Year3NetProfit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        @if (Model.MasterDetails.SchemeCode != "NSTFDC-MCSFSGH")
+        {
+            <div class="card mb-4">
+                <div class="card-header ">
+                    Project Cost Details
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            @Html.LabelFor(m => m.SHGModel.ProjectCost,  new { @class = "label-bold"}):
+                            <span>@Model.SHGModel.ProjectCost</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        <div class="card mb-4">
+            <div class="card-header ">
+                SHG Member List
+            </div>
+            <div class="card-body">
+
+                <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>First Name</th>
+                            <th>Last Name</th>
+                            <th>Father Name</th>
+                            <th>Date of Birth</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.SHGModel != null && Model.SHGModel.SGHMemberDetailsList != null && Model.SHGModel.SGHMemberDetailsList.Count > 0)
+                        {
+                            int num = 1;
+
+                            foreach (SGHMemberDetailsViewModel item in Model.SHGModel.SGHMemberDetailsList)
+                            {
+                                <tr>
+                                    <td>@num</td>
+                                    <td>@item.FirstName</td>
+                                    <td>@item.LastName</td>
+                                    <td>@item.FathersName</td>
+                                    <td>@item.DOB</td>
+                                </tr>
+                                num++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6">No Records</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    @if (Model.MasterDetails.SchemeCode == "NSES")
+    {
+        <div>
+            <p> Detials are not provided </p>
+        </div>
+    }
+
+
+    <div class="card mb-4">
+        <div class="card-header ">
+            General Documents
+        </div>
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Document Category</th>
+                            <th>Document Type</th>
+                            <th>Doc 0r Cert Number</th>
+                            <th>Issue Date</th>
+                            <th>Issue Authority</th>
+                            <th>File Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.ToList().Count() > 0)
+                        {
+                            int num = 1;
+
+                            foreach (Scheme_DocumentViewDetails item in Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.Where(x => x.DocumentType == "GENERAL")?.OrderByDescending(y => y.IsRequired)?.ToList() ?? new List<Scheme_DocumentViewDetails>())
+                            {
+                                <tr class="VS_FormRow">
+                                    <td>@num</td>
+                                    <td>@item.DocumentCategoryName</td>
+                                    <td>@item.DocumentId</td>                                        
+                                    <td>@item.DocOrCertNumber</td>                                        
+                                    <td>@item.IssueDate</td>                                        
+                                    <td>@item.IssueAuthority</td>
+                                    <td>@item.OriginalFileName</td>
+                                </tr>
+                                num = num + 1;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header ">
+            Scheme Documents
+        </div>
+        <div class="card-body">
+            
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped" id="table1_Master_Configuration">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Document Category</th>
+                            <th>Document Type</th>
+                            <th>Doc 0r Cert Number</th>
+                            <th>Issue Date</th>
+                            <th>Issue Authority</th>
+                            <th>File Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.ToList().Count() > 0)
+                        {
+                            int num = 1;
+
+                            foreach (Scheme_DocumentViewDetails item in Model?.Scheme_DocumentDetailList?.Scheme_DocumentDetailsList?.Where(x => x.DocumentType == "SCHEME").OrderByDescending(y => y.IsRequired)?.ToList() ?? new List<Scheme_DocumentViewDetails>())
+                            {
+                                <tr class="VS_FormRow">
+                                    <td>@num</td>
+                                    <td>@item.DocumentCategoryName</td>
+                                    <td>@item.DocumentId</td>
+                                    <td>@item.DocOrCertNumber</td>
+                                    <td>@item.IssueDate</td>
+                                    <td>@item.IssueAuthority</td>
+                                    <td>@item.OriginalFileName</td>
+                                </tr>
+                                num = num + 1;
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

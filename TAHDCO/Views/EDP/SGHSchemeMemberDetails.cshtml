@@ -1,0 +1,449 @@
+﻿@model SGHMemberDetailsModel
+
+@{
+    Layout = null;
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+
+<form id="SHG_Member_Form">
+
+    @Html.HiddenFor(m=>m.Id, new {id="SGH_Member_Form_Id", value=Model.Id})
+    @Html.HiddenFor(m=>m.MasterId, new {id="SGH_Member_Form_MasterId"})
+    @Html.HiddenFor(m=>m.SGHId, new {id="SGH_Member_Form_SGHId"})
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(m => m.FirstName, new { @class = "required", data_i18n = "firstName" })
+                @Html.TextBoxFor(m =>m.FirstName,  new { @class = "form-control" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.FirstName,"", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(m => m.LastName, new { @class = "required", data_i18n = "lastName" })
+                @Html.TextBoxFor(m =>m.LastName,  new { @class = "form-control" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.LastName,"", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(m => m.FathersName, new { @class = "required", data_i18n = "fathersName" })
+                @Html.TextBoxFor(m =>m.FathersName,  new { @class = "form-control" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.FathersName,"", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(m => m.DOB, new { @class = "required", data_i18n = "dateOfBirth" })
+                @Html.TextBoxFor(m =>m.DOB,  new { @class = "form-control date_only_field_2" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.DOB,"", new { @class = "text-danger" })
+            </div>
+        </div>
+        @if (Model.IsView == false)
+        {
+            <div class="col-md-12" align="right">
+                <div class="form-group btn-container" style="margin: 15px;">
+                    <button type="submit" class="btn btn-success" data-i18n="save">Save</button>
+                </div>
+            </div>
+        }
+    </div>
+</form>
+
+<div class="col-lg-12 col-xs-12" id="SGH_document_table_Master_Configuration_Container">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header" data-i18n="generalProofDocuments">
+            General Proof Documents
+        </h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped" id="SGH_document_table_Master_Configuration">
+                <thead>
+                    <tr>
+                        <th data-i18n="sno">S.No</th>
+                        <th data-i18n="documentCategory">Document Category</th>
+                        @*<th>Mandatory</th>*@
+                        <th data-i18n="documentType">Document Type</th>
+                        <th data-i18n="docCertNo">Document/Cert.No</th>
+                        <th data-i18n="issueDate">Issue Date</th>
+                        <th data-i18n="issueAuthority">Issue Authority</th>
+                        <th data-i18n="fileUpload">File Upload</th>
+                        <th data-i18n="view">View</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.SGHDetailsList != null && Model.SGHDetailsList.ToList().Count() > 0)
+                    {
+                        int num = 1;
+
+                        foreach (Scheme_DocumentDetails item in Model.SGHDetailsList.ToList())
+                        {
+                            var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                            string fileType = Utils.StringFunctions.EncodeText(item.FileType);
+                            string savedFileName = Utils.StringFunctions.EncodeText(item.SavedFileName);
+                            string originalFileName = Utils.StringFunctions.EncodeText(item.OriginalFileName);
+
+                            string IsRequiredClassForOFN = "";
+                            if (item.IsRequired)
+                            {
+                                IsRequiredClassForOFN = "VS_OriginalFileName_Required";
+                            }
+
+                            <tr class="VS_SGH_FormRow">
+                                <td>
+                                    @num
+                                    <input type="hidden" asp-for="@Model.SGHDetailsList[item.Index].Id" class="form-control VS_SGH_Id" />
+                                    <input type="hidden" asp-for="@Model.SGHDetailsList[item.Index].MasterId" class="form-control VS_SGH_MasterId" />
+                                    <input type="hidden" asp-for="@Model.SGHDetailsList[item.Index].DocumentType" class="form-control VS_SGH_DocumentType" />
+                                    <input type="hidden" asp-for="@Model.SGHDetailsList[item.Index].DocumentCategoryId" class="form-control VS_SGH_DocumentCategoryId" />
+                                    <input type="hidden" asp-for="@Model.SGHDetailsList[item.Index].IsRequired" class="form-control VS_SGH_IsRequired" />
+                                    <input type="hidden" asp-for="@Model.SGHDetailsList[item.Index].SavedFileName" class="form-control VS_SGH_SavedFileName" />
+                                    <input type="hidden" asp-for="@Model.SGHDetailsList[item.Index].OriginalFileName" class="form-control VS_SGH_OriginalFileName @IsRequiredClassForOFN" />
+                                    <input type="hidden" asp-for="@Model.SGHDetailsList[item.Index].FileType" class="form-control VS_SGH_FileType" />
+                                </td>
+                                <td>@Model.SGHDetailsList[item.Index].DocumentCategoryName</td>
+                                @*<td>@(Model.SGHDetailsList[item.Index].IsRequired ? "YES/ஆம்" : "NO/இல்லை")</td>*@
+                                <td>
+                                    @if (item.IsRequired || true)
+                                    {
+                                        <select asp-for="@Model.SGHDetailsList[item.Index].DocumentId" class="form-control VS_DocumentId" asp-items="@Model.SGHDetailsList[item.Index]?.DocumentTypeList"></select>
+                                        <span asp-validation-for="@Model.SGHDetailsList[item.Index].DocumentId" class="text-danger"></span>
+                                    }
+                                    else
+                                    {
+                                        string nameString = "SGHDetailsList[" + @item.Index + "].DocumentId";
+                                        <select name="@nameString" class="form-control VS_DocumentId" asp-items="@Model.SGHDetailsList[item.Index]?.DocumentTypeList"></select>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.IsRequired || true)
+                                    {
+                                        <input type="text" asp-for="@Model.SGHDetailsList[item.Index].DocOrCertNumber" class="form-control VS_DocOrCertNumber" />
+                                        <span asp-validation-for="@Model.SGHDetailsList[item.Index].DocOrCertNumber" class="text-danger"></span>
+                                    }
+                                    else
+                                    {
+                                        string nameString = "SGHDetailsList[" + @item.Index + "].DocOrCertNumber";
+                                        <input type="text" name="@nameString" class="form-control VS_DocOrCertNumber" />
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.IsRequired || true)
+                                    {
+                                        <input type="text" asp-for="@Model.SGHDetailsList[item.Index].IssueDate" class="form-control date_only_field_2 VS_IssueDate" />
+                                        <span asp-validation-for="@Model.SGHDetailsList[item.Index].IssueDate" class="text-danger"></span>
+                                    }
+                                    else
+                                    {
+                                        string nameString = "SGHDetailsList[" + @item.Index + "].IssueDate";
+                                        <input type="text" name="@nameString" class="form-control date_only_field_2 VS_IssueDate" />
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.IsRequired || true)
+                                    {
+                                        <input type="text" asp-for="@Model.SGHDetailsList[item.Index].IssueAuthority" class="form-control VS_IssueAuthority" />
+                                        <span asp-validation-for="@Model.SGHDetailsList[item.Index].IssueAuthority" class="text-danger"></span>
+                                    }
+                                    else
+                                    {
+                                        string nameString = "SGHDetailsList[" + @item.Index + "].IssueAuthority";
+                                        <input type="text" name="@nameString" class="form-control VS_IssueAuthority" />
+                                    }
+                                </td>
+                                <td>
+                                    <div style="display: flex; margin-top:10px;">
+                                        <div style="margin-top: 3px;">
+                                            @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                            {
+                                                <spn class="fa fa-check-circle VS_SGH_UploadConfirmBtn" style="color:green!important;"></spn>
+                                            }
+                                            else
+                                            {
+                                                <spn class="fa fa-check-circle VS_SGH_UploadConfirmBtn" style="color:green!important;display:none;"></spn>
+                                            }
+                                        </div>
+                                        <div>
+                                            @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                            {
+                                                <input type="file" class="VS_SGH_File" style="display:none" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" onchange="Save_SGH_Member_File(this)" />
+                                            }
+                                            else
+                                            {
+                                                <input type="file" class="VS_SGH_File" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" onchange="Save_SGH_Member_File(this)" />
+
+                                            }
+                                            <br>
+                                            <span class="text-danger VS_SGH_File_Error"></span>
+                                            <p class="VS_SGH_OriginalFileNames" style="font-size: 15px;"> @item.OriginalFileName</p>
+                                        </div>
+                                        @if (Model.IsView == false)
+                                        {
+                                            @* <div>
+                                <spn class="fa fa-upload VS_SGH_DocumentUploadBtn" onclick="Save_SGH_Member_File(this)"></spn>
+                                </div>*@
+                                        }
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="margin-top:10px;">
+                                        @if (!string.IsNullOrEmpty(item.SavedFileName))
+                                        {
+                                            var qString = Utils.StringFunctions.EncodeText(item.SavedFileName + "~" + item.FileType + "~" + item.OriginalFileName);
+
+                                            <a class="VS_SGH_DownloadLink" target="_blank" href="@Url.Action("DownloadFile", "EDP",new{q=qString})"><spn class="fa fa-download"></spn></a>
+                                            <i onclick="removeFile(this)" class="removebtn fa fa-trash" style="  cursor:pointer"></i>
+                                        }
+                                        else
+                                        {
+                                            <a href="javascript:void(0)" class="VS_SGH_DownloadLink" style="display:none;"><spn class="fa fa-download"></spn></a>
+                                            <i onclick="removeFile(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                                            <button type="button" onclick="saveDocument(this)" class="btn btn-success" data-i18n="save">Save</button>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+
+                            num = num + 1;
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function removeFile(e) {
+
+        var formDiv = $(e).closest(".VS_SGH_FormRow");
+
+        formDiv.find(".VS_SGH_SavedFileName").val("");
+        formDiv.find(".VS_OriginalFileName").val("");
+        formDiv.find(".VS_SGH_OriginalFileNames").html("");
+        formDiv.find(".VS_SGH_FileType").val("");
+        formDiv.find(".VS_SGH_DownloadLink").attr("href", "");
+        formDiv.find(".VS_SGH_UploadConfirmBtn").hide();
+        formDiv.find(".VS_SGH_DownloadLink").hide();
+        formDiv.find(".removebtn").hide();
+        formDiv.find(".VS_SGH_File_Error").html("");
+        formDiv.find(".VS_SGH_File").show();
+    }
+    function saveDocument(e) {
+
+        var formDiv = $(e).closest(".VS_SGH_FormRow");
+        ShowLoader();
+
+        var fileData = new FormData();
+
+        fileData.append("Id", formDiv.find(".VS_SGH_Id").val());
+        fileData.append("MasterId", formDiv.find(".VS_SGH_MasterId").val());
+        fileData.append("MemberId", $("#SGH_Member_Form_Id").val());
+        fileData.append("DocumentType", formDiv.find(".VS_SGH_DocumentType").val());
+        fileData.append("DocumentCategoryId", formDiv.find(".VS_SGH_DocumentCategoryId").val());
+        fileData.append("DocumentId", formDiv.find(".VS_DocumentId").val());
+        fileData.append("DocOrCertNumber", formDiv.find(".VS_DocOrCertNumber").val());
+        fileData.append("IssueDate", formDiv.find(".VS_IssueDate").val());
+        fileData.append("IssueAuthority", formDiv.find(".VS_IssueAuthority").val());
+
+        fileData.append("SavedFileName", formDiv.find(".VS_SGH_SavedFileName").val());
+        fileData.append("FileType", formDiv.find(".VS_SGH_FileType").val());
+
+        var fileUpload = formDiv.find(".VS_SGH_File").get(0);
+        var files = fileUpload.files;
+
+        var totalSize = 0;
+        for (var i = 0; i < files.length; i++) {
+            fileData.append("File", files[i]);
+            totalSize = totalSize + files[i].size;
+        }
+        if (totalSize > 25000000) {
+            formDiv.find(".VS_SGH_File_Error").html("Maximum size: 25MB.");
+            formDiv.find(".VS_SGH_File").val("");
+            formDiv.find(".VS_SGH_File").show();
+            HideLoader();
+            return;
+        }
+        formDiv.find(".VS_SGH_File_Error").html("");
+
+        $.ajax({
+            url: '@Url.Action("SaveFile", "EDP")',
+            type: "POST",
+            contentType: false,
+            processData: false,
+            data: fileData,
+            success: function (result) {
+                formDiv.find(".VS_SGH_Id").val(result.id);
+                formDiv.find(".VS_SGH_SavedFileName").val(result.savedFileName);
+                formDiv.find(".VS_SGH_OriginalFileName").val(result.originalFileName);
+                formDiv.find(".VS_SGH_OriginalFileNames").html(result.originalFileName);
+                formDiv.find(".VS_SGH_FileType").val(result.fileType);
+                formDiv.find(".VS_SGH_DownloadLink").attr("href", result.documentNameFileType_EncString);
+                formDiv.find(".VS_SGH_UploadConfirmBtn").show();
+                formDiv.find(".VS_SGH_DownloadLink").show();
+
+                formDiv.find(".removebtn").show();
+                formDiv.find(".VS_SGH_File_Error").html("");
+                formDiv.find(".VS_SGH_File").val("");
+                formDiv.find(".VS_SGH_File").hide();
+                HideLoader();
+
+                $.notify("Document Saved Successfully", "success");
+            },
+            error: function (err) {
+                alert(err.statusText);
+            }
+        });
+    }
+    $(document).ready(function () {
+
+        $("#SHGModel_SHG_Hidden_Id_Im").val($("#SGH_Member_Form_SGHId").val());
+
+        var minDate = new Date(1950, 1, 1);
+
+        $('.daterr_2').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            maxDate: new Date(),
+            minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY hh:mm A'
+            }
+        });
+
+        $('.date_only_field_2').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            maxDate: new Date(),
+            minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+
+
+        $("#SHG_Member_Form").on('submit', (function (ex) {
+            ex.preventDefault();
+
+            ShowLoader();
+
+            $.ajax({
+                url: "@Url.Action("Save_SGH_Member", "EDP")",
+                type: "POST",
+                data: new FormData(this),
+                contentType: false,
+                cache: false,
+                processData: false,
+                beforeSend: function () {
+
+                },
+                success: function (data) {
+
+                    HideLoader();
+
+                    $("#SGH_Member_Form_Id").val(data);
+
+                    $.notify("Saved Successfully", "success");
+                },
+                error: function (ex) {
+                    HideLoader();
+                    $.notify("Member save failed. Please try again!", "error");
+                }
+            });
+
+        }));
+
+    });
+
+    function Save_SGH_Member_File(e) {
+
+        //alert("Started uploading");
+
+        var Valid = true;
+
+        var formDiv = $(e).closest(".VS_SGH_FormRow");
+
+        var File = formDiv.find(".VS_SGH_File");
+        if (File.val() == "" || File.val() == null) {
+            Valid = false;
+            formDiv.find(".VS_SGH_File_Error").html("Please choose file");
+            File.change(function () {
+                formDiv.find(".VS_SGH_File_Error").html("");
+            });
+        }
+
+        if (Valid) {
+
+            ShowLoader();
+
+            var fileData = new FormData();
+
+            fileData.append("Id", formDiv.find(".VS_SGH_Id").val());
+            fileData.append("MasterId", formDiv.find(".VS_SGH_MasterId").val());
+            fileData.append("MemberId", $("#SGH_Member_Form_Id").val());
+            fileData.append("DocumentType", formDiv.find(".VS_SGH_DocumentType").val());
+            fileData.append("DocumentCategoryId", formDiv.find(".VS_SGH_DocumentCategoryId").val());
+            fileData.append("DocumentId", formDiv.find(".VS_DocumentId").val());
+            fileData.append("DocOrCertNumber", formDiv.find(".VS_DocOrCertNumber").val());
+            fileData.append("IssueDate", formDiv.find(".VS_IssueDate").val());
+            fileData.append("IssueAuthority", formDiv.find(".VS_IssueAuthority").val());
+
+            fileData.append("SavedFileName", formDiv.find(".VS_SGH_SavedFileName").val());
+            fileData.append("FileType", formDiv.find(".VS_SGH_FileType").val());
+
+            var fileUpload = formDiv.find(".VS_SGH_File").get(0);
+            var files = fileUpload.files;
+
+            var totalSize = 0;
+            for (var i = 0; i < files.length; i++) {
+                fileData.append("File", files[i]);
+                totalSize = totalSize + files[i].size;
+            }
+            if (totalSize > 25000000) {
+                formDiv.find(".VS_SGH_File_Error").html("Maximum size: 25MB.");
+                formDiv.find(".VS_SGH_File").val("");
+                formDiv.find(".VS_SGH_File").show();
+                HideLoader();
+                return;
+            }
+            formDiv.find(".VS_SGH_File_Error").html("");
+
+            $.ajax({
+                url: '@Url.Action("SaveFile", "EDP")',
+                type: "POST",
+                contentType: false,
+                processData: false,
+                data: fileData,
+                success: function (result) {
+                    formDiv.find(".VS_SGH_Id").val(result.id);
+                    formDiv.find(".VS_SGH_SavedFileName").val(result.savedFileName);
+                    formDiv.find(".VS_SGH_OriginalFileName").val(result.originalFileName);
+                    formDiv.find(".VS_SGH_OriginalFileNames").html(result.originalFileName);
+                    formDiv.find(".VS_SGH_FileType").val(result.fileType);
+                    formDiv.find(".VS_SGH_DownloadLink").attr("href", result.documentNameFileType_EncString);
+                    formDiv.find(".VS_SGH_UploadConfirmBtn").show();
+                    formDiv.find(".VS_SGH_DownloadLink").show();
+
+                    formDiv.find(".removebtn").show();
+                    formDiv.find(".VS_SGH_File_Error").html("");
+                    formDiv.find(".VS_SGH_File").val("");
+                    formDiv.find(".VS_SGH_File").hide();
+                    HideLoader();
+
+                    $.notify("File Uploaded Successfully", "success");
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+    }
+
+</script>

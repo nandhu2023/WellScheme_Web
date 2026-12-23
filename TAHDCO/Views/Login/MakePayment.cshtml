@@ -1,0 +1,16 @@
+﻿@model PaymentRequestContentModel
+
+@{
+    
+}
+
+<form id="payment_nonseamless" method="post" name="redirect" action="@Model.PaymentURL">
+    <input type="hidden" id="encRequest" name="encRequest" value="@Model.strEncRequest" />
+    <input type="hidden" name="access_code" id="Hidden1" value="@Model.strAccessCode" />
+</form>
+
+<script>
+    $(document).ready(function () {
+        $("#payment_nonseamless").submit();
+    });
+</script>

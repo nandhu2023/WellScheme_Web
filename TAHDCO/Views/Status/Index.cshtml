@@ -1,0 +1,207 @@
+﻿@model EditModel
+
+@{
+    ViewData["Title"] = "Edit Configuration";
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Edit Configuration</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Index" asp-controller="Home">Home</a></li>
+            <li>Edit Configuration</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <form class="configuration-form" data-ajax="true" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure" asp-action="Index" asp-controller="Status">
+                @Html.AntiForgeryToken()
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Type,  new { @class = "required"})
+                            @Html.DropDownListFor(m => m.Type, Model.TypeList, new { @class = "form-select" , autocomplete ="off"})
+                            @Html.ValidationMessageFor(m => m.Type,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.SchemeId,  new { @class = "required"})
+                            @Html.DropDownListFor(m => m.SchemeId, Model.SchemeList, new { @class = "form-select" , autocomplete ="off"})
+                            @Html.ValidationMessageFor(m => m.SchemeId,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <div class="col-md-4" id="reference" style="display:none">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ReferneceId,  new { @class = "required"})
+                            @Html.DropDownListFor(m => m.ReferneceId, Model.ReferneceList, new { @class = "form-select" , autocomplete ="off"})
+                            <span id="Refererror" class="text-danger error_message_box"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ValueEng,  new { @class = "required"})
+                            @Html.TextBoxFor(m => m.ValueEng,  new { @class = "form-control" , autocomplete ="off"})
+                            @Html.ValidationMessageFor(m => m.ValueEng,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.ValueTa,  new { @class = "required"})
+                            @Html.TextBoxFor(m => m.ValueTa,  new { @class = "form-control" , autocomplete ="off"})
+                            @Html.ValidationMessageFor(m => m.ValueTa,"", new { @class = "text-danger error_message_box"})
+                        </div>
+                    </div>
+                    <div class="col-md-12" align="right">
+                        <br />
+                        <div class="form-group btn-container">
+                            <button type="submit" class="btn btn-success">Save</button>
+                            <button type="button" class="btn btn-secondary" id="ResetButon">Reset</button>
+                        </div>
+                        <br />
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+
+    $(document).ready(function () {
+
+        $("#Type").change(function () {
+            if ($("#Type").val() == "SCHEME") {
+                LoadList();
+                $("#reference").hide();
+            } else if ($("#Type").val() == "STATUS") {
+                LoadList();
+                LoadReferneceList();
+                $("#reference").show();
+            }
+            $("#ValueEng").val("");
+            $("#ValueTa").val("");
+        });
+        $("#ReferneceId").change(function () {
+            $("#ValueEng").val("");
+            $("#ValueTa").val("");
+            LoadData();
+        });
+        $("#SchemeId").change(function () {
+            $("#ValueEng").val("");
+            $("#ValueTa").val("");
+            if ($("#Type").val() == "STATUS") {
+                LoadReferneceList();
+            }
+            LoadData();
+        });
+
+        $("#ResetButon").click(function () {
+            $("#Id").val(0);
+            $("#Type").val("");
+            $("#SchemeId").val("");
+            $("#ReferneceId").val("");
+            $("#ValueEng").val("");
+            $("#ValueTa").val("");
+                $("#reference").hide();
+            $(".configuration-form").find(".field-validation-error").find("span").html("");
+        });
+
+    });
+    function LoadList() {
+
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: "SCHEME", schemeid: $("#SchemeId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#SchemeId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                $("#SchemeId").html(optionString);
+
+                HideLoader();
+            }
+        });
+    }
+    function LoadReferneceList() {
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetList", "Status")',
+            data: { type: "STATUS", schemeid: $("#SchemeId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#ReferneceId").html("");
+                var optionString = "<option value=''>Select</option>";
+                var arrayLength = data.length;
+
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                $("#ReferneceId").html(optionString);
+
+                HideLoader();
+            }
+        });
+    }
+    function LoadData() {
+
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetData", "Status")',
+            data: { type: $("#Type").val(), schemeid: $("#SchemeId").val(), Id: $("#ReferneceId").val() },
+            async: false,
+            traditional: true,
+            success: function (data) {
+                $("#ValueEng").val(data.valq);
+                $("#ValueTa").val(data.valueTa);
+                HideLoader();
+            }
+        });
+    }
+
+    function success(e) {
+        if (e > 0) {
+            $("#ValueEng").val("");
+            $("#ValueTa").val("");
+            if ($("#Type").val() == "SCHEME") {
+                LoadList();
+                $("#reference").hide();
+            } else if ($("#Type").val() == "STATUS") {
+                LoadReferneceList();
+                $("#reference").show();
+            }
+
+
+            $.notify("Saved Successfully", "success");
+        }
+        else {
+
+            $.notify("Failed to Save, Please try again!", "error");
+        }
+    }
+    function failure() {
+
+        $.notify("Something went wrong, Please try again!", "error");
+    }
+</script>

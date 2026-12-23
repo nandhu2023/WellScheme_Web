@@ -1,0 +1,249 @@
+﻿@model ApplicationInterestSubsidyModel
+@{
+    Layout = null;
+}
+
+<form id="InterestSubsidyForm_1">
+
+    @Html.HiddenFor(m => m.SI_Id)
+    @Html.HiddenFor(m => m.SI_MasterId)
+
+    <div class="row">
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_Bank,  new { @class = "required"})
+                @Html.DropDownListFor(m =>m.SI_Bank, Model.BankSelectList, new { @class = "form-select" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_Bank,"", new { @class = "text-danger error_message_box SI_Bank_error"})
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_BankBranch,  new { @class = "required"})
+                @Html.DropDownListFor(m =>m.SI_BankBranch, Model.BranchSelectList, new { @class = "form-select" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_BankBranch,"", new { @class = "text-danger error_message_box SI_BankBranch_error"})
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_BankIFSC,  new { @class = "required"})
+                @Html.TextBoxFor(m =>m.SI_BankIFSC,  new { @class = "form-control" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_BankIFSC,"", new { @class = "text-danger SI_BankIFSC_error" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_BankAccountNumber,  new { @class = "required"})
+                @Html.TextBoxFor(m =>m.SI_BankAccountNumber,  new { @class = "form-control" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_BankAccountNumber,"", new { @class = "text-danger SI_BankAccountNumber_error" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_LoanOutstandingPrincipalAmount,  new { @class = "required"})
+                @Html.TextBoxFor(m =>m.SI_LoanOutstandingPrincipalAmount,  new { @class = "form-control vs_decimal_only_field_local_local" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_LoanOutstandingPrincipalAmount,"", new { @class = "text-danger SI_LoanOutstandingPrincipalAmount_error" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_LoanInterestPercentage,  new { @class = "required"})
+                @Html.TextBoxFor(m =>m.SI_LoanInterestPercentage,  new { @class = "form-control vs_decimal_only_field_local_local" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_LoanInterestPercentage,"", new { @class = "text-danger SI_LoanInterestPercentage_error" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_TotalOutstandingInterestAmount,  new { @class = "required"})
+                @Html.TextBoxFor(m =>m.SI_TotalOutstandingInterestAmount,  new { @class = "form-control vs_decimal_only_field_local_local" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_TotalOutstandingInterestAmount,"", new { @class = "text-danger SI_TotalOutstandingInterestAmount_error" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_InterestSubsidyPercentage,  new { @class = "required"})
+                @Html.TextBoxFor(m =>m.SI_InterestSubsidyPercentage,  new { @class = "form-control" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_InterestSubsidyPercentage,"", new { @class = "text-danger SI_InterestSubsidyPercentage_error" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_FinalSubsidyAmount,  new { @class = "required"})
+                @Html.TextBoxFor(m =>m.SI_FinalSubsidyAmount,  new { @class = "form-control" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_FinalSubsidyAmount,"", new { @class = "text-danger SI_FinalSubsidyAmount_error" })
+            </div>
+        </div>
+        <div class="col-lg-4 col-md-6 sol-sm-6">
+            <div class="form-group">
+                @Html.LabelFor(m =>m.SI_RecordStatus,  new { @class = "required"})
+                @Html.DropDownListFor(m =>m.SI_RecordStatus, Model.StatusSelectList, new { @class = "form-select" , autocomplete ="off"})
+                @Html.ValidationMessageFor(m =>m.SI_RecordStatus,"", new { @class = "text-danger error_message_box SI_RecordStatus_error"})
+            </div>
+        </div>
+
+        <div class="col-lg-12 col-md-12 sol-sm-12">
+            <div class="form-group" style="float:right;">
+                <button type="button" class="btn btn-success" onclick="SaveInterestSubsidyForm()">Save</button>
+                <button type="button" class="btn btn-secondary" onclick="closePopUp()">Cancel</button>
+            </div>
+        </div>
+
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+
+        $("#SI_Bank").change(function () {
+            loadBranches();
+        });
+
+        $("#SI_BankBranch").change(function () {
+            ifscget();
+        });
+
+        $("#SI_TotalOutstandingInterestAmount, #SI_InterestSubsidyPercentage").change(function () {
+            CalculateFinalAmount();
+        });
+
+        $('#SI_FinalSubsidyAmount, #SI_InterestSubsidyPercentage').on("cut copy paste", function (e) {
+            e.preventDefault();
+        });
+        $('#SI_FinalSubsidyAmount, #SI_InterestSubsidyPercentage').bind('keypress', function (e) {
+            e.preventDefault();
+        });
+        $('#SI_FinalSubsidyAmount, #SI_InterestSubsidyPercentage').bind('keydown', function (e) {
+            e.preventDefault();
+        });
+        $('#SI_FinalSubsidyAmount, #SI_InterestSubsidyPercentage').bind('keyup', function (e) {
+            e.preventDefault();
+        });
+
+        $('.vs_decimal_only_field_local_local').keypress(function (event) {
+            if ((event.which != 46 || $(this).val().indexOf('.') != -1) && (event.which < 48 || event.which > 57)) {
+                event.preventDefault();
+            }
+        });
+
+    });
+
+    function CalculateFinalAmount() {
+        var subsidyPercentage = Number($("#SI_InterestSubsidyPercentage").val());
+        var outstandingInterestAmount = Number($("#SI_TotalOutstandingInterestAmount").val());
+        if (subsidyPercentage > 0 && outstandingInterestAmount > 0) {
+            var finalAmount = (outstandingInterestAmount / 100) * subsidyPercentage;
+            $("#SI_FinalSubsidyAmount").val(finalAmount);
+        }
+    }
+
+    function SaveInterestSubsidyForm() {
+
+        var valid = true;
+
+        var SI_Bank = $("#SI_Bank");
+        if (SI_Bank.val() == "" || SI_Bank.val() == null) {
+            valid = false;
+            $(".SI_Bank_error").html("Please select bank");
+            SI_Bank.change(function () {
+                $(".SI_Bank_error").html("");
+            });
+        }
+        var SI_BankBranch = $("#SI_BankBranch");
+        if (SI_BankBranch.val() == "" || SI_BankBranch.val() == null) {
+            valid = false;
+            $(".SI_BankBranch_error").html("Please select branch");
+            SI_BankBranch.change(function () {
+                $(".SI_BankBranch_error").html("");
+            });
+        }
+        var SI_BankIFSC = $("#SI_BankIFSC");
+        if (SI_BankIFSC.val() == "" || SI_BankIFSC.val() == null) {
+            valid = false;
+            $(".SI_BankIFSC_error").html("Please enter IFSC");
+            SI_BankIFSC.change(function () {
+                $(".SI_BankIFSC_error").html("");
+            });
+        }
+        var SI_BankAccountNumber = $("#SI_BankAccountNumber");
+        if (SI_BankAccountNumber.val() == "" || SI_BankAccountNumber.val() == null) {
+            valid = false;
+            $(".SI_BankAccountNumber_error").html("Please enter bank account number");
+            SI_BankAccountNumber.change(function () {
+                $(".SI_BankAccountNumber_error").html("");
+            });
+        }
+        var SI_LoanOutstandingPrincipalAmount = $("#SI_LoanOutstandingPrincipalAmount");
+        if (SI_LoanOutstandingPrincipalAmount.val() == "" || SI_LoanOutstandingPrincipalAmount.val() == null) {
+            valid = false;
+            $(".SI_LoanOutstandingPrincipalAmount_error").html("Please enter loan outstanding principal amount");
+            SI_LoanOutstandingPrincipalAmount.change(function () {
+                $(".SI_LoanOutstandingPrincipalAmount_error").html("");
+            });
+        }
+        var SI_LoanInterestPercentage = $("#SI_LoanInterestPercentage");
+        if (SI_LoanInterestPercentage.val() == "" || SI_LoanInterestPercentage.val() == null) {
+            valid = false;
+            $(".SI_LoanInterestPercentage_error").html("Please enter loan interest percentage");
+            SI_LoanInterestPercentage.change(function () {
+                $(".SI_LoanInterestPercentage_error").html("");
+            });
+        }
+        var SI_TotalOutstandingInterestAmount = $("#SI_TotalOutstandingInterestAmount");
+        if (SI_TotalOutstandingInterestAmount.val() == "" || SI_TotalOutstandingInterestAmount.val() == null) {
+            valid = false;
+            $(".SI_TotalOutstandingInterestAmount_error").html("Please enter total outstanding interest amount");
+            SI_TotalOutstandingInterestAmount.change(function () {
+                $(".SI_TotalOutstandingInterestAmount_error").html("");
+            });
+        }
+        var SI_InterestSubsidyPercentage = $("#SI_InterestSubsidyPercentage");
+        if (SI_InterestSubsidyPercentage.val() == "" || SI_InterestSubsidyPercentage.val() == null) {
+            valid = false;
+            $(".SI_InterestSubsidyPercentage_error").html("Please enter interest subsidy percentage");
+            SI_InterestSubsidyPercentage.change(function () {
+                $(".SI_InterestSubsidyPercentage_error").html("");
+            });
+        }
+        var SI_FinalSubsidyAmount = $("#SI_FinalSubsidyAmount");
+        if (SI_FinalSubsidyAmount.val() == "" || SI_FinalSubsidyAmount.val() == null) {
+            valid = false;
+            $(".SI_FinalSubsidyAmount_error").html("Please enter final subsidy amount");
+            SI_FinalSubsidyAmount.change(function () {
+                $(".SI_FinalSubsidyAmount_error").html("");
+            });
+        }
+        var SI_RecordStatus = $("#SI_RecordStatus");
+        if (SI_RecordStatus.val() == "" || SI_RecordStatus.val() == null) {
+            valid = false;
+            $(".SI_RecordStatus_error").html("Please select status");
+            SI_RecordStatus.change(function () {
+                $(".SI_RecordStatus_error").html("");
+            });
+        }
+
+        if (valid == true) {
+            $.ajax({
+                type: 'POST',
+                cache: false,
+                url: '@Url.Action("ApplicationsInterestSubsidyFormSave", "User")',
+                data: new FormData(document.querySelector('#InterestSubsidyForm_1')),
+                async: true,
+                traditional: false,
+                processData: false,
+                contentType: false,
+                onbegin: function () {
+                },
+                success: function (data) {
+
+                    $("#SI_Id").val(data);
+
+                    $.notify("Saved Successfully", "success");
+
+                    // closePopUp();
+                },
+                error: function (data) {
+                    HideLoader(); $.notify("Failed to Save, Please try again!", "error");
+                }
+            });
+        }
+    }
+</script>

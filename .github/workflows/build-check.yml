@@ -1,0 +1,26 @@
+name: Build Check
+
+# main-ku merge/push panrathukku munnaadiye build error-ah kandupidikka.
+# Deploy pannathu - build mattum thaan.
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: dotnet build (Release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Restore & Build
+        working-directory: ./TAHDCO
+        run: |
+          dotnet restore
+          dotnet build -c Release --no-restore

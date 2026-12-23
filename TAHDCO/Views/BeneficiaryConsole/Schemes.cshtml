@@ -1,0 +1,110 @@
+@{
+    ViewData["Title"] = "Scheme Catalogue";
+}
+<link href="~/css/beneficiary-console.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="bc-page">
+    <div class="bc-header-row">
+        <div>
+            <h1 class="bc-title">Scheme catalogue</h1>
+            <p class="bc-subtitle">Welfare schemes with rule status, amounts, community-wise subsidy costs and live registry counts.</p>
+        </div>
+    </div>
+
+    <div class="bc-card">
+        <div class="bc-toolbar-split">
+            <div class="bc-chip-group" id="bcCatStatusChips">
+                <button type="button" class="bc-chip-btn active" data-rule="all">All <span class="bc-chip-count" id="cntAll">0</span></button>
+                <button type="button" class="bc-chip-btn" data-rule="Active">Active <span class="bc-chip-count" id="cntActive">0</span></button>
+                <button type="button" class="bc-chip-btn" data-rule="Inactive">Inactive <span class="bc-chip-count" id="cntInactive">0</span></button>
+                <button type="button" class="bc-chip-btn" data-rule="No rule recorded">No rule <span class="bc-chip-count" id="cntNoRule">0</span></button>
+            </div>
+            <div style="min-width:260px;flex:1;max-width:420px;">
+                <input type="text" id="bcCatSearch" class="form-control form-control-sm" placeholder="Search anything on this page&#8230;" />
+                <div id="bcCatSearchNote" class="small text-warning d-none mt-1"></div>
+            </div>
+        </div>
+
+        <div class="bc-filter-box">
+            <div class="bc-filter-grid">
+                <div>
+                    <label class="bc-label">Scheme group</label>
+                    <div id="bcCatGroup"></div>
+                </div>
+                <div>
+                    <label class="bc-label">Financial year</label>
+                    <div id="bcCatFy"></div>
+                </div>
+                <div>
+                    <label class="bc-label">From (dd-mm-yyyy)</label>
+                    <input type="text" id="bcCatFrom" class="form-control form-control-sm" placeholder="dd-mm-yyyy" maxlength="10" />
+                </div>
+                <div>
+                    <label class="bc-label">To (dd-mm-yyyy)</label>
+                    <input type="text" id="bcCatTo" class="form-control form-control-sm" placeholder="dd-mm-yyyy" maxlength="10" />
+                </div>
+                <div>
+                    <label class="bc-label">Quick range</label>
+                    <div class="bc-quick-group" id="bcCatQuickRanges">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-days="7">7d</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-days="30">30d</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-days="90">90d</button>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" data-days="365">365d</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="bc-label">Gender</label>
+                    <div id="bcCatGender"></div>
+                </div>
+                <div>
+                    <label class="bc-label">District</label>
+                    <div id="bcCatDistrict"></div>
+                </div>
+            </div>
+
+            <div class="bc-filter-actions">
+                <button type="button" id="bcCatApplyBtn" class="btn btn-primary btn-sm">
+                    Apply filters <span id="bcCatFilterCount" class="bc-chip-count">0</span>
+                </button>
+                <button type="button" id="bcCatClearBtn" class="btn btn-outline-secondary btn-sm">Clear</button>
+                <span id="bcCatPendingNote" class="small text-warning d-none">&#9679; Not applied yet</span>
+            </div>
+            <div id="bcCatDateErr" class="small text-danger mt-2 d-none"></div>
+            <div id="bcCatPeriodNote" class="small text-muted mt-2"></div>
+        </div>
+    </div>
+
+    <div class="bc-card mb-0">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3" style="gap:10px;">
+            <div id="bcCatPollNote" class="small text-muted"></div>
+            <button type="button" id="bcCatExportBtn" class="btn btn-outline-success btn-sm">
+                <i class="fa fa-file-excel"></i> Download Excel
+            </button>
+        </div>
+
+        <div id="bcCatTableWrap" class="bc-table-wrap">
+            <table class="bc-table">
+                <thead>
+                    <tr>
+                        <th>Scheme</th>
+                        <th>Age range</th>
+                        <th>Amount</th>
+                        <th>Applied</th>
+                        <th>Approved</th>
+                        <th>Fund released</th>
+                        <th>Payment pending</th>
+                        <th>Fund to be released</th>
+                        <th>Eligible</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="bcCatBody">
+                    <tr><td colspan="10"><div class="bc-skeleton"></div><div class="bc-skeleton"></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/beneficiary-console/console-common.js" asp-append-version="true"></script>
+<script src="~/js/beneficiary-console/schemes.js" asp-append-version="true"></script>

@@ -1,0 +1,249 @@
+﻿@model MobileValidationModel
+
+@{
+    ViewData["Title"] = "Validation";
+    Layout = "_EligibilityLayout";
+}
+
+<style>
+    .configuration-form .form-group {
+        margin-bottom: 10px;
+    }
+
+    .required:after {
+        content: " *";
+        color: #f00;
+    }
+
+    .ResendOTP_link {
+        color: blue;
+        text-decoration: underline;
+        display: none;
+    }
+
+    .ResendOTP_container {
+        float: right;
+    }
+</style>
+
+<div class="tile">
+
+    <div class="row">
+
+        <div class="col-lg-12 col-md-12 col-xs-12">
+           @*  <h2 style="text-align:center;">
+                Apply Subsidy or Loan Scheme
+            </h2> *@
+        </div>
+
+        <div class="col-lg-6 col-md-6 col-xs-12">
+            @* <h4>
+                Applicant Basic Eligibility
+            </h4> *@
+        </div>
+
+        <div class="col-lg-6 col-md-6 col-xs-12">
+            <h4 style="text-align: right; margin-bottom: 0px; margin-top: 10px;">
+                @DateTime.Now.ToString()
+            </h4>
+        </div>
+
+    </div>
+    <hr style="margin-bottom: 30px;">
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-4 col-md-4"></div>
+                <div class="col-lg-4 col-md-4">
+                    <div>
+                        <div style="text-align:center;color:red;" class="FormCommonErrorMessage">@Model.LoginError</div>
+                        <form class="login-form" method="post" asp-controller="Eligibility" asp-action="Validation" id="FormMobileNumberValidation">
+                            @Html.AntiForgeryToken()
+
+                            @Html.HiddenFor(m => m.ApplicationEligibilityData)
+                            @Html.HiddenFor(m => m.ApplicationQuery)
+
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.MobileNumber, new { @class = "required i18n", data_en = "Enter applicant's mobile number", data_ta = "விண்ணப்பதாரரின் மொபைல் எண்ணை உள்ளிடவும்" })
+                                @Html.TextBoxFor(m => m.MobileNumber, new { @class = "form-control vs_number_only_field" })
+                                @Html.ValidationMessageFor(m => m.MobileNumber, "", new { @class = "text-danger" })
+                            </div>
+
+                            @if (Model.ShowOTPBox == true)
+                            {
+                                <input type="hidden" asp-for="IsSubmitWithOTP" value="1" />
+
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.OTP, new { @class = "required i18n", data_en = "OTP", data_ta = "ஒருமுறை கடவுச்சொல் (OTP)" })
+                                    @Html.PasswordFor(m => m.OTP, new { @class = "form-control vs_number_only_field" })
+                                    @Html.ValidationMessageFor(m => m.OTP, "", new { @class = "text-danger" })
+                                </div>
+
+                                <div class="form-group ResendOTP_Section" style="display:none;">
+                                    <div class="utility">
+                                        <p class="ResendOTP_container">
+                                            <a href="javascript:void(0);" onclick="ResendOTP()" class="ResendOTP_link i18n" data-en="Resend OTP" data-ta="மீண்டும் OTP அனுப்பு">Resend OTP</a> <span id="ResendOTP_CoundDown"></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+
+                            <br />
+
+                            @if (Model.ShowOTPBox == true)
+                            {
+                                <div class="form-group btn-container">
+                                    <button type="submit" class="btn btn-sub btn-block i18n" data-en="Submit" data-ta="சமர்ப்பிக்க">Submit</button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="form-group btn-container">
+                                    <button type="submit" class="btn btn-sub btn-block i18n" data-en="Send OTP" data-ta="OTP அனுப்பு">Send OTP</button>
+                                </div>
+                            }
+                        </form>
+                    </div>
+
+                    <br />
+
+                    @* <form class="login-form" method="post" asp-controller="Eligibility" asp-action="BackToEligibilityCheck">
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(m => m.ApplicationEligibilityData)
+                        @Html.HiddenFor(m => m.ApplicationQuery)
+                        <button type="submit" class="btn btn-sub btn-block">Back</button>
+                    </form> *@
+                </div>
+                <div class="col-lg-4 col-md-4"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    var currentLang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('preferredLang') || 'en';
+
+    function applyValidationLang() {
+            // 1. Translate standard text
+            document.querySelectorAll('.i18n').forEach(function (el) {
+                var text = el.getAttribute('data-' + currentLang);
+                if (text) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'SELECT') {
+                        el.setAttribute('placeholder', text);
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+
+            // 2. Translate HTML content (This fixes the Footer!)
+            document.querySelectorAll('.i18n-html').forEach(function (el) {
+                var html = el.getAttribute('data-' + currentLang + '-html');
+                if (html !== null) {
+                    el.innerHTML = html;
+                }
+            });
+        }
+    $(document).ready(function () {
+        applyValidationLang();
+        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+        $("#FormMobileNumberValidation").on('submit', (function (e) {
+
+    if (applicationCheckExist() == 1) {
+                    var alertMsg = currentLang === 'ta' ?
+                        "இந்த மொபைல் எண்ணில் ஏற்கனவே ஒரு விண்ணப்பம் நிலுவையில் உள்ளதால், மீண்டும் சமர்ப்பிக்க முடியாது." :
+                        "You can not submit this application with duplicate mobile number, Already active applications available for this mobile number";
+
+                    var errMsg = currentLang === 'ta' ? "நகல் மொபைல் எண் (Duplicate Mobile Number)" : "Duplicate Mobile Number";
+
+                    alert(alertMsg);
+                    $(".FormCommonErrorMessage").text(errMsg);
+
+                    e.preventDefault();
+                }
+            }));
+        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+        var ShowOTPBox = '@Model.ShowOTPBox';
+        if (ShowOTPBox == "False") {
+            $(".ResendOTP_Section").hide();
+        } else {
+            $(".ResendOTP_Section").show();
+            //------------------------
+            var timeLeft = 60;
+            var elem = document.getElementById('ResendOTP_CoundDown');
+
+            var timerId = setInterval(countdown, 1000);
+
+            // function countdown() {
+            //     if (timeLeft == 0) {
+            //         clearTimeout(timerId);
+            //         doSomething();
+            //         elem.style.display = 'none';
+            //         $(".ResendOTP_link").show();
+            //     } else {
+            //         elem.innerHTML = '<b>' + timeLeft + '</b> - Seconds remaining to resend OTP';
+            //         timeLeft--;
+            //     }
+            // }
+            function countdown() {
+                if (timeLeft == 0) {
+                    clearTimeout(timerId);
+                    elem.style.display = 'none';
+                    $(".ResendOTP_link").show();
+                } else {
+                    var countdownText = currentLang === 'ta' ? " வினாடிகளில் மீண்டும் OTP அனுப்பலாம்" : " - Seconds remaining to resend OTP";
+                    elem.innerHTML = '<b>' + timeLeft + '</b>' + countdownText;
+                    timeLeft--;
+                }
+            }
+            //------------------------
+        }
+        //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+    });
+
+    function applicationCheckExist() {
+        var res;
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("CheckApplicationExist", "EDP")',
+            data: {
+                schemeId: 0,
+                userId: 0,
+                applicationId: "",
+                mobileNumber: $("#MobileNumber").val(),
+                aadharNumber: "",
+                familyCardNumber: ""
+            },
+            async: false,
+            traditional: true,
+            success: function (data) {
+                res = data;
+            }
+        });
+        return res;
+    }
+
+    function ResendOTP() {
+
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("ResendOTP", "Eligibility")',
+            data: {
+                MobileNumber: $("#MobileNumber").val()
+            },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                HideLoader();
+                $(".ResendOTP_link").hide();
+                var notifyMsg = currentLang === 'ta' ? "OTP வெற்றிகரமாக அனுப்பப்பட்டது" : "OTP Sent Successfully";
+                $.notify(notifyMsg, "success");
+            }
+        });
+    }
+</script>

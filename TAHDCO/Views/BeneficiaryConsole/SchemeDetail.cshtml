@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Scheme Details";
+    int schemeId = ViewBag.SchemeId ?? 0;
+}
+<link href="~/css/beneficiary-console.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="bc-page" id="bcSchemeRoot" data-scheme-id="@schemeId">
+    <div class="mb-3 small d-flex align-items-center" style="gap:6px;">
+        <a href="/BeneficiaryConsole/Schemes" class="text-primary fw-bold text-decoration-none">&larr; Back to Scheme Catalogue</a>
+        <span class="text-muted">&rsaquo;</span>
+        <span id="bcSchCrumb">Scheme</span>
+    </div>
+
+    <div class="bc-card">
+        <div class="bc-eyebrow" id="bcSchGroup"></div>
+        <h1 class="bc-title" id="bcSchName">Loading scheme&#8230;</h1>
+        <p class="bc-subtitle mb-3" id="bcSchSub"></p>
+
+        <ul class="bc-tabs" id="bcSchTabs">
+            <li><a class="active" href="#" data-kind="applied">Applied (<span id="bcTabAppCount">0</span>)</a></li>
+            <li><a href="#" data-kind="eligible">Eligible (<span id="bcTabEligCount">0</span>)</a></li>
+        </ul>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-2" style="gap:10px;">
+            <div style="min-width:260px;flex:1;max-width:460px;">
+                <input type="text" id="bcSchSearch" class="form-control form-control-sm" placeholder="Search these beneficiaries — name, Aadhaar, application no., district&#8230;" />
+            </div>
+            <div class="d-flex align-items-center" style="gap:8px;">
+                <button type="button" id="bcSchFilterToggle" class="btn btn-outline-secondary btn-sm">
+                    <i class="fa fa-filter"></i> Filters <span id="bcSchFilterBadge" class="bc-chip-count">0</span>
+                </button>
+                <button type="button" id="bcSchExportBtn" class="btn btn-outline-success btn-sm">
+                    <i class="fa fa-file-excel"></i> Download Excel
+                </button>
+            </div>
+        </div>
+
+        <div id="bcSchFiltersPanel" class="bc-filter-box mt-3 d-none">
+            <div class="bc-filter-grid">
+                <div>
+                    <label class="bc-label">Financial year</label>
+                    <div id="bcSchFy"></div>
+                </div>
+                <div>
+                    <label class="bc-label">District</label>
+                    <div id="bcSchDistrict"></div>
+                </div>
+                <div>
+                    <label class="bc-label">Gender</label>
+                    <div id="bcSchGender"></div>
+                </div>
+                <div>
+                    <label class="bc-label">Caste / Community</label>
+                    <div id="bcSchComm"></div>
+                </div>
+            </div>
+            <div class="bc-filter-actions">
+                <button type="button" id="bcSchApplyBtn" class="btn btn-primary btn-sm">Apply</button>
+                <button type="button" id="bcSchClearBtn" class="btn btn-outline-secondary btn-sm">Clear all</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="bc-card mb-0">
+        <div id="bcSchCountLine" class="small text-muted mb-2">Loading&#8230;</div>
+        <div class="bc-table-wrap">
+            <table class="bc-table">
+                <thead id="bcSchHead"></thead>
+                <tbody id="bcSchBody"></tbody>
+            </table>
+        </div>
+        <div id="bcSchPager" class="bc-pager"></div>
+    </div>
+</div>
+
+<!-- Scheme Application Overlay Modal -->
+<div class="modal fade" id="bcAppOverlayModal" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title fw-bold mb-0">Scheme application</h5>
+                    <div class="small text-muted" id="bcOverlaySub"></div>
+                </div>
+                <button type="button" class="btn-close" id="bcOverlayXClose" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="bcOverlayBody"></div>
+            <div class="modal-footer">
+                <a href="#" id="bcOverlayProfileLink" class="btn btn-primary btn-sm">View full profile</a>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="bcOverlayCloseBtn">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/beneficiary-console/console-common.js" asp-append-version="true"></script>
+<script src="~/js/beneficiary-console/scheme-detail.js" asp-append-version="true"></script>

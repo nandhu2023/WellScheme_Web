@@ -1,0 +1,34 @@
+@model HelpModel
+@{
+    ViewData["Title"] = "Help Documents";
+}
+
+<div class="container py-3">
+    <div class="row">
+        <div class="col-md-12">
+            <h4>Help Documents</h4>
+            @if (Model?.DocumentList != null && Model.DocumentList.Count > 0)
+            {
+                <ul class="list-group">
+                    @foreach (var doc in Model.DocumentList)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>@doc</span>
+                            <a class="btn btn-sm btn-primary"
+                               asp-controller="Home"
+                               asp-action="DownloadTemplateFile"
+                               asp-route-code="@Model.VideoFileName"
+                               asp-route-fileName="@doc">
+                                Download
+                            </a>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="text-muted">No help documents available.</p>
+            }
+        </div>
+    </div>
+</div>

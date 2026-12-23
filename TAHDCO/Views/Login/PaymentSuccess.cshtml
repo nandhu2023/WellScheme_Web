@@ -1,0 +1,23 @@
+@model List<PaymentResponseContentModel>
+@{
+    ViewData["Title"] = "Payment Status";
+    Layout = "_EligibilityLayout";
+}
+
+<div class="container py-5 text-center">
+    <div class="card shadow-sm mx-auto" style="max-width: 560px;">
+        <div class="card-body">
+            @if (Model != null && Model.Count > 0)
+            {
+                <h4 class="text-success mb-3">Payment Response Received</h4>
+                <p class="text-muted">Your payment transaction has been processed.</p>
+            }
+            else
+            {
+                <h4 class="text-muted mb-3">No Payment Response Available</h4>
+                <p class="text-muted">No encrypted payment payload was supplied for this request.</p>
+            }
+            <a class="btn btn-primary mt-2" asp-controller="Home" asp-action="Index">Back to Home</a>
+        </div>
+    </div>
+</div>

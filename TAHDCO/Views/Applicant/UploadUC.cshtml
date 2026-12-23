@@ -1,0 +1,205 @@
+﻿@model UCUploadModel
+
+@{
+    ViewData["Title"] = "Upload UC Page";
+    Layout = "_EligibilityLayout";
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+
+<div style="text-align:center;">
+    <h2>
+        @if (!string.IsNullOrEmpty(Model.ApplicationNumber))
+        {
+            <span>@Model.ApplicationNumber</span>
+        }
+        else if (!string.IsNullOrEmpty(Model.TemporaryNumber))
+        {
+            <span>@Model.TemporaryNumber</span>
+        }
+    </h2>
+</div>
+
+<br />
+
+<form asp-action="UploadUC" asp-controller="Applicant" data-ajax="false" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure">
+    <div class="row">
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(m => m.Document_Original_FileName,  new { @class = "required"})
+                <div class="FileUploadContainer">
+                    @if (Model.Document_Original_FileName != "")
+                    {
+                        <input type="file" style="display:none;" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg" />
+                    }
+                    else
+                    {                        
+                    <input type="file" class="vs-custom-file-input" accept=".pdf,.png,.jpg,.jpeg" />
+                    }
+                    <input type="hidden" class="InputFieldName" value="Document" />
+
+                    <input type="hidden" class="IsSubmit" value="YES" name="IsSubmit" />
+
+                    @Html.HiddenFor(m => m.Id)
+                    @Html.HiddenFor(m => m.MasterId)
+                    @Html.HiddenFor(m => m.ParentId)
+                    @Html.HiddenFor(m => m.SchemeId)
+                    @Html.HiddenFor(m => m.ApplicationNumber)
+                    @Html.HiddenFor(m => m.TemporaryNumber)
+                    @Html.HiddenFor(m => m.StatusCode)
+                    @Html.HiddenFor(m => m.Document_Saved_FileName, new { @class = "Saved_FileName" })
+                    @Html.HiddenFor(m => m.Document_FileExtention, new { @class = "FileExtention" })
+
+                    @Html.TextBoxFor(m => m.Document_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                    @if (Model.Document_Original_FileName != "")
+                    {
+                        var qString = Utils.StringFunctions.EncodeText(Model.Document_Saved_FileName + "~" + Model.Document_FileExtention + "~" + Model.Document_Original_FileName);
+                        var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                        <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                        <i onclick="removeFileResetw(this)" class="removebtn fa fa-trash" style=" cursor:pointer"></i>
+                    }
+                    else
+                    {
+                        <a class="DownloadLink" href="" style="color:#06568e;text-decoration: underline;"></a>
+                        <i onclick="removeFileResetw(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                    }
+                    @Html.ValidationMessageFor(m => m.Document_Original_FileName,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <br>
+        </div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4"></div>
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(m => m.UploadComment,  new { @class = "required"})
+                @Html.TextAreaFor(m => m.UploadComment, new { @class = "form-control" , autocomplete ="off", @rows="5" })
+                @Html.ValidationMessageFor(m => m.UploadComment,"", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <br />
+            <div style="text-align:center;">
+                <input type="submit" value="Submit" class="btn btn-success" />
+                <a class="btn btn-secondary" asp-action="Index" asp-controller="Applicant">Back</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+
+
+<script>
+
+    function success(){
+
+        $.notify("UC Document Saved Successfully", "success");
+
+    }
+    function removeFileResetw(e) {
+        var formDiv = $(e).closest(".FileUploadContainer");
+
+        formDiv.find("input[type=file]").val("");
+        formDiv.find("input[type=file]").show();
+
+        formDiv.find(".Saved_FileName").val("");
+        formDiv.find(".Original_FileName").val("");
+        formDiv.find(".FileExtention").val("");
+        formDiv.find(".DownloadLink").attr("href", "");
+        formDiv.find(".DownloadLink").hide();
+        formDiv.find(".removebtn").hide();
+        formDiv.find(".error_message_box").html("");
+        formDiv.find(".vs-custom-file-input").show();
+    }
+
+    $(document).ready(function () {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        $(".vs-custom-file-input").change(function (e) {
+
+            var formDiv = $(this).closest(".FileUploadContainer");
+
+            ShowLoader();
+
+            var fileData = new FormData();
+
+            fileData.append("InputFieldName", formDiv.find(".InputFieldName").val());
+            fileData.append("Saved_FileName", formDiv.find(".Saved_FileName").val());
+            fileData.append("Original_FileName", formDiv.find(".Original_FileName").val());
+            fileData.append("FileExtention", formDiv.find(".FileExtention").val());
+            fileData.append("Id", $("#Id").val());
+            fileData.append("MasterId", $("#MasterId").val());
+            fileData.append("UploadType", "UC_UPLOAD");
+
+            var fileUpload = formDiv.find(".vs-custom-file-input").get(0);
+            var files = fileUpload.files;
+
+            var totalSize = 0;
+            for (var i = 0; i < files.length; i++) {
+                fileData.append("File", files[i]);
+                totalSize = totalSize + files[i].size;
+            }
+            if (totalSize > 25000000) {
+                formDiv.find(".error_message_box").html("Maximum size: 25MB.");
+                formDiv.find(".vs-custom-file-input").val("");
+                formDiv.find(".vs-custom-file-input").show();
+                HideLoader();
+                return;
+            }
+            formDiv.find(".error_message_box").html("");
+
+
+            $.ajax({
+                url: '@Url.Action("UploadEDUSchemeFiles", "EDP")',
+                type: "POST",
+                contentType: false,
+                processData: false,
+                data: fileData,
+                success: function (result) {
+
+
+                    formDiv.find(".Saved_FileName").val(result.saved_FileName);
+                    formDiv.find(".Original_FileName").val(result.original_FileName);
+                    formDiv.find(".FileExtention").val(result.fileExtention);
+                    formDiv.find(".error_message_box").html("");
+
+                    formDiv.find(".DownloadLink").html("Download");
+                    formDiv.find(".DownloadLink").attr("href", result.downloadLink);
+                    formDiv.find(".DownloadLink").show();
+
+                    formDiv.find(".removebtn").show();
+                    formDiv.find(".error_message_box").html("");
+                    formDiv.find(".vs-custom-file-input").val("");
+                    formDiv.find(".vs-custom-file-input").hide();
+
+                    HideLoader();
+
+                    if (message == "success") {
+                        $.notify("File Uploaded Successfully", "success");
+                    } else {
+                        $.notify(message, "error");
+                    }
+
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+
+
+        });
+    });
+</script>

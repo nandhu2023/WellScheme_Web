@@ -1,0 +1,525 @@
+﻿@{
+	AppGeneralSettings brand = GeneralConfigService.GetSettings();
+}
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<meta name="robots" content="index, follow">
+	<meta name="google-site-verification" content="f9MLnRwlBcCGBrbMhyo73nwYHd57QQAl5rADUoj407I">
+
+	<base href="/">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+	<link href="~/css/theme/main.css?v=1.0" rel="stylesheet" />
+	<link href="~/css/theme/panel.css" rel="stylesheet" />
+	<link href="~/css/site.css" rel="stylesheet" />
+
+	<!-- Font-icon css-->
+	<link rel="stylesheet"
+		  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+		  integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+		  crossorigin="anonymous"
+		  referrerpolicy="no-referrer" />
+
+	<link href="~/css/banner_style.css" rel="stylesheet" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;800&amp;family=Inter:wght@400;600;700&amp;family=Poppins:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+	<partial name="_BrandingHead" model='new TAHDCO.Models.BrandingHeadOptions()' />
+
+	<style>
+		:root {
+			--tsap-blue: var(--theme-primary, #063553);
+			--tsap-maroon: var(--theme-primary, #063553);
+			--tsap-maroon-tab: var(--theme-primary, #063553);
+			--tsap-line: #E2E8F0;
+			--tsap-subtext: #535557;
+			--tsap-placeholder: #94A3B8;
+			--tsap-search-icon: var(--theme-primary, #063553);
+			--tsap-tab-bg: #EEF2F6;
+			--tsap-tab-inactive: #64748B;
+		}
+
+		/* ===== Header ===== */
+		.tsap-header {
+			box-sizing: border-box;
+			background: #FFFFFF;
+			border-bottom: 2px solid #F1F5F9;
+			box-shadow: 0 2px 10px rgba(var(--theme-primary-rgb, 6, 53, 83), 0.05);
+			padding: 12px 36px;
+			display: grid;
+			grid-template-columns: max-content 1fr;
+			justify-content: space-between;
+			align-items: center;
+			gap: 18px;
+		}
+
+		/* -- Logo + Brand (left column) -- */
+		.tsap-brand-block {
+			justify-self: start;
+			display: flex;
+			align-items: center;
+			gap: 18px;
+			min-width: 0;
+			flex-shrink: 0;
+		}
+
+		.tsap-logos {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			flex-shrink: 0;
+		}
+
+			.tsap-logos img {
+				height: 52px;
+				width: auto;
+				max-width: 220px;
+				object-fit: contain;
+			}
+
+		.tsap-brand-text h1 {
+			font-family: 'Poppins', 'Inter', 'Roboto', sans-serif;
+			font-style: normal;
+			font-weight: 800;
+			font-size: 23px;
+			line-height: 28px;
+			letter-spacing: -0.2px;
+			color: var(--tsap-maroon);
+			margin: 0;
+		}
+
+		.tsap-brand-text p {
+			font-family: 'Inter', 'Roboto', sans-serif;
+			font-style: normal;
+			font-weight: 500;
+			font-size: 13px;
+			line-height: 18px;
+			color: var(--tsap-subtext);
+			margin: 3px 0 0;
+			max-width: none;
+			white-space: nowrap;
+		}
+
+		/* -- Search box (center column — truly centered regardless of side widths) -- */
+		.tsap-search-box {
+			justify-self: center;
+			position: relative;
+			width: 100%;
+			max-width: 500px;
+		}
+
+			.tsap-search-box input {
+				box-sizing: border-box;
+				width: 100%;
+				height: 31.67px;
+				padding: 0 38px 0 14px;
+				background: #FAFBFD;
+				border: 1px solid var(--tsap-line);
+				border-radius: 8.33px;
+				outline: none;
+				font-family: 'Inter',sans-serif;
+				font-weight: 400;
+				font-size: 11.14px;
+				color: var(--tsap-placeholder);
+			}
+
+				.tsap-search-box input::placeholder {
+					color: var(--tsap-placeholder);
+				}
+
+			.tsap-search-box svg {
+				position: absolute;
+				right: 12px;
+				top: 50%;
+				transform: translateY(-50%);
+				width: 16.67px;
+				height: 15.83px;
+				color: var(--tsap-search-icon);
+			}
+
+		/* -- Action buttons (right column) -- */
+		.tsap-header-actions {
+			justify-self: end;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			flex-wrap: nowrap;
+		}
+
+		.tsap-pill-label {
+			box-sizing: border-box;
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			height: 36px;
+			padding: 0 18px;
+			background: #FFFFFF;
+			border: 1.5px solid #CBD5E1;
+			border-radius: 20px;
+			cursor: pointer;
+			white-space: nowrap;
+			margin: 0;
+			transition: all .2s ease;
+		}
+
+			.tsap-pill-label:hover {
+				border-color: var(--theme-accent, #86c043);
+				background: var(--theme-accent-soft, #f3f9ec);
+			}
+
+			.tsap-pill-label span {
+				font-family: 'Inter', sans-serif;
+				font-weight: 600;
+				font-size: 13px;
+				line-height: 14px;
+				color: var(--tsap-blue) !important;
+			}
+			/* radio kept for functionality, visually hidden (no dot shown) */
+			.tsap-pill-label input[type="radio"] {
+				position: absolute;
+				opacity: 0;
+				width: 100%;
+				height: 100%;
+				margin: 0;
+				cursor: pointer;
+			}
+			/* Selected pill turns solid blue */
+			.tsap-pill-label.tsap-pill-selected {
+				background: var(--tsap-blue) !important;
+				border-color: var(--tsap-blue) !important;
+				box-shadow: 0 3px 8px rgba(var(--theme-primary-rgb, 6, 53, 83), 0.22);
+			}
+
+				.tsap-pill-label.tsap-pill-selected span {
+					color: #FFFFFF !important;
+				}
+
+		.tsap-header-actions .btn,
+		#LoginBtn {
+			box-sizing: border-box;
+			height: 36px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			background: linear-gradient(135deg, var(--theme-primary, #063553) 0%, var(--theme-secondary, #0b4368) 100%) !important;
+			border: none !important;
+			border-radius: 20px !important;
+			padding: 0 24px !important;
+			font-family: 'Inter', sans-serif !important;
+			font-weight: 700 !important;
+			font-size: 13px !important;
+			line-height: 14px;
+			color: #FFFFFF !important;
+			white-space: nowrap;
+			text-decoration: none !important;
+			box-shadow: 0 3px 10px rgba(var(--theme-primary-rgb, 6, 53, 83), 0.25) !important;
+			transition: all 0.25s ease !important;
+		}
+
+			.tsap-header-actions .btn:hover,
+			#LoginBtn:hover {
+				background: linear-gradient(135deg, var(--theme-accent, #86c043) 0%, var(--theme-accent-dark, #659032) 100%) !important;
+				box-shadow: 0 4px 14px rgba(var(--theme-accent-rgb, 134, 192, 67), 0.4) !important;
+				transform: translateY(-1px);
+			}
+
+		.tsap-hidden {
+			display: none !important;
+			visibility: hidden !important;
+			opacity: 0 !important;
+			pointer-events: none !important;
+		}
+
+		/* -- Language segmented toggle -- */
+		.tsap-lang-toggle {
+			display: flex;
+			align-items: center;
+			height: 36px;
+			background: var(--tsap-tab-bg);
+			border-radius: 20px;
+			padding: 3px;
+			gap: 3px;
+			box-sizing: border-box;
+		}
+
+			.tsap-lang-toggle a {
+				text-decoration: none !important;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				height: 30px;
+				padding: 0 14px;
+				border-radius: 16px;
+				font-family: 'Inter', 'Poppins', sans-serif;
+				font-weight: 600;
+				font-size: 12px;
+				line-height: 16px;
+				color: var(--tsap-tab-inactive) !important;
+				cursor: pointer;
+				white-space: nowrap;
+				transition: all .2s ease;
+			}
+
+				.tsap-lang-toggle a:hover {
+					color: var(--tsap-blue) !important;
+				}
+
+				.tsap-lang-toggle a.active {
+					background: var(--tsap-maroon-tab) !important;
+					color: #FFFFFF !important;
+					font-weight: 700;
+					box-shadow: 0 2px 6px rgba(var(--theme-primary-rgb, 6, 53, 83), 0.2);
+				}
+
+		@@media (max-width:1150px) {
+			.tsap-header {
+				grid-template-columns: 1fr;
+				justify-items: center;
+				text-align: center;
+			}
+
+			.tsap-brand-block {
+				justify-self: center;
+			}
+
+			.tsap-brand-text p {
+				white-space: normal;
+				max-width: 90vw;
+			}
+
+			.tsap-header-actions {
+				justify-self: center;
+				margin-top: 8px;
+				justify-content: center;
+			}
+		}
+
+		/* ===== Header : Mobile ===== */
+		@@media (max-width:576px) {
+			.tsap-header {
+				grid-template-columns: minmax(0, 1fr);
+				padding: 12px 14px;
+				gap: 10px;
+			}
+
+			.tsap-brand-block {
+				flex-direction: column;
+				gap: 8px;
+				width: 100%;
+			}
+
+			.tsap-logos img {
+				height: 46px;
+			}
+
+			.tsap-brand-text h1 {
+				font-size: 22px;
+				line-height: 26px;
+			}
+
+			.tsap-brand-text p {
+				font-size: 12px;
+				line-height: 17px;
+				white-space: normal;
+				max-width: 100%;
+				margin-top: 4px;
+			}
+
+			.tsap-header-actions {
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 8px;
+				width: 100%;
+				margin-top: 4px;
+			}
+
+			.tsap-pill-label {
+				padding: 0 12px;
+			}
+
+				.tsap-pill-label span {
+					font-size: 11px;
+				}
+		}
+
+		/* ===== Footer ===== */
+		.tsap-footer {
+			border-top: 1px solid var(--tsap-line);
+			background: #F5F7FA;
+			padding: 20px 20px 26px;
+			text-align: center;
+			margin-top: 10px;
+		}
+
+			.tsap-footer p {
+				font-family: 'Poppins',sans-serif;
+				font-size: 14px;
+				color: #3F3F46;
+				line-height: 1.75;
+				margin: 0;
+			}
+
+			.tsap-footer a {
+				color: var(--theme-primary, #063553) !important;
+				font-weight: 600;
+			}
+
+				.tsap-footer a:hover {
+					color: var(--theme-accent-dark, #659032) !important;
+				}
+	</style>
+</head>
+
+<body class="material-half-bg">
+
+	<!-- ===== Header ===== -->
+	<div class="tsap-header">
+
+		<div class="tsap-brand-block">
+			<div class="tsap-logos">
+				@if (!string.IsNullOrWhiteSpace(brand.HeaderLeftLogo))
+				{
+					<img src="@brand.HeaderLeftLogo" alt="" />
+				}
+				@if (!string.IsNullOrWhiteSpace(brand.HeaderRightLogo))
+				{
+					<img src="@brand.HeaderRightLogo" alt="@brand.ShortName" />
+				}
+			</div>
+			<div class="tsap-brand-text">
+				<h1 class="i18n" data-en="@brand.ShortName" data-ta="@brand.ShortNameTamil">@brand.ShortName</h1>
+				<p class="i18n"
+				   data-en="@brand.OrganizationName"
+				   data-ta="@brand.OrganizationNameTamil">
+					@brand.OrganizationName
+				</p>
+			</div>
+		</div>
+
+		@* <div class="tsap-search-box">
+			<input type="text" id="searchInput" class="i18n" data-en="Search for a scheme..." data-ta="திட்டத்தை தேடுங்கள்..." placeholder="Search for a scheme...">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+		</div> *@
+
+		<div class="tsap-header-actions">
+			@{
+				string? LoginType = HttpContextAccessor?.HttpContext?.Session.GetString("LoginType")?.ToString();
+				string applicantLoginUrl = Url.Action("ApplicantLogin", "Login") ?? "#";
+				string businessLoginUrl = Url.Action("Index", "Login") ?? "#";
+			}
+
+			@if (LoginType == null)
+			{
+				<label class="tsap-pill-label" id="ApplicantPill" for="Select_Applicant">
+					<input type="radio" class="login_checkbox" id="Select_Applicant" value="APPLICANT" name="login_checkbox" />
+					<span class="i18n" data-en="Application Status" data-ta="விண்ணப்ப நிலை">Application Status</span>
+				</label>
+				<label class="tsap-pill-label" id="BusinessPill" for="Select_Business">
+					<input type="radio" class="login_checkbox" id="Select_Business" value="BUSINESS" name="login_checkbox" />
+					<span class="i18n" data-en="@(brand.ShortName + " / Bankers Login")" data-ta="@(brand.ShortName + " / வங்கியாளர் உள்நுழைவு")">@(brand.ShortName + " / Bankers Login")</span>
+				</label>
+
+				<!-- Single dynamic Login button: href swaps based on which pill is selected -->
+				<a id="LoginBtn"
+				   class="tsap-hidden i18n"
+				   data-en="Login" data-ta="உள்நுழைய"
+				   data-applicant-href="@applicantLoginUrl"
+				   data-business-href="@businessLoginUrl"
+				   href="#">Login</a>
+			}
+			else if (LoginType == "USER")
+			{
+				@Html.ActionLink("Dashboard", "Index", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm i18n", data_en = "Dashboard", data_ta = "டாஷ்போர்டு" })
+				@Html.ActionLink("Logout", "Logout", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm i18n", data_en = "Logout", data_ta = "வெளியேறு" })
+			}
+			else if (LoginType == "APPLICANT")
+			{
+				@Html.ActionLink("Dashboard", "ApplicantLogin", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm i18n", data_en = "Dashboard", data_ta = "டாஷ்போர்டு" })
+				@Html.ActionLink("Logout", "ApplicantLogout", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm i18n", data_en = "Logout", data_ta = "வெளியேறு" })
+			}
+
+			<div class="tsap-lang-toggle">
+				<a id="btnEnglish" class="active" onclick="switchLanguage('en')">English</a>
+				<a id="btnTamil" onclick="switchLanguage('ta')">தமிழ்</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="clearfix"></div>
+
+	<script src="~/js/site.js"></script>
+	<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+	<script src="~/lib/sweetalert2/sweetalert2.all.min.js" asp-append-version="true"></script>
+	<script src="~/js/ajax-error-details.js" asp-append-version="true"></script>
+
+	@RenderBody()
+
+	<!-- ===== Footer ===== -->
+	<div class="tsap-footer">
+		<partial name="_BrandFooter" view-data='new ViewDataDictionary(ViewData) { { "ShowDevelopedBy", true } }' />
+	</div>
+
+	<script>
+		$(document).ready(function () {
+			// Radio selection: highlight the chosen pill blue + point the single
+			// Login button at the correct destination for that pill.
+			$('.login_checkbox').change(function () {
+				var value = $(this).val();
+				var loginBtn = $('#LoginBtn');
+
+				$('#ApplicantPill, #BusinessPill').removeClass('tsap-pill-selected');
+				loginBtn.removeClass('tsap-hidden');
+
+				if (value === "APPLICANT") {
+					$('#ApplicantPill').addClass('tsap-pill-selected');
+					loginBtn.attr('href', loginBtn.data('applicant-href'));
+				} else if (value === "BUSINESS") {
+					$('#BusinessPill').addClass('tsap-pill-selected');
+					loginBtn.attr('href', loginBtn.data('business-href'));
+				}
+			});
+		});
+
+		function switchLanguage(lang) {
+			// Plain text elements
+			document.querySelectorAll('.i18n').forEach(function (el) {
+				var text = el.getAttribute('data-' + lang);
+				if (text !== null) {
+					if (el.tagName === 'INPUT') {
+						el.setAttribute('placeholder', text);
+					} else {
+						el.textContent = text;
+					}
+				}
+			});
+
+			// HTML content elements
+			document.querySelectorAll('.i18n-html').forEach(function (el) {
+				var html = el.getAttribute('data-' + lang + '-html');
+				if (html !== null) {
+					el.innerHTML = html;
+				}
+			});
+
+			// Active button highlight
+			document.getElementById('btnEnglish').classList.toggle('active', lang === 'en');
+			document.getElementById('btnTamil').classList.toggle('active', lang === 'ta');
+
+			// Save preference
+			localStorage.setItem('preferredLang', lang);
+		}
+
+		// Apply saved language on page load
+		document.addEventListener('DOMContentLoaded', function () {
+			var savedLang = localStorage.getItem('preferredLang') || 'en';
+			switchLanguage(savedLang);
+		});
+	</script>
+
+</body>
+</html>

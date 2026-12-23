@@ -1,0 +1,71 @@
+﻿@model ConfigHelpDocumentViewModel
+@{
+    Layout = null;
+    ConfigHelpDocumentModel? firstVideo = Model.ConfigurationList?.Where(x => x.FileType == "VIDEO").FirstOrDefault();
+
+    string BaseUrl = "../HelpDocuments/";
+}
+
+<style>
+    .VideoContainer{
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+</style>
+
+@if (firstVideo != null)
+{
+    <h3 style="text-align:center;" id="VideoTitle">@firstVideo.DocName</h3>
+    <div class="VideoContainer">
+        <div class="embed-responsive embed-responsive-16by9" style="width:70%;">
+            <iframe id="IframeVideoTag" class="embed-responsive-item" src="@(BaseUrl + firstVideo.SavedFileName)" allowfullscreen></iframe>
+        </div>
+    </div>
+    <br />
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+        <thead>
+            <tr>
+                <th style="text-align:center;">S.No</th>
+                <th>Document Name</th>
+                <th>File Name</th>
+                <th style="text-align:center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.ConfigurationList != null && Model.ConfigurationList.ToList().Count > 0)
+            {
+                int i = 1;
+
+                foreach (ConfigHelpDocumentModel item in Model.ConfigurationList)
+                {
+                    <tr>
+                        <td style="text-align:center;">@i</td>
+                        <td>@item.DocName</td>
+                        <td>@item.OriginalFileName</td>
+                        <td style="text-align:center;">
+                            <a style="font-size:25px;margin:10px;" href="javascript:void(0)" onclick="Downloaditem('@item.SavedFileName','@item.OriginalFileName')"><span class="fa fa-download"></span></a>
+                            @if (item.FileType == "VIDEO")
+                            {
+                                string videoUrl = BaseUrl + item.SavedFileName;
+
+                                <a style="font-size:25px;margin:10px;" href="javascript:void(0)" onclick="PlayVideo('@videoUrl', '@item.DocName')"><span class="fa fa-play-circle"></span></a>
+                            }
+                        </td>
+                    </tr>
+
+                    i++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7">No Records</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

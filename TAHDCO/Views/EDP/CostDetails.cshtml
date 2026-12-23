@@ -1,0 +1,433 @@
+﻿@model EDPModel
+
+@{
+    Layout = null;
+    List<string> Edpreleatedschemes = new List<string> { "CM-ARISE", "EDP", "SEPY", "SEPY-C", "PM-AJAY" };
+    List<string> LPreleatedschemes = new List<string> { "LPS", "NNMT", "PMA", "FPI", "NMNT-O" };
+    List<string> NSFDC_schemes = new List<string> { "NSFDC-TL", "NSFDC-MCF", "NSFDC-MSY", "NSFDC-MAY", "NSFDC-LVY", "NSFDC-GBS", "NSFDC-SUY", "NSFDC-ELS" };
+    List<string> NSKFDC_schemes = new List<string> { "NSKFDC-MSY", "NSKFDC-MAY", "NSKFDC-MCF", "NSKFDC-GTL", "NSKFDC-EL", "NSKFDC-SUY", "NSKFDC-SPUC", "NSKFDC-SPSRV", "NSKFDC-SM", "NSKFDC-GB", "NSKFDC-SDT" };
+    List<string> NSTFDC_schemes = new List<string> { "NSTFDC-TL", "NSTFDC-AMSY", "NSTFDC-ASRY", "NSTFDC-TFDES", "NSTFDC-MCSFSGH" };
+
+    // subsidery =>  SubsidyCost
+    // benificiary contibution => Finance_PromotorsCost
+}
+
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header" data-i18n="sourceOfFinance">
+            Source of Finance (Rs.)
+        </h4>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_EDP_CostDetails.SubsidyCost, new { @class = "required", data_i18n = "subsidyAmount" })
+                    @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.SubsidyCost,  new { @class = "form-control vs_number_only_field" ,@maxlength="10" ,@readonly="readonly",autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.SubsidyCost,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            @if (Model.MasterDetails.SchemeCode != "FTPS" && Model.MasterDetails.SchemeCode != "NMNT-O" && !NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Finance_Loan, new { @class = "required", data_i18n = "loanAmount" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.Finance_Loan,  new { @class = "form-control vs_number_only_field" ,@maxlength="10" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.Finance_Loan,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            @if (Model.MasterDetails.SchemeCode != "FTPS" || true)
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Finance_PromotorsCost, new { @class = "required", data_i18n = "beneficiaryContribution" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.Finance_PromotorsCost,  new { @class = "form-control vs_number_only_field" ,@maxlength="10" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.Finance_PromotorsCost,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            @if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.MarginMoneyLoan, new { @class = "required", data_i18n = "marginMoneyLoan" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.MarginMoneyLoan,  new { @class = "form-control vs_number_only_field " ,@maxlength="10", @readonly="readonly" ,autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.MarginMoneyLoan,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            @if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m =>m.Scheme_EDP_CostDetails.NSDFC, new { @class = "required", data_i18n = "nsdfcAmount" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.NSDFC,  new { @class = "form-control vs_number_only_field",@name="" ,@maxlength="10" ,autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.NSDFC,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            @if (NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.NSKFDC, new { @class = "required", data_i18n = "nskfdcAmount" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.NSKFDC,  new { @class = "form-control vs_number_only_field",@name="" ,@maxlength="10" ,autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.NSKFDC,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            @if (NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.NSTFDC, new { @class = "required", data_i18n = "nstfdcAmount" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.NSTFDC,  new { @class = "form-control vs_number_only_field",@name="" ,@maxlength="10" ,autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.NSTFDC,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            @if (Model.MasterDetails.SchemeCode != "FTPS")
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Finance_Total, new { @class = "required", data_i18n = "totalAmount" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.Finance_Total,  new { @class = "form-control vs_number_only_field" ,@maxlength="10", @readonly="readonly" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.Finance_Total,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            @if (Model.MasterDetails.SchemeCode != "FTPS" && Model.MasterDetails.SchemeCode != "NMNT-O" && !NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+            {
+                <div class="col-md-12">
+                    <br>
+                    <br>
+                    <h4 class="vs-sub-group-header" data-i18n="bankDetails">
+                        Benificiary Lending Bank Details
+                    </h4>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.BankId, new { @class = "required", data_i18n = "bankName" })
+                        @Html.DropDownListFor(m =>m.Scheme_EDP_CostDetails.BankId, Model.Scheme_EDP_CostDetails.BankList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.BankId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.BranchId, new { @class = "required", data_i18n = "branchName" })
+                        @Html.DropDownListFor(m =>m.Scheme_EDP_CostDetails.BranchId, Model.Scheme_EDP_CostDetails.BranchList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.BranchId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.BranchAddress, new { @class = "required", data_i18n = "branchAddress" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.BranchAddress,  new { @class = "form-control" , @readonly="readonly",  autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.BranchAddress,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.IFSC, new { @class = "required", data_i18n = "ifscCode" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.IFSC,  new { @class = "form-control" , @readonly="readonly",  autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.IFSC,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.AccountNumber, new { @class = "", data_i18n = "accountNumber" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.AccountNumber, new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.AccountNumber,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+
+            }
+
+        </div>
+    </div>
+</div>
+
+@if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="profitabilityDetails">
+                Details of Profitability
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.SalesRevenue, new { @class = "", data_i18n = "salesRevenue" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.SalesRevenue,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.SalesRevenue,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.ExpenditureForNormalYearOfOpre, new { @class = "", data_i18n = "expenditureNormalYear" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.ExpenditureForNormalYearOfOpre,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.ExpenditureForNormalYearOfOpre,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="technicalDetails">
+                Technical Details
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.SkillRequirement, new { @class = "required", data_i18n = "skillRequirement" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.SkillRequirement,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.SkillRequirement,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.RawMaterialRequirment, new { @class = "required", data_i18n = "rawMaterialRequirement" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.RawMaterialRequirment,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.RawMaterialRequirment,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.PowerRequirment, new { @class = "required", data_i18n = "powerRequirement" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.PowerRequirment,  new { @class = "form-control" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.PowerRequirment,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@if (Edpreleatedschemes.IndexOf(Model.MasterDetails.SchemeCode) >= 0 || Model.MasterDetails.SchemeCode == "PMA" || Model.MasterDetails.SchemeCode == "FPI" || NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || (NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && Model.MasterDetails.SchemeCode != "NSTFDC-MCSFSGH"))
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="quotationInfo">
+                Quotation Info
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.ProjectOrQuotationAmount, new { @class = "", data_i18n = "quotationAmount" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.ProjectOrQuotationAmount,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.ProjectOrQuotationAmount,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                @if (!NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                {
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.CompanyName, new { @class = "", data_i18n = "companyName" })
+                            @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.CompanyName,  new { @class = "form-control" , autocomplete ="off"})
+                            @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.CompanyName,"", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                }
+
+                @if (!NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                {
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.CompanyGST, new { @class = "", data_i18n = "companyGST" })
+                            @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.CompanyGST,  new { @class = "form-control" , autocomplete ="off"})
+                            @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.CompanyGST,"", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                }
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.Date, new { @class = "", data_i18n = "date" })
+                        @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.Date,  new { @class = "form-control date_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.Date,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+               @* <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_EDP_CostDetails.QuotationFile_Original_FileName,  new { @class = ""})
+                        <span style="color:#06568e;">(Valid only for 30 days)</span>
+                        <div class="FileUploadContainer">
+                            @if (Model.Scheme_EDP_CostDetails.QuotationFile_Original_FileName != "")
+                            {
+                                <input type="file" style="display:none;"  class="vs-custom-file-input-quotation" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            else
+                            {
+                                <input type="file" class="vs-custom-file-input-quotation" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" />
+                            }
+                            <input type="hidden" class="InputFieldName" value="QuotationFile" />
+                            <input type="hidden" class="UploadType" value="QUOTATION_UPLOAD" />
+                            <input type="hidden" class="Saved_FileName" value="@Model.Scheme_EDP_CostDetails.QuotationFile_Saved_FileName" />
+                            <input type="hidden" class="FileExtention" value="@Model.Scheme_EDP_CostDetails.QuotationFile_FileExtention" />
+
+                            @Html.HiddenFor(m => m.Scheme_EDP_CostDetails.QuotationFile_FileExtention)
+                            @Html.HiddenFor(m => m.Scheme_EDP_CostDetails.QuotationFile_Saved_FileName)
+
+                            @Html.TextBoxFor(m => m.Scheme_EDP_CostDetails.QuotationFile_Original_FileName,  new { @class = "form-control disable_all_event Original_FileName" , autocomplete ="off"})
+                            @if (Model.Scheme_EDP_CostDetails.QuotationFile_Original_FileName != "")
+                            {
+                                var qString = Utils.StringFunctions.EncodeText(Model.Scheme_EDP_CostDetails.QuotationFile_Saved_FileName + "~" + Model.Scheme_EDP_CostDetails.QuotationFile_FileExtention + "~" + Model.Scheme_EDP_CostDetails.QuotationFile_Original_FileName);
+                                var DocumentNameFileType_EncString = "/EDP/DownloadFile?q=" + qString;
+
+                                <a class="DownloadLink" href="@Url.Action("DownloadFile", "EDP",new{q=qString})" style="color:#06568e;text-decoration: underline;">Download</a>
+                                <i onclick="removedFile(this)" class="removebtn fa fa-trash" style="cursor:pointer"></i>
+                            }
+                            else
+                            {
+                                <a class="DownloadLink" style="display:none;" href="" style="color:#06568e;text-decoration: underline;"></a>
+                                <i onclick="removedFile(this)" class="removebtn fa fa-trash" style="display:none; cursor:pointer"></i>
+                            }
+                            @Html.ValidationMessageFor(m => m.Scheme_EDP_CostDetails.QuotationFile_Original_FileName,"", new { @class = "text-danger error_message_box error_message_QuotationFile_Original_FileName"})
+                        </div>
+                    </div>
+                    <br>
+                </div>*@
+
+
+
+                @* @if (!NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) && !NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+            {
+            <div class="col-md-6">
+            <div class="form-group">
+            @Html.LabelFor(m =>m.Scheme_EDP_CostDetails.Amount,  new { @class = ""})
+            @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.Amount,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+            @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.Amount,"", new { @class = "text-danger" })
+            </div>
+            </div>
+            }
+            <div class="col-md-6">
+            <div class="form-group">
+            @Html.LabelFor(m =>m.Scheme_EDP_CostDetails.Authority,  new { @class = ""})
+            @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.Authority,  new { @class = "form-control" , autocomplete ="off"})
+            @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.Authority,"", new { @class = "text-danger" })
+            </div>
+            </div>*@
+
+
+
+
+                @if (NSFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSKFDC_schemes.Contains(Model.MasterDetails.SchemeCode) || NSTFDC_schemes.Contains(Model.MasterDetails.SchemeCode))
+                {
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_EDP_CostDetails.TINNo, new { @class = "", data_i18n = "tinNumber" })
+                            @Html.TextBoxFor(m =>m.Scheme_EDP_CostDetails.TINNo,  new { @class = "form-control" , autocomplete ="off"})
+                            @Html.ValidationMessageFor(m =>m.Scheme_EDP_CostDetails.TINNo,"", new { @class = "text-danger" })
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(document).ready(function () {
+
+        $("#Scheme_EDP_CostDetails_BranchId").select2();
+
+
+        // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+        $(".vs-custom-file-input-quotation").change(function (e) {
+
+            var formDiv = $(this).closest(".FileUploadContainer");
+
+            ShowLoader();
+
+            var fileData = new FormData();
+
+            var fileUpload = formDiv.find(".vs-custom-file-input-quotation").get(0);
+            var files = fileUpload.files;
+            var totalSize = 0;
+            for (var i = 0; i < files.length; i++) {
+                fileData.append("File", files[i]);
+                totalSize = totalSize + files[i].size;
+            }
+            if (totalSize > 25000000) {
+                $(".error_message_QuotationFile_Original_FileName").html("Maximum size: 25MB.");
+                formDiv.find(".vs-custom-file-input-quotation").val("");
+                HideLoader();
+                return;
+            }
+            $(".error_message_QuotationFile_Original_FileName").html("");
+            fileData.append("UploadType", formDiv.find(".UploadType").val());
+            fileData.append("InputFieldName", formDiv.find(".InputFieldName").val());
+            fileData.append("Saved_FileName", formDiv.find(".Saved_FileName").val());
+            fileData.append("Original_FileName", formDiv.find(".Original_FileName").val());
+            fileData.append("FileExtention", formDiv.find(".FileExtention").val());
+            fileData.append("Id", 0);
+            fileData.append("MasterId", $("#MasterDetails_Id").val());
+
+
+            $.ajax({
+                url: '@Url.Action("UploadEDUSchemeFiles", "EDP")',
+                type: "POST",
+                contentType: false,
+                processData: false,
+                data: fileData,
+                success: function (result) {
+
+
+                    formDiv.find(".Saved_FileName").val(result.saved_FileName);
+                    formDiv.find(".Original_FileName").val(result.original_FileName);
+                    formDiv.find(".FileExtention").val(result.fileExtention);
+                    formDiv.find(".error_message_box").html("");
+
+                    formDiv.find("input[type=file]").hide();
+
+                    formDiv.find(".DownloadLink").html("Download");
+                    formDiv.find(".DownloadLink").attr("href", result.downloadLink);
+                    formDiv.find(".DownloadLink").show();
+                    formDiv.find(".removebtn").show();
+
+                    HideLoader();
+
+                    if (result.message == "success") {
+                        $.notify("File Uploaded Successfully", "success");
+                    } else {
+                        $.notify(result.message, "error");
+                    }
+
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        });
+        // ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    });
+
+
+
+    function removedFile(e) {
+        var formDiv = $(e).closest(".FileUploadContainer");
+        formDiv.find("#Scheme_EDP_CostDetails_QuotationFile_Saved_FileName").val("");
+        formDiv.find("#Scheme_EDP_CostDetails_QuotationFile_Original_FileName").val("");
+        formDiv.find("#Scheme_EDP_CostDetails_QuotationFile_FileExtention").val("");
+        formDiv.find(".error_message_box").html("");
+
+        formDiv.find("input[type=file]").val("");
+        formDiv.find("input[type=file]").show();
+
+        formDiv.find(".DownloadLink").html("");
+        formDiv.find(".DownloadLink").attr("href", "");
+        formDiv.find(".DownloadLink").hide();
+        formDiv.find(".removebtn").hide();
+    }
+</script>

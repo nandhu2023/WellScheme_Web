@@ -1,0 +1,86 @@
+﻿@{
+    AppGeneralSettings brand = GeneralConfigService.GetSettings();
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index,follow" />
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/theme/main.css?v=1.0" rel="stylesheet" />
+    <link href="~/css/theme/panel.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+    <!-- Font-icon css-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+          integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="~/css/banner_style.css" rel="stylesheet" />
+
+    <link href="~/lib/fullscreenloader/css/jquery.loadingmodal.min.css" rel="stylesheet" />
+    <link href="~/lib/jquery-confirm/css/jquery-confirm.css" rel="stylesheet" />
+    <link href="~/lib/magnific-popup/magnific-popup.css" rel="stylesheet" />
+    <partial name="_BrandingHead" model='new TAHDCO.Models.BrandingHeadOptions {
+        Title = "Business User Login – " + brand.ShortName,
+        Description = "Access the " + brand.ShortName + " New Scheme portal through the Business User Login. Manage applications, track progress, and view beneficiary details securely and efficiently online." }' />
+</head>
+<body class="material-half-bg">
+    <div class="header brand-compact-header">
+
+        <div class="logo-div">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+                    <div class="col-3 col-md-2 brand-logo-col">
+                        @if (!string.IsNullOrWhiteSpace(brand.HeaderLeftLogo))
+                        {
+                            <a href="/" title="Back to Home"><img src="@brand.HeaderLeftLogo" class="img-responsive" alt=""></a>
+                        }
+                    </div>
+                    <div class="logo_txt col-6 col-md-8">
+                        <a href="/" title="Back to Home" style="text-decoration:none; text-align:center;">
+                            <h1>@brand.ShortName</h1>
+                            <p><strong>@brand.OrganizationName</strong></p>
+                        </a>
+                    </div>
+                    <div class="col-3 col-md-2 brand-logo-col">
+                        @if (!string.IsNullOrWhiteSpace(brand.LoginLogo))
+                        {
+                            <a href="/" title="Back to Home"><img src="@brand.LoginLogo" class="img-responsive" alt="@brand.ShortName"></a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="login_sec">
+
+        <script src="~/js/site.js"></script>
+        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/sweetalert2/sweetalert2.all.min.js" asp-append-version="true"></script>
+        <script src="~/js/ajax-error-details.js" asp-append-version="true"></script>
+        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+        <script src="~/lib/jquery-validation/dist/additional-methods.min.js"></script>
+        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <script src="~/js/commonvalidations.js"></script>
+
+        <script src="~/lib/fullscreenloader/js/jquery.loadingmodal.min.js"></script>
+        <script src="~/js/loaderinitscript.js" asp-append-version="true"></script>
+
+        <script src="~/lib/jquery-confirm/js/jquery-confirm.js"></script>
+        <script src="~/lib/notify/notify.js"></script>
+        <script src="~/lib/magnific-popup/jquery.magnific-popup.min.js"></script>
+
+        @RenderBody()
+    </div>
+
+    @* Footer outside the narrow login box, so each footer line keeps its full width *@
+    <div class="copyright brand-login-footer">
+        <partial name="_BrandFooter" view-data='new ViewDataDictionary(ViewData) { { "ShowDevelopedBy", true } }' />
+    </div>
+
+</body>
+</html>

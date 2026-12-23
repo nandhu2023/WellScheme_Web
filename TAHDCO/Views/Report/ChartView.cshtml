@@ -1,0 +1,1523 @@
+﻿@model ReportChartsModel
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+@{
+    int idstrsing = 0;
+    bool IsApplicantAccess = Convert.ToBoolean(ViewData["IsApplicantAccess"]);
+    if (IsApplicantAccess)
+    {
+        Layout = "_EligibilityLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+    string SchemeName = "Reports";
+    ViewData["Title"] = "Reports";
+    string flagString = Utils.StringFunctions.EncodeText("12345");
+
+
+    List<string> Edpreleatedschemes = new List<string> { "CM-ARISE", "EDP", "SEPY", "SEPY-C", "PM-AJAY" };
+    List<string> LPreleatedschemes = new List<string> { "LPS", "NNMT", "PMA", "FPI", "NMNT-O" };
+    Layout = "_EligibilityLayout";
+}
+
+<style>
+    .chart_tile_container {
+        cursor: pointer;
+        margin-bottom: 20px;
+        border: 1px solid #1a6194;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+        .chart_tile_container:hover {
+            box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+        }
+
+    .chart_tile {
+        background-color: white;
+        padding: 10px;
+        height: 400px;
+    }
+
+    .chart_dis {
+        background-color: white;
+        padding: 10px;
+        height: 900px;
+    }
+
+    .chart_tile_pie {
+        background-color: white;
+        padding: 10px;
+        height: 400px;
+    }
+
+    .card_header {
+        background-color: #1a6194;
+        text-align: center;
+        padding: 10px 5px 10px 5px;
+        color: white;
+    }
+
+        .card_header > h4 {
+            margin: 0px;
+        }
+</style>
+
+<input type="hidden" value='@(Json.Serialize(Model?.SchemeAmountPlannedVSActual))' id="SchemeAmountPlannedVSActual">
+<input type="hidden" value='@(Json.Serialize(Model?.SchemeCountPlannedVSActual))' id="SchemeCountPlannedVSActual">
+<input type="hidden" value='@(Json.Serialize(Model?.SchemeAchievements))' id="SchemeAchievements">
+
+<input type="hidden" value='@(Json.Serialize(Model?.SchemeAmountByCommunity))' id="SchemeAmountByCommunity">
+<input type="hidden" value='@(Json.Serialize(Model?.SchemeCountByCommunity))' id="SchemeCountByCommunity">
+<input type="hidden" value='@(Json.Serialize(Model?.PieSchemeCountByCommunity))' id="PieSchemeCountByCommunity">
+<input type="hidden" value='@(Json.Serialize(Model?.PieSchemeAmountByDistrict))' id="PieSchemeAmountByDistrict">
+
+<input type="hidden" value='@(Json.Serialize(Model?.PieSchemeCountPlannedVSActual))' id="PieSchemeCountPlannedVSActual">
+<input type="hidden" value='@(Json.Serialize(Model?.PieSchemeCountByDistrict))' id="PieSchemeCountByDistrict">
+<input type="hidden" value='@(Json.Serialize(Model?.ApplicationAmountBySchemeandFinYear))' id="ApplicationAmountBySchemeandFinYear">
+<input type="hidden" value='@(Json.Serialize(Model?.ApplicationCountBySchemeandFinYear))' id="ApplicationCountBySchemeandFinYear">
+<input type="hidden" value='@(Json.Serialize(Model?.AllAchemeApplicationAmountByDistrict))' id="AllAchemeApplicationAmountByDistrict">
+<input type="hidden" value='@(Json.Serialize(Model?.AllAchemeApplicationByDistrict))' id="AllAchemeApplicationByDistrict">
+
+<input type="hidden" value='@(Json.Serialize(Model?.EduApplicationFeesVSLoanAomunt))' id="EduApplicationFeesVSLoanAomunt">
+<input type="hidden" value='@(Json.Serialize(Model?.EduApplicationFeesVSLoanCounts))' id="EduApplicationFeesVSLoanCounts">
+<input type="hidden" value='@(Json.Serialize(Model?.EduApplicationScheduleVSRecovery))' id="EduApplicationScheduleVSRecovery">
+
+
+<div style="margin:15px;">
+
+    <div class="row">
+        <div class="col-lg-12 col-xs-12">
+            <h2>Chart Reports</h2>
+            <ul class="breadcrumb">
+                <li><a asp-action="Index" asp-controller="Report">Home</a></li>
+                <li>@SchemeName</li>
+            </ul>
+            <div class="uline"></div>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Count Planned vs Actual</h4>
+                </div>
+                <div class="chart_tile">
+                    <div id="SchemeAmountPlannedVSActual_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Amount Planned vs Actual</h4>
+                </div>
+                <div class="chart_tile">
+                    <div id="SchemeCountPlannedVSActual_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Achievements</h4>
+                </div>
+                <div class="chart_tile">
+                    <div id="SchemeAchievements_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Count By Community</h4>
+                </div>
+                <div class="chart_tile">
+                    <div id="SchemeCountByCommunity_chart"></div>
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-secondary" id="loadmore_1" onclick="loadmore(1)"> Load more...</button>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 loadclass_1">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Amount By Community</h4>
+                </div>
+                <div class="chart_tile chart_tile_pie">
+                    <div id="SchemeAmountByCommunity_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 loadclass_1">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Count Planned vs Actual</h4>
+                </div>
+                <div class="chart_tile chart_tile_pie">
+                    <div id="PieSchemeCountPlannedVSActual_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 loadclass_1">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Count By Community</h4>
+                </div>
+                <div class="chart_tile chart_tile_pie">
+                    <div id="PieSchemeCountByCommunity_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 loadclass_1">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Count By District</h4>
+                </div>
+                <div class="chart_tile chart_tile_pie">
+                    <div id="PieSchemeCountByDistrict_chart"></div>
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-secondary" id="loadmore_2" onclick="loadmore(2)"> Load more...</button>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 loadclass_2">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Scheme Amount By District</h4>
+                </div>
+                <div class="chart_tile chart_tile_pie">
+                    <div id="PieSchemeAmountByDistrict_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 loadclass_2">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Educational Application Counts - Fees vs Loan requests</h4>
+                </div>
+                <div class="chart_tile chart_tile_pie">
+                    <div id="EduApplicationFeesVSLoanCounts_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 loadclass_2">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Educational Application Amounts - Fees vs Loan requests</h4>
+                </div>
+                <div class="chart_tile chart_tile_pie">
+                    <div id="EduApplicationFeesVSLoanAomunt_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12 loadclass_2">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Educational Scheme Loan Amount - Schedule vs Recovery</h4>
+                </div>
+                <div class="chart_tile chart_tile_pie">
+                    <div id="EduApplicationScheduleVSRecovery_chart"></div>
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-secondary" id="loadmore_3" onclick="loadmore(3)"> Load more...</button>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 loadclass_3">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Application Count by Scheme and Financial Year</h4>
+                </div>
+                <div class="chart_tile chart_dis">
+                    <div id="ApplicationCountBySchemeandFinYear_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 loadclass_3">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Application Amount by Scheme and Financial Year </h4>
+                </div>
+                <div class="chart_tile chart_dis">
+                    <div id="ApplicationAmountBySchemeandFinYear_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 loadclass_3">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Schemes Count  by District</h4>
+                </div>
+                <div class="chart_tile chart_dis">
+                    <div id="AllAchemeApplicationByDistrict_chart"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12 loadclass_3">
+            <div class="chart_tile_container">
+                <div class="card_header">
+                    <h4>Schemes Amount  by District</h4>
+                </div>
+                <div class="chart_tile chart_dis">
+                    <div id="AllAchemeApplicationAmountByDistrict_chart"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function loadmore(val) {
+        for (var i = 1; i <= val; i++) {
+            $(".loadclass_" + i).show();
+            $("#loadmore_" + i).hide();
+            if (i <= 2) {
+                var d = i + 1;
+                $("#loadmore_" + d).show();
+            }
+        }
+    }
+    $(document).ready(function () {
+
+        $("#loadmore_1").show();
+        $("#loadmore_2").hide();
+        $("#loadmore_3").hide();
+        for (var i = 1; i <= 3; i++) {
+            $(".loadclass_" + i).hide();
+        }
+        var colors = [
+            '#008FFB',
+            '#00E396',
+            '#FEB019',
+            '#FF4560',
+            '#775DD0',
+            '#546E7A',
+            '#26a69a',
+            '#D10CE8'
+        ]
+        var SchemeAmountPlannedVSActual = jQuery.parseJSON($("#SchemeAmountPlannedVSActual").val());
+        var SchemeCountPlannedVSActual = jQuery.parseJSON($("#SchemeCountPlannedVSActual").val());
+        var SchemeAchievements = jQuery.parseJSON($("#SchemeAchievements").val());
+
+        var SchemeAmountByCommunity = jQuery.parseJSON($("#SchemeAmountByCommunity").val());
+        var SchemeCountByCommunity = jQuery.parseJSON($("#SchemeCountByCommunity").val());
+        var PieSchemeCountByCommunity = jQuery.parseJSON($("#PieSchemeCountByCommunity").val());
+
+        var PieSchemeCountPlannedVSActual = jQuery.parseJSON($("#PieSchemeCountPlannedVSActual").val());
+        var PieSchemeCountByDistrict = jQuery.parseJSON($("#PieSchemeCountByDistrict").val());
+        var PieSchemeAmountByDistrict = jQuery.parseJSON($("#PieSchemeAmountByDistrict").val());
+
+        var ApplicationAmountBySchemeandFinYear = jQuery.parseJSON($("#ApplicationAmountBySchemeandFinYear").val());
+        var ApplicationCountBySchemeandFinYear = jQuery.parseJSON($("#ApplicationCountBySchemeandFinYear").val());
+
+        var AllAchemeApplicationAmountByDistrict = jQuery.parseJSON($("#AllAchemeApplicationAmountByDistrict").val());
+        var AllAchemeApplicationByDistrict = jQuery.parseJSON($("#AllAchemeApplicationByDistrict").val());
+
+        var EduApplicationFeesVSLoanAomunt = jQuery.parseJSON($("#EduApplicationFeesVSLoanAomunt").val());
+        var EduApplicationFeesVSLoanCounts = jQuery.parseJSON($("#EduApplicationFeesVSLoanCounts").val());
+        var EduApplicationScheduleVSRecovery = jQuery.parseJSON($("#EduApplicationScheduleVSRecovery").val());
+
+        var SchemeAmountPlannedVSActualoptions = {
+            series: SchemeAmountPlannedVSActual.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 350,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Planned_Amount_VS_Actual_Amount',
+                        },
+                        svg: {
+                            filename: 'Export_Planned_Amount_VS_Actual_Amount',
+                        },
+                        png: {
+                            filename: 'Export_Planned_Amount_VS_Actual_Amount',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded',
+                },
+            },
+            fill: {
+                type: 'gradient',
+            },
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '12px',
+
+                },
+            },
+            colors: colors, stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: SchemeAmountPlannedVSActual.categories,
+            },
+            yaxis: {
+                title: {
+                    text: 'Amount'
+                },
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            }
+        };
+        var SchemeCountPlannedVSActualoptions = {
+            series: SchemeCountPlannedVSActual.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 350,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export Planned Count VS Actual Count',
+                        },
+                        svg: {
+                            filename: 'Export Planned Count VS Actual Count',
+                        },
+                        png: {
+                            filename: 'Export Planned Count VS Actual Count',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded',
+                },
+            },
+            fill: {
+                type: 'gradient',
+            },
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '12px',
+
+                },
+            },
+            colors: colors, stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: SchemeCountPlannedVSActual.categories,
+            },
+            yaxis: {
+                title: {
+                    text: 'Count'
+                },
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            }
+        };
+        var SchemeAchievementsoptions = {
+            series: SchemeAchievements.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 350,                
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export Scheme Achievements',
+                        },
+                        svg: {
+                            filename: 'Export Scheme Achievements',
+                        },
+                        png: {
+                            filename: 'Export Scheme Achievements',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded',
+                },
+            },
+            fill: {
+                type: 'gradient',
+            },
+            dataLabels: {
+                enabled: true,
+                formatter: function (val) {
+                    return val + "%";
+                },
+                offsetY: -20,
+                style: {
+                    fontSize: '12px',
+
+                }
+            },
+            colors: colors, stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: SchemeAchievements.categories,
+            },
+            yaxis: {
+                title: {
+                    text: 'Achievements'
+                },
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val + "%";
+                    }
+                }
+            }
+        };
+        var SchemeAmountByCommunityoptions = {
+            series: SchemeAmountByCommunity.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 350,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export Scheme Amount By Community',
+                        },
+                        svg: {
+                            filename: 'Export Scheme Amount By Community',
+                        },
+                        png: {
+                            filename: 'Export Scheme Amount By Community',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded',
+                },
+            },
+            fill: {
+                type: 'gradient',
+            },
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '12px',
+
+                },
+            },
+            colors: colors,
+            stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: SchemeAmountByCommunity.categories,
+            },
+            yaxis: {
+                title: {
+                    text: 'Amount'
+                },
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            }
+        };
+        var SchemeCountByCommunityoptions = {
+            series: SchemeCountByCommunity.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 350,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export Scheme Count By Community',
+                        },
+                        svg: {
+                            filename: 'Export Scheme Count By Community',
+                        },
+                        png: {
+                            filename: 'Export Scheme Count By Community',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded',
+                },
+            },
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '12px',
+
+                },
+            },
+            colors: colors, stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: SchemeCountByCommunity.categories,
+            },
+            yaxis: {
+                title: {
+                    text: 'Count',
+                },
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            }
+        };
+        var PieSchemeCountByCommunityoptions = {
+            series: PieSchemeCountByCommunity.series,
+            chart: {
+                width: 500,
+                type: 'pie',
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export Scheme Count By Community',
+                        },
+                        svg: {
+                            filename: 'Export Scheme Count By Community',
+                        },
+                        png: {
+                            filename: 'Export Scheme Count By Community',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            colors: colors,
+            labels: PieSchemeCountByCommunity.labels,
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 600
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }]
+        };
+        var PieSchemeCountPlannedVSActualoptions = {
+            series: PieSchemeCountPlannedVSActual.series,
+            chart: {
+                width: 500,
+                type: 'pie',
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export Schemes Planned vs Actual',
+                            columnDelimiter: ',',
+                            headerCategory: 'Schemes Planned vs Actual',
+                            headerValue: 'Count',
+                            categoryFormatter(x) {
+                                return x
+                            },
+                            valueFormatter(y) {
+                                return y
+                            },
+                        },
+                        svg: {
+                            filename: 'Export Schemes Planned vs Actual',
+                        },
+                        png: {
+                            filename: 'Export Schemes Planned vs Actual',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            colors: colors,
+            labels: PieSchemeCountPlannedVSActual.labels,
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 600
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }]
+        };
+        var PieSchemeCountByDistrictoptions = {
+            series: PieSchemeCountByDistrict.series,
+            chart: {
+                width: 500,
+                type: 'pie',
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Scheme_Count_By_Districts',
+                            columnDelimiter: ',',
+                            headerCategory: 'Districts',
+                            headerValue: 'Count',
+                            categoryFormatter(x) {
+                                return x
+                            },
+                            valueFormatter(y) {
+                                return y
+                            },
+                        },
+                        svg: {
+                            filename: 'Export_Scheme_Count_By_Districts',
+                        },
+                        png: {
+                            filename: 'Export_Scheme-Count_By_Community',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            colors: colors,
+            labels: PieSchemeCountByDistrict.labels,
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 600
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }]
+        };
+        var PieSchemeAmountByDistrictoptions = {
+            series: PieSchemeAmountByDistrict.series,
+            chart: {
+                width: 500,
+                type: 'pie',
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Scheme_Amount_By_Districts',
+                            columnDelimiter: ',',
+                            headerCategory: 'Districts',
+                            headerValue: 'Count',
+                            categoryFormatter(x) {
+                                return x
+                            },
+                            valueFormatter(y) {
+                                return y
+                            },
+                        },
+                        svg: {
+                            filename: 'Export_Scheme_Amount_By_Districts',
+                        },
+                        png: {
+                            filename: 'Export_Scheme_Amount_By_Districts',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            colors: colors,
+            labels: PieSchemeAmountByDistrict.labels,
+            responsive: [{
+                breakpoint: 480,
+                options: {
+                    chart: {
+                        width: 600
+                    },
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }]
+        };
+
+        var SchemeAmountPlannedVSActualchart = new ApexCharts(document.querySelector("#SchemeCountPlannedVSActual_chart"), SchemeAmountPlannedVSActualoptions);
+        SchemeAmountPlannedVSActualchart.render();
+        var SchemeCountPlannedVSActualchart1 = new ApexCharts(document.querySelector("#SchemeAmountPlannedVSActual_chart"), SchemeCountPlannedVSActualoptions);
+        SchemeCountPlannedVSActualchart1.render();
+
+        var SchemeAchievementschart = new ApexCharts(document.querySelector("#SchemeAchievements_chart"), SchemeAchievementsoptions);
+        SchemeAchievementschart.render();
+        var SchemeAmountByCommunitychart1 = new ApexCharts(document.querySelector("#SchemeAmountByCommunity_chart"), SchemeAmountByCommunityoptions);
+        SchemeAmountByCommunitychart1.render();
+        var SchemeCountByCommunitychart1 = new ApexCharts(document.querySelector("#SchemeCountByCommunity_chart"), SchemeCountByCommunityoptions);
+        SchemeCountByCommunitychart1.render();
+        var PieSchemeCountByCommunitychart1 = new ApexCharts(document.querySelector("#PieSchemeCountByCommunity_chart"), PieSchemeCountByCommunityoptions);
+        PieSchemeCountByCommunitychart1.render();
+        var PieSchemeCountPlannedVSActualchart1 = new ApexCharts(document.querySelector("#PieSchemeCountPlannedVSActual_chart"), PieSchemeCountPlannedVSActualoptions);
+        PieSchemeCountPlannedVSActualchart1.render();
+
+        var PieSchemeCountByDistrictchart1 = new ApexCharts(document.querySelector("#PieSchemeCountByDistrict_chart"), PieSchemeCountByDistrictoptions);
+        PieSchemeCountByDistrictchart1.render();
+        var PieSchemeAmountByDistrictchart1 = new ApexCharts(document.querySelector("#PieSchemeAmountByDistrict_chart"), PieSchemeAmountByDistrictoptions);
+        PieSchemeAmountByDistrictchart1.render();
+
+
+        var ApplicationAmountBySchemeandFinYearoptions = {
+            series: ApplicationAmountBySchemeandFinYear.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 800,
+                stacked: true,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Amount_By_Scheme_and_Fin_Year',
+                        },
+                        svg: {
+                            filename: 'Export_Amount_By_Scheme_and_Fin_Year',
+                        },
+                        png: {
+                            filename: 'Export_Amount_By_Scheme_and_Fin_Year',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            colors: colors,
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    dataLabels: {
+                        total: {
+                            enabled: true,
+                            offsetX: 0,
+                            style: {
+                                fontSize: '13px',
+                                fontWeight: 900
+                            }
+                        }
+                    }
+                },
+            },
+            stroke: {
+                width: 1,
+                colors: ['#fff']
+            },
+            title: {
+                text: ''
+            },
+            xaxis: {
+                categories: ApplicationAmountBySchemeandFinYear.categories,
+                labels: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            },
+            yaxis: {
+                title: {
+                    text: undefined
+                },
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            },
+            fill: {
+                opacity: 1
+            },
+            legend: {
+                position: 'top',
+                horizontalAlign: 'left',
+                offsetX: 40
+            }
+        };
+        var ApplicationCountBySchemeandFinYearoptions = {
+            series: ApplicationCountBySchemeandFinYear.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 800,
+                stacked: true,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Count_By_Scheme_and_Fin_Year',
+                        },
+                        svg: {
+                            filename: 'Export_Count_By_Scheme_and_Fin_Year',
+                        },
+                        png: {
+                            filename: 'Export_Count_By_Scheme_and_Fin_Year',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            colors: colors,
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    dataLabels: {
+                        total: {
+                            enabled: true,
+                            offsetX: 0,
+                            style: {
+                                fontSize: '13px',
+                                fontWeight: 900
+                            }
+                        }
+                    }
+                },
+            },
+            stroke: {
+                width: 1,
+                colors: ['#fff']
+            },
+            title: {
+                text: ''
+            },
+            xaxis: {
+                categories: ApplicationCountBySchemeandFinYear.categories,
+                labels: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            },
+            yaxis: {
+                title: {
+                    text: undefined
+                },
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            },
+            fill: {
+                opacity: 1
+            },
+            legend: {
+                position: 'top',
+                horizontalAlign: 'left',
+                offsetX: 40
+            }
+        };
+
+        var ApplicationAmountBySchemeandFinYearoptionschart = new ApexCharts(document.querySelector("#ApplicationAmountBySchemeandFinYear_chart"), ApplicationAmountBySchemeandFinYearoptions);
+        ApplicationAmountBySchemeandFinYearoptionschart.render();
+        var ApplicationCountBySchemeandFinYearchart = new ApexCharts(document.querySelector("#ApplicationCountBySchemeandFinYear_chart"), ApplicationCountBySchemeandFinYearoptions);
+        ApplicationCountBySchemeandFinYearchart.render();
+
+
+        var AllAchemeApplicationAmountByDistrictoptions = {
+            series: AllAchemeApplicationAmountByDistrict.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 800,
+                stacked: true,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Scheme_Application_Amount_By_District',
+                        },
+                        svg: {
+                            filename: 'Export_Scheme_Application_Amount_By_District',
+                        },
+                        png: {
+                            filename: 'Export_Scheme_Application_Amount_By_District',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            colors: colors,
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    dataLabels: {
+                        total: {
+                            enabled: true,
+                            offsetX: 0,
+                            style: {
+                                fontSize: '13px',
+                                fontWeight: 900
+                            }
+                        }
+                    }
+                },
+            },
+            stroke: {
+                width: 1,
+                colors: ['#fff']
+            },
+            title: {
+                text: ''
+            },
+            xaxis: {
+                categories: AllAchemeApplicationAmountByDistrict.categories,
+                labels: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            },
+            yaxis: {
+                title: {
+                    text: undefined
+                },
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            },
+            fill: {
+                opacity: 1
+            },
+            legend: {
+                position: 'top',
+                horizontalAlign: 'left',
+                offsetX: 40
+            }
+        };
+        var AllAchemeApplicationByDistrictoptions = {
+            series: AllAchemeApplicationByDistrict.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 800,
+                stacked: true,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Scheme_Application_By_District',
+                        },
+                        svg: {
+                            filename: 'Export_Scheme_Application_By_District',
+                        },
+                        png: {
+                            filename: 'Export_Scheme_Application_By_District',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            colors: colors,
+            plotOptions: {
+                bar: {
+                    horizontal: true,
+                    dataLabels: {
+                        total: {
+                            enabled: true,
+                            offsetX: 0,
+                            style: {
+                                fontSize: '13px',
+                                fontWeight: 900
+                            }
+                        }
+                    }
+                },
+            },
+            stroke: {
+                width: 1,
+                colors: ['#fff']
+            },
+            title: {
+                text: ''
+            },
+            xaxis: {
+                categories: AllAchemeApplicationByDistrict.categories,
+                labels: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            },
+            yaxis: {
+                title: {
+                    text: undefined
+                },
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            },
+            fill: {
+                opacity: 1
+            },
+            legend: {
+                position: 'top',
+                horizontalAlign: 'left',
+                offsetX: 40
+            }
+        };
+
+        var AllAchemeApplicationAmountByDistrictchart = new ApexCharts(document.querySelector("#AllAchemeApplicationAmountByDistrict_chart"), AllAchemeApplicationAmountByDistrictoptions);
+        AllAchemeApplicationAmountByDistrictchart.render();
+        var AllAchemeApplicationByDistrictchart = new ApexCharts(document.querySelector("#AllAchemeApplicationByDistrict_chart"), AllAchemeApplicationByDistrictoptions);
+        AllAchemeApplicationByDistrictchart.render();
+
+
+        var EduApplicationFeesVSLoanAomuntoptions = {
+            series: EduApplicationFeesVSLoanAomunt.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 350,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Edu_Application_Fees_VS_LoanAomunt',
+                        },
+                        svg: {
+                            filename: 'Export_Edu_Application_Fees_VS_LoanAomunt',
+                        },
+                        png: {
+                            filename: 'Export_Edu_Application_Fees_VS_LoanAomunt',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded',
+                },
+            },
+            fill: {
+                type: 'gradient',
+            },
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '12px',
+
+                },
+            },
+            colors: colors, stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: EduApplicationFeesVSLoanAomunt.categories,
+            },
+            yaxis: {
+                title: {
+                    text: 'Amount'
+                },
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            }
+        };
+
+        var EduApplicationFeesVSLoanAomuntchart = new ApexCharts(document.querySelector("#EduApplicationFeesVSLoanAomunt_chart"), EduApplicationFeesVSLoanAomuntoptions);
+        EduApplicationFeesVSLoanAomuntchart.render();
+
+        var EduApplicationFeesVSLoanCountsoptions = {
+            series: EduApplicationFeesVSLoanCounts.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 350,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Edu_Application_Fees_VS_LoanCount',
+                        },
+                        svg: {
+                            filename: 'Export_Edu_Application_Fees_VS_LoanCount',
+                        },
+                        png: {
+                            filename: 'Export_Edu_Application_Fees_VS_LoanCount',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded',
+                },
+            },
+            fill: {
+                type: 'gradient',
+            },
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '12px',
+
+                },
+            },
+            colors: colors, stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: EduApplicationFeesVSLoanCounts.categories,
+            },
+            yaxis: {
+                title: {
+                    text: 'Amount'
+                },
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            }
+        };
+
+        var EduApplicationFeesVSLoanCountschart = new ApexCharts(document.querySelector("#EduApplicationFeesVSLoanCounts_chart"), EduApplicationFeesVSLoanCountsoptions);
+        EduApplicationFeesVSLoanCountschart.render();
+
+        var EduApplicationScheduleVSRecoveryoptions = {
+            series: EduApplicationScheduleVSRecovery.chartSeriesModel,
+            chart: {
+                type: 'bar',
+                height: 350,
+                toolbar: {
+                    show: true,
+                    offsetX: 0,
+                    offsetY: 0,
+                    tools: {
+                        download: true,
+                        selection: true,
+                        zoom: true,
+                        zoomin: true,
+                        zoomout: true,
+                        pan: true,
+                        reset: true | '<img src="/static/icons/reset.png" width="20">',
+                        customIcons: []
+                    },
+                    export: {
+                        csv: {
+                            filename: 'Export_Schedule_VS_Recovery',
+                        },
+                        svg: {
+                            filename: 'Export_Schedule_VS_Recovery',
+                        },
+                        png: {
+                            filename: 'Export_Schedule_VS_Recovery',
+                        },
+                    },
+                    autoSelected: 'zoom'
+                },
+            },
+            plotOptions: {
+                bar: {
+                    horizontal: false,
+                    columnWidth: '55%',
+                    endingShape: 'rounded',
+                },
+            },
+            fill: {
+                type: 'gradient',
+            },
+            dataLabels: {
+                enabled: true,
+                style: {
+                    fontSize: '12px',
+
+                },
+            },
+            colors: colors, stroke: {
+                show: true,
+                width: 2,
+                colors: ['transparent']
+            },
+            xaxis: {
+                categories: EduApplicationScheduleVSRecovery.categories,
+            },
+            yaxis: {
+                title: {
+                    text: 'Amount'
+                },
+            },
+            fill: {
+                opacity: 1
+            },
+            tooltip: {
+                y: {
+                    formatter: function (val) {
+                        return val
+                    }
+                }
+            }
+        };
+
+        var EduApplicationScheduleVSRecoverychart = new ApexCharts(document.querySelector("#EduApplicationScheduleVSRecovery_chart"), EduApplicationScheduleVSRecoveryoptions);
+        EduApplicationScheduleVSRecoverychart.render();
+    });
+</script>

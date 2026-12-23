@@ -1,0 +1,56 @@
+﻿@model Model.LoginModel
+
+@{
+    ViewData["Title"] = "Home Page";
+    Layout = "_LoginLayout";
+}
+
+
+<style>
+    .Login_error_style {
+        text-align: center;
+        color: red;
+        margin-bottom: 10px;
+    }
+</style>
+@*<div align="center"><h1>Disaster Damage Assessment Report</h1></div>*@
+<br />
+@if (!string.IsNullOrEmpty(Model.LoginError))
+{
+    <div class="Login_error_style">@Model.LoginError</div>
+}
+<div class="login-content">
+    <div align="center"><span class="ico-login"><i class="fa fa-user" aria-hidden="true"></i></span></div>
+    <h1>Business User Login</h1>
+
+    <form class="login-form" method="post" asp-controller="Login">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            @Html.LabelFor(m => m.UserName)
+            @Html.TextBoxFor(m => m.UserName, new { @class = "form-control"})
+            @Html.ValidationMessageFor(m => m.UserName,"", new { @class = "text-danger"})
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(m => m.Password)
+            @Html.PasswordFor(m => m.Password, new { @class = "form-control"})
+            @Html.ValidationMessageFor(m => m.Password,"", new { @class = "text-danger" })
+        </div>
+        <div class="form-group">
+            <div class="utility">
+                <p><a asp-action="ForgotPassword">Forgot Password?</a></p>
+            </div>
+        </div>
+        <div class="form-group btn-container">
+            <button type="submit" class="btn btn-sub btn-block">Submit</button>
+        </div>
+    </form>
+
+</div>
+
+<div style="text-align:center; margin-top: 18px;">
+    <a asp-controller="Home" asp-action="Index" class="btn-back-home">
+        <i class="fa fa-arrow-left" aria-hidden="true"></i> Back to Home
+    </a>
+    
+</div>

@@ -1,0 +1,43 @@
+﻿@model PaymentSuccessCallBackModel
+@{
+    Layout = null;
+
+    string? LoginType = HttpContextAccessor?.HttpContext?.Session.GetString("LoginType")?.ToString();
+    
+}
+
+<div style="text-align:center;background: #e9ebe6;height: 100%;width: 100%;">
+
+    @if (Model.Status == "success")
+    {
+        <img src="~/images/success_tick.png" />
+    }
+
+    <div style="text-align:center;">
+        <table class="table table-striped table-bordered">
+            <tbody>
+                <tr>
+                    <td>Tracking Id</td>
+                    <td>@Model.tracking_id</td>
+                </tr>
+                <tr>
+                    <td>Bank Reference Number</td>
+                    <td>@Model.bank_ref_no</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.Status == "success")
+    {
+        <h1>Payment Completed Successfully</h1>
+    }
+    else
+    {
+        <h1 style="color:red;">Payment Transaction Failed or Canceled</h1>
+    }
+
+    <br />
+    <a class="btn btn-success" asp-action="GoToPaymentPage" asp-controller="Payment" asp-route-Id="@Model.ApplicationId" asp-route-q2="@Model.StatusString">Go to Payment Page</a>
+</div>
+

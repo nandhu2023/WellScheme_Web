@@ -1,0 +1,231 @@
+﻿@{
+    AppGeneralSettings brand = GeneralConfigService.GetSettings();
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow">
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/theme/main.css?v=1.0" rel="stylesheet" />
+    <link href="~/css/theme/panel.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+
+    <!-- Font-icon css-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+          integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="~/lib/multiselect/style.css" rel="stylesheet" />
+    <link href="~/lib/fullscreenloader/css/jquery.loadingmodal.min.css" rel="stylesheet" />
+    <link href="~/lib/jquery-confirm/css/jquery-confirm.css" rel="stylesheet" />
+    <link href="~/lib/magnific-popup/magnific-popup.css" rel="stylesheet" />
+    <link href="~/css/banner_style.css" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.3/css/jquery.dataTables.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.3.5/css/buttons.dataTables.min.css" />
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
+    <partial name="_BrandingHead" model='new TAHDCO.Models.BrandingHeadOptions {
+        Title = "SC ST Scheme Eligibility Criteria – " + brand.ShortName,
+        Description = "Check the eligibility criteria for SC and ST schemes under " + brand.ShortName + ". Know the required documents, income limits, and application process to apply for Tamil Nadu government welfare schemes." }' />
+
+    <style>
+        .Box_Body_Section {
+            margin: 10px 10px 10px 10px;
+        }
+
+        .required:after {
+            content: " *";
+            color: #f00;
+        }
+
+        .AlignCenter {
+            text-align: center;
+        }
+
+        .AlignRight {
+            text-align: right;
+        }
+
+        .IncidentCount_Style {
+            /*padding:10px;*/
+            border-radius: 50%;
+            display: inline-block;
+            padding-left: 8px;
+            padding-right: 10px;
+            text-align: center;
+            color: #fff !important;
+            background-color: #f44336 !important;
+        }
+
+        .vs-sub-group-header {
+            background: var(--theme-primary, #063553);
+            color: #FFFFFF;
+            padding: 15px;
+            font-size: 16px;
+            margin: 10px 0px 20px 0px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .dropdown-menu {
+            padding: 10px !important;
+            width: fit-content !important;
+        }
+
+        .multiselect-container .multiselect-filter > input.multiselect-search {
+            padding-left: 2rem !important;
+        }
+
+        .multiselect-native-select > .btn-group {
+            width: 100% !important;
+        }
+
+            .multiselect-native-select > .btn-group > button {
+                text-align: left !important;
+            }
+
+            .multiselect-native-select > .btn-group > .multiselect-container {
+                width: 100% !important;
+            }
+
+                .multiselect-native-select > .btn-group > .multiselect-container > .multiselect-option {
+                    overflow: hidden;
+                }
+
+        .header_logo_single {
+            position: absolute !important;
+            top: 4px !important;
+            height: 62px !important;
+            left: 8px !important;
+        }
+
+        .header_name_with_logo {
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            color: var(--theme-primary, #063553);
+        }
+
+        .header_logo_single_sd {
+            position: relative !important;
+            top: -10px !important;
+            height: 62px !important;
+            left: -10px !important;
+        }
+
+        .header_name_with_logo_sd {
+            font-size: 35px;
+            font-weight: bold;
+            color: var(--theme-primary, #063553);
+        }
+
+    </style>
+</head>
+<body class="material-half-bg">
+    <div class="header" style="padding: 0px 0px; margin-bottom:5px;">
+
+        <div class="logo-div">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-12 col-md-2" style="display:flex; justify-content: center;">
+                        @if (!string.IsNullOrWhiteSpace(brand.HeaderLeftLogo))
+                        {
+                            <img src="@brand.HeaderLeftLogo" class="img-responsive" alt="">
+                        }
+                    </div>
+                    <div class="logo_txt col-sm-12 col-md-8">
+                        <div style="text-align: center;">
+                            <h1 class="i18n" data-en="@brand.ShortName" data-ta="@brand.ShortNameTamil">@brand.ShortName</h1>
+                            <p><strong class="i18n" data-en="@brand.OrganizationName" data-ta="@brand.OrganizationNameTamil">@brand.OrganizationName</strong></p>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-2" style="display:flex; justify-content: center;">
+                        @if (!string.IsNullOrWhiteSpace(brand.HeaderRightLogo))
+                        {
+                            <img src="@brand.HeaderRightLogo" class="img-responsive" alt="@brand.ShortName">
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="row">
+        <div class="col-md-12">
+
+            <div align="center" class="logo-mob">
+                <div class="img-thumbnail" style="padding-top: 13px;">
+                    @if (!string.IsNullOrWhiteSpace(brand.ApplicationLogo))
+                    {
+                        <img src="@brand.ApplicationLogo" class="header_logo_single_sd" alt="@brand.ShortName" />
+                    }
+                    <span class="header_name_with_logo_sd i18n" data-en="@brand.ShortName" data-ta="@brand.ShortNameTamil">@brand.ShortName</span>
+                </div>
+            </div>
+
+            <script src="~/js/site.js"></script>
+            <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+            <script src="~/lib/jquery/dist/jquery.min.js"></script>
+            <script src="~/lib/sweetalert2/sweetalert2.all.min.js" asp-append-version="true"></script>
+            <script src="~/js/ajax-error-details.js" asp-append-version="true"></script>
+
+            <script src="~/js/theme/popper.min.js"></script>
+            <script src="~/js/theme/main.js"></script>
+            <script src="~/js/theme/plugins/pace.min.js"></script>
+            <script src="~/js/theme/moment.min.js"></script>
+            <script src="~/lib/multiselect/script.js"></script>
+            <script src="~/js/theme/daterangepicker.js"></script>
+
+            <script src="~/lib/fullscreenloader/js/jquery.loadingmodal.min.js"></script>
+            <script src="~/js/loaderinitscript.js" asp-append-version="true"></script>
+
+            <script src="~/lib/locationimageupload/locationimageplugin.js"></script>
+            <link href="~/lib/locationimageupload/locationimageplugin.css" rel="stylesheet" />
+
+            <script src="~/lib/jquery-confirm/js/jquery-confirm.js"></script>
+            <script src="~/lib/notify/notify.js"></script>
+            <script src="~/lib/magnific-popup/jquery.magnific-popup.min.js"></script>
+            <script src="~/js/uploadedimagepopup_init.js"></script>
+            <script src="~/js/setbankinfo.js"></script>
+
+
+            <script src="~/multiselect/docs/js/bootstrap.bundle-4.5.2.min.js"></script>
+            <link href="~/multiselect/css/bootstrap-multiselect.min.css" rel="stylesheet" />
+            <script src="~/multiselect/js/bootstrap-multiselect.min.js"></script>
+
+            <script src="https://cdn.datatables.net/1.13.3/js/jquery.dataTables.min.js"></script>
+            <script src="https://cdn.datatables.net/buttons/2.3.5/js/dataTables.buttons.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+            <script src="https://cdn.datatables.net/buttons/2.3.5/js/buttons.html5.min.js"></script>
+            <script src="https://cdn.datatables.net/buttons/2.3.5/js/buttons.print.min.js"></script>
+
+            <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
+            <script src="~/i18n/dictionary.js" asp-append-version="true"></script>
+            <script src="~/js/i18n-global.js"></script>
+
+            <div class="Box_Body_Section">
+                @RenderBody()
+            </div>
+
+            <script src="~/js/commonvalidations.js"></script>
+
+            <div class="copyright">
+                <div class="">
+                    <div class="col-lg-12 col-xs-12">
+                        <partial name="_BrandFooter" view-data='new ViewDataDictionary(ViewData) { { "ShowDevelopedBy", true } }' />
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,63 @@
+﻿@model EligibilityCriteriaModel
+
+
+@{
+    Layout = null;
+}
+
+<div class="row">
+    @* <div class="col-md-4">
+    <div class="form-group">
+    @Html.LabelFor(m => m.DateofBirth,  new { @class = "required"})
+    @Html.TextBoxFor(m => m.DateofBirth,  new { @class = "form-control" , autocomplete ="off", @readonly= "readonly" , required = "required", title = "Date of Birth is requried" })
+    @Html.ValidationMessageFor(m => m.DateofBirth,"", new { @class = "text-danger" })
+    </div>
+    </div>
+    <div class="col-md-4">
+    <div class="form-group">
+    @Html.LabelFor(m => m.Age,  new { @class = "required"})
+    @Html.TextBoxFor(m => m.Age,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off", @readonly= "readonly" , required = "required", title = "Age is requried" })
+    @Html.ValidationMessageFor(m => m.Age,"", new { @class = "text-danger" })
+    </div>
+    </div>*@
+    @if (Model.SchemeCode == "SHG" || Model.SchemeCode == "PM-AJAY-GROUP")
+    {
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.LabelFor(m => m.NoOfMembersinSHG,  new { @class = "required"})
+                @Html.TextBoxFor(m => m.NoOfMembersinSHG,new { @class = "form-control vs_decimal_only_field"  , autocomplete ="off" , required = "required", title = "Please select No Of Members in SHG"})
+                @Html.ValidationMessageFor(m => m.NoOfMembersinSHG,"", new { @class = "text-danger" })
+            </div>
+        </div>
+    }
+</div>
+<script>
+    $(document).ready(function () {
+
+        var SchemeCode = '@Model.SchemeCode';
+        if (SchemeCode == "SHG" || SchemeCode == "PM-AJAY-GROUP") {
+            $("#schemeFieldsdiv").show();
+        } else {
+            $("#schemeFieldsdiv").hide();
+        }
+
+        //$('#DateofBirth').daterangepicker({
+        //    singleDatePicker: true,
+        //    showDropdowns: true,
+        //    locale: {
+        //        format: 'DD/MM/YYYY'
+        //    }
+        //});
+
+        //$('#DateofBirth').change(function () {
+        //    debugger;
+        //    var today = new Date();
+        //    var d = $('#DateofBirth').val().toString().split("/");
+        //    var selecteddate = new Date(d[2], d[1], d[0]);
+        //    var age = (today.getFullYear()) - (selecteddate.getFullYear());
+        //    $('#Age').val(age);
+        //});
+
+        //$('#DateofBirth').val("");
+    });
+</script>

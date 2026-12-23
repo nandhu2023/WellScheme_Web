@@ -1,0 +1,48 @@
+﻿.vs-profile-pic {
+    width: 200px;
+    max-height: 200px;
+    display: inline-block;
+}
+
+.vs-file-upload {
+    display: none;
+}
+
+.vs-circle {
+    border-radius: 5% !important;
+    overflow: hidden;
+    width: 200px;
+    height: 200px;
+    border: 2px solid rgb(77 71 71 / 20%);
+    /*position: absolute;*/
+    top: 72px;
+}
+
+.vs-profile-img {
+    max-width: 100%;
+    height: auto;
+}
+
+.vs-p-image {
+    /*position: absolute;*/
+    width: 200px;
+    top: 100px;
+    right: 0px;
+    color: #666666;
+    transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
+    text-align: center;
+}
+
+    .vs-p-image:hover {
+        transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
+    }
+
+.vs-upload-button {
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+    .vs-upload-button:hover {
+        transition: all .3s cubic-bezier(.175, .885, .32, 1.275);
+        color: #999;
+    }

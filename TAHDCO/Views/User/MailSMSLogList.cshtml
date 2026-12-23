@@ -1,0 +1,117 @@
+﻿@model List<log_Mail_SMS>
+@{
+    Layout = null;
+
+    List<log_Mail_SMS> MailLog = Model.Where(x => x.LogType == "MAIL").OrderByDescending(o => o.LoggedDate).ToList();
+    List<log_Mail_SMS> SMSLog = Model.Where(x => x.LogType == "SMS").OrderByDescending(o => o.LoggedDate).ToList();
+}
+
+@if (MailLog.Count > 0)
+{
+    int rno = 1;
+
+    <h2>E-Mail</h2>
+    <table class="table table-bordered table-hover table-striped">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Date</th>
+                <th>Role</th>
+                <th>Email Id</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Application Status</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (log_Mail_SMS item in MailLog)
+            {
+                string body_short = "";
+
+                if (!string.IsNullOrEmpty(item.MsgBody))
+                {
+                    body_short = item.MsgBody.Substring(0, Math.Min(item.MsgBody.Length, 50));
+                }
+
+                <tr>
+                    <td>@rno</td>
+                    <td>@item.LoggedDate</td>
+                    <td>@item.UserRole</td>
+                    <td>@item.Email</td>
+                    <td>@item.MsgSubject</td>
+                    <td title="@item.MsgBody" style="cursor:pointer;">@body_short .....</td>
+                    <td>@item.ApplicationFromStatus</td>
+                    <td>
+                        @if (item.Status == "SUCCESS")
+                        {
+                            <span style="color:green;font-weight:bold;">@item.Status</span>
+                        }
+                        else
+                        {
+                            <span style="color:red;font-weight:bold;">@item.Status</span>
+                        }
+                    </td>
+                </tr>
+
+                rno = rno + 1;
+            }
+        </tbody>
+    </table>
+}
+
+@if (SMSLog.Count > 0)
+{
+    int rno = 1;
+
+    <h2>SMS</h2>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Date</th>
+                <th>Role</th>
+                <th>Mobile</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Application Status</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (log_Mail_SMS item in SMSLog)
+            {
+                string body_short = "";
+
+                if (!string.IsNullOrEmpty(item.MsgBody))
+                {
+                    body_short = item.MsgBody.Substring(0, Math.Min(item.MsgBody.Length, 50));
+                }
+
+                <tr>
+                    <td>@rno</td>
+                    <td>@item.LoggedDate</td>
+                    <td>@item.UserRole</td>
+                    <td>@item.MobileNumber</td>
+                    <td>@item.MsgSubject</td>
+                    <td title="@item.MsgBody" style="cursor:pointer;">@body_short .....</td>
+                    <td>@item.ApplicationFromStatus</td>
+                    <td>
+                        @if (item.Status == "SUCCESS")
+                        {
+                            <span style="color:green;font-weight:bold;">@item.Status</span>
+                        }
+                        else
+                        {
+                            <span style="color:red;font-weight:bold;">@item.Status</span>
+                        }
+                    </td>
+                </tr>
+
+                rno = rno + 1;
+            }
+        </tbody>
+    </table>
+}
+
+

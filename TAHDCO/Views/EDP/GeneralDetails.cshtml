@@ -1,0 +1,997 @@
+﻿@model EDPModel
+
+@{
+    Layout = null;
+}
+<link href="~/css/profileimagestyle.css" rel="stylesheet" />
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header" data-i18n="applicantInformation">
+            Applicant Information
+        </h4>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.FirstName, new { @class = "required", data_i18n = "firstName" })
+                    @Html.TextBoxFor(m => m.Scheme_GeneralDetails.FirstName, new { @class = "form-control", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.FirstName, "", new { @class = "text-danger FirstNameerror error_message_box" })
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.LastName, new { @class = "required", data_i18n = "lastName" })
+                    @Html.TextBoxFor(m => m.Scheme_GeneralDetails.LastName, new { @class = "form-control", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.LastName, "", new { @class = "LastNameerror text-danger" })
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.FathersName, new { @class = "required", data_i18n = "fatherName" })
+                    @Html.TextBoxFor(m => m.Scheme_GeneralDetails.FathersName, new { @class = "form-control", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.FathersName, "", new { @class = "FathersNameerror text-danger" })
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.EmalId, new { @class = "", data_i18n = "emailAddress" })
+                    @Html.TextBoxFor(m => m.Scheme_GeneralDetails.EmalId, new { @class = "form-control", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.EmalId, "", new { @class = "Emailerror text-danger" })
+                </div>
+                @*<div class="form-group">
+                @Html.LabelFor(m => m.Scheme_GeneralDetails.Caste,  new { @class = "required"})
+                @Html.DropDownListFor(m => m.Scheme_GeneralDetails.Caste, Model.Scheme_GeneralDetails.CommunityList, new { @class = "form-select" , autocomplete ="off", @readonly="readonly" })
+                @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Caste,"", new { @class = "Casteerror text-danger" })
+                </div>*@
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.SubCaste, new { @class = "required", data_i18n = "caste" })
+                    @Html.DropDownListFor(m => m.Scheme_GeneralDetails.SubCaste, Model.Scheme_GeneralDetails.CasteList, new { @class = "form-select", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.SubCaste, "", new { @class = "Casteerror text-danger" })
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.DateofBirth, new { @class = "required", data_i18n = "dateOfBirth" })
+                    @* @Html.TextBoxFor(m => m.Scheme_GeneralDetails.DateofBirth,  new { @class = "form-control" , autocomplete ="off", @readonly= "readonly" , required = "required", title = "Date of Birth is requried" }) *@
+                    @Html.TextBox("DateofBirthDisplay", Model.Scheme_GeneralDetails.DateofBirth.ToString("dd/MM/yyyy"), new { @class = "form-control", autocomplete = "off", @readonly = "readonly", @disabled = "disabled", required = "required", title = "Date of Birth is requried" })
+                    @* @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.DateofBirth,"", new { @class = "text-danger" }) *@
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Age, new { @class = "required", data_i18n = "age" })
+                    @* @Html.TextBoxFor(m => m.Scheme_GeneralDetails.DateofBirth,  new { @class = "form-control" , autocomplete ="off", @readonly= "readonly" , required = "required", title = "Date of Birth is requried" }) *@
+                    @Html.TextBox("AgeDisplay", Model.Scheme_GeneralDetails.Age, new { @class = "form-control", autocomplete = "off", @readonly = "readonly", @disabled = "disabled", required = "required", title = "Age is requried" })
+                    @* @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.DateofBirth,"", new { @class = "text-danger" }) *@
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.Mobile, new { @class = "required", data_i18n = "mobile" })
+                    @Html.TextBox("MobileNumberDisplay", Model.Scheme_GeneralDetails.Mobile, new { @class = "form-control vs_mobile_number_field", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Mobile, "", new { @class = "Mobileerror text-danger" })
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.AlternateMobile, new { @class = "", data_i18n = "alternateMobileNumber" })
+                    @Html.TextBoxFor(m => m.Scheme_GeneralDetails.AlternateMobile, new { @class = "form-control vs_mobile_number_field", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.AlternateMobile, "", new { @class = "AlternateMobileerror text-danger" })
+                </div>
+                @if (Model.Scheme_GeneralDetails.MasterId > 0)
+                {
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.EducationalQualification, new { @class = "required", data_i18n = "educationalQualification" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.EducationalQualification, Model.Scheme_GeneralDetails.EducationalQualificationList, new { @class = "form-select", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.EducationalQualification, "", new { @class = "EducationalQualificationError text-danger" })
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Educations, new { @class = "required", data_i18n = "educationalCourses" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.Educations, Model.Scheme_GeneralDetails.EducationsList, new { @class = "form-select", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Educations, "", new { @class = "Educationserror text-danger" })
+                    </div>
+                }
+            </div>
+            <div class="col-md-6">
+                @if (Model.Scheme_GeneralDetails.MasterId > 0)
+                {
+                    <div style="display:flex; justify-content:center; margin: 48px;">
+                        <div>
+                            <input type="hidden" value="@Model.MasterDetails.Id" id="MasterIdForImageUpload">
+                            <input type="hidden" value="@Model.MasterDetails.ApplicantImage" id="ApplicantImageExist">
+                            <div class="vs-circle">
+                                @if (!string.IsNullOrEmpty(Model.MasterDetails.ApplicantImageFileString))
+                                {
+                                    <img class="vs-profile-pic vs-profile-img" src="@Model.MasterDetails.ApplicantImageFileString">
+                                }
+                                else
+                                {
+                                    <img class="vs-profile-pic vs-profile-img" src="https://t3.ftcdn.net/jpg/03/46/83/96/360_F_346839683_6nAPzbhpSkIpb8pmAwufkC7c5eD7wYws.jpg">
+                                }
+                            </div>
+                            @if (Model.MasterDetails.IsPrint == false)
+                            {
+                                <div class="vs-p-image">
+                                    <button type="button" class="btn btn-sm btn-success vs-upload-button" style="margin-top:10px;"><i class="fa fa-camera" style="color:white;"></i> <span data-i18n="upload">Upload</span></button>
+                                    <input class="vs-file-upload" type="file" accept="image/*" />
+                                    <p class="text-danger file-upload-error"></p>
+                                </div>
+                            }
+                            <p class="text-danger file-upload-missing"></p>
+                        </div>
+                    </div>
+                }
+                @if (Model.Scheme_GeneralDetails.MasterId == 0)
+                {
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.EducationalQualification, new { @class = "required", data_i18n = "educationalQualification" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.EducationalQualification, Model.Scheme_GeneralDetails.EducationalQualificationList, new { @class = "form-select", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.EducationalQualification, "", new { @class = "EducationalQualificationError text-danger" })
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Educations, new { @class = "required", data_i18n = "educationalCourses" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.Educations, Model.Scheme_GeneralDetails.EducationsList, new { @class = "form-select", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Educations, "", new { @class = "Educationserror text-danger" })
+                    </div>
+                }
+                @if (Model.MasterDetails.SchemeCode == "SHG" || Model.MasterDetails.SchemeCode == "PM-AJAY-GROUP")
+                {
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.IsMemberInSGH, new { @class = "required", data_i18n = "isMemberInSHG" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.IsMemberInSGH, Model.Scheme_GeneralDetails.IsSanitaryWorkerSchemeList, new { @class = "form-select", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.IsMemberInSGH, "", new { @class = "IsMemberInSGHError text-danger" })
+                    </div>
+                }
+                else
+                {
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.IsMemberInSGH, new { @class = "required", data_i18n = "isMemberInSHG" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.IsMemberInSGH, Model.Scheme_GeneralDetails.IsSanitaryWorkerSchemeList, new { @class = "form-select", @disabled = "disabled", @readonly = "readonly", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.IsMemberInSGH, "", new { @class = "IsMemberInSGHError text-danger" })
+                    </div>
+                }
+
+                <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.DifferentialAbilities, new { @class = "required", data_i18n = "differentlyAbled" })
+                    @Html.DropDownListFor(m => m.Scheme_GeneralDetails.DifferentialAbilities, Model.Scheme_GeneralDetails.DifferentialAbilityList, new { @class = "form-select", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.DifferentialAbilities, "", new { @class = "DifferentialAbilitiesError text-danger" })
+                </div>
+
+                @* <div class="form-group">
+                    @Html.LabelFor(m => m.Scheme_GeneralDetails.MakkaludanMudhalvar, new { @class = "" })
+                    @Html.TextBoxFor(m => m.Scheme_GeneralDetails.MakkaludanMudhalvar, new { @class = "form-control", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.MakkaludanMudhalvar, "", new { @class = "MakkaludanMudhalvarerror text-danger" })
+                </div> *@
+
+              @*   @if (Model.MasterDetails.SchemeCode == "CM-ARISE")
+                {
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Tncwwb, new { @class = "", data_i18n = "tncwwb" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Tncwwb, new { @class = "form-control", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Tncwwb, "", new { @class = "Tncwwberror text-danger" })
+                    </div>
+                } *@
+                @if (Model.MasterDetails.SchemeCode == "CM-ARISE")
+                {
+                    <div class="form-group">
+                        <label class="required" data-i18n="isCleanlinessWorker">Are you a cleanliness worker ?</label>
+                        <select class="form-select" id="IsCleanlinessWorker" autocomplete="off">
+                            <option value="NO">NO</option>
+                            <option value="YES">YES</option>
+                        </select>
+                        <span class="IsCleanlinessWorkererror text-danger"></span>
+                    </div>
+                    <div class="form-group Tncwwb_Container" style="display:none;">
+                        <label class="required" data-i18n="cleanlinessWorkerCardNo">Please enter your card number</label>
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Tncwwb, new { @class = "form-control", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Tncwwb, "", new { @class = "Tncwwberror text-danger" })
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.Scheme_GeneralDetails.MasterId > 0)
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            @if (Model.MasterDetails.SchemeCode == "NSES")
+            {
+                <h4 class="vs-sub-group-header" data-i18n="permanentAddress">
+                    Permanent address
+                </h4>
+            }
+            else
+            {
+                <h4 class="vs-sub-group-header" data-i18n="address">
+                    Address
+                </h4>
+            }
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Street1, new { @class = "required", data_i18n = "street1" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Street1, new { @class = "form-control", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Street1, "", new { @class = "text-danger error_message_box Scheme_GeneralDetailsStreet1_error" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Street2, new { @class = "required", data_i18n = "street2" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Street2, new { @class = "form-control", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Street2, "", new { @class = "text-danger error_message_box Scheme_GeneralDetailsStreet2_error" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.DistrictId, new { @class = "required", data_i18n = "district" })
+                        <select class="form-select Scheme_GeneralDetailsDistrictId_Disable" autocomplete="off">
+                            @if (Model?.Scheme_GeneralDetails?.DistrictList != null)
+                            {
+                                foreach (SelectListItem item in Model.Scheme_GeneralDetails.DistrictList)
+                                {
+                                    if (item.Value.Trim() == Model.Scheme_GeneralDetails.DistrictId.ToString().Trim())
+                                    {
+                                        <option value="@item.Value" selected>@item.Text</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.Value">@item.Text</option>
+                                    }
+                                }
+                            }
+                        </select>
+                        @* @Html.DropDownListFor(m => m.Scheme_GeneralDetails.DistrictId, Model.Scheme_GeneralDetails.DistrictList, new { @class = "form-select" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.DistrictId,"", new { @class = "text-danger error_message_box Scheme_GeneralDetailsDistrictId_error"})*@
+                    </div>
+                </div>
+                <div class="col-md-6 TalukId_Container">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.TalukId, new { @class = "required", data_i18n = "taluk" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.TalukId, Model.Scheme_GeneralDetails.TalukList, new { @class = "form-select", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.TalukId, "", new { @class = "text-danger error_message_box Scheme_GeneralDetailsTalukId_error" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Village, new { @class = "required", data_i18n = "village" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Village, new { @class = "form-control", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Village, "", new { @class = "text-danger error_message_box Scheme_GeneralDetailsVillage_error" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Pincode, new { @class = "required", data_i18n = "pincode" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Pincode, new { @class = "form-control  vs_pincode_number_field", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Pincode, "", new { @class = "text-danger error_message_box Scheme_GeneralDetailsPincode_error" })
+                    </div>
+                </div>
+
+                @*------------------------Administrative Location--------------------------------*@
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.LocalBody, new { @class = "required", data_i18n = "localBody" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.LocalBody, Model.Scheme_GeneralDetails.LocalBodyList, new { @class = "form-select", autocomplete = "off" })
+
+                        <span class="LocalBodyError text-danger"></span>
+                    </div>
+                </div>
+
+                @* <div class="col-md-6" id="LocationIdshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.LocationId, new { @class = "required", data_i18n = "location" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.LocationId, Model.Scheme_GeneralDetails.LocationList, new { @class = "form-select", autocomplete = "off" })
+                        <span class="LocationIdError text-danger"></span>
+                    </div>
+                </div> *@
+                <div class="col-md-6" id="LocationIdshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.LocationId, "Name of the Local body", new { @class = "required", data_i18n = "locationName" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.LocationId, Model.Scheme_GeneralDetails.LocationList, new { @class = "form-select", autocomplete = "off" })
+                        <span class="LocationIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="blockshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.BlockId, new { @class = "required", data_i18n = "block" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.BlockId, Model.Scheme_GeneralDetails.BlockList, new { @class = "form-select", autocomplete = "off" })
+
+                        <span class="BlockIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="villageshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.VillagePanchayatId, new { @class = "required", data_i18n = "villagePanchayat" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.VillagePanchayatId, Model.Scheme_GeneralDetails.VillagePanchayatList, new { @class = "form-select", autocomplete = "off" })
+
+                        <span class="VillagePanchayatIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="municipalityshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.MunicipalityId, new { @class = "required", data_i18n = "municipality" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.MunicipalityId, Model.Scheme_GeneralDetails.MunicipalityList, new { @class = "form-select", autocomplete = "off" })
+
+                        <span class="MunicipalityIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="corporationshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.CorporationId, new { @class = "required", data_i18n = "corporation" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.CorporationId, Model.Scheme_GeneralDetails.CorporationList, new { @class = "form-select", autocomplete = "off" })
+
+                        <span class="CorporationIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="townpanchayatshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.TownPanchayatId, new { @class = "required", data_i18n = "townPanchayat" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.TownPanchayatId, Model.Scheme_GeneralDetails.TownPanchayatList, new { @class = "form-select", autocomplete = "off" })
+
+                        <span class="TownPanchayatIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.WardId, new { @class = "", data_i18n = "ward" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.WardId, new { @class = "form-control vs_number_only_field", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.WardId, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.AssemblyConstitutionId, new { @class = "required", data_i18n = "assemblyConstitution" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.AssemblyConstitutionId, Model.Scheme_GeneralDetails.AssemblyConstitutionList, new { @class = "form-select", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.AssemblyConstitutionId, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.ParliamentaryConstitutionId, new { @class = "required", data_i18n = "parliamentaryConstitution" })
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.ParliamentaryConstitutionId, Model.Scheme_GeneralDetails.ParliamentaryConstitutionList, new { @class = "form-select", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.ParliamentaryConstitutionId, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+
+                @*------------------------Administrative Location--------------------------------*@
+
+
+            </div>
+        </div>
+    </div>
+
+    @if (Model.MasterDetails.SchemeCode == "NSES")
+    {
+
+        <div class="col-lg-12 col-xs-12">
+            <div class="form-cont-sdw form-cont-sdw-common-fields">
+                <h4 class="vs-sub-group-header" data-i18n="presentAddress">
+                    Present Address
+                </h4>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.CheckBoxFor(m => m.Scheme_GeneralDetails.SameAsPermenentAddress, new { autocomplete = "off" }) &nbsp;&nbsp; <span data-i18n="copyPermanentAddress">Copy Permanent Address</span>
+                        </div>
+                        <br>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Street1, new { @class = "required", data_i18n = "street1" })
+                            @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Present_Street1, new { @class = "form-control", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Present_Street1, "", new { @class = "text-danger error_message_box" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Street2, new { @class = "required", data_i18n = "street2" })
+                            @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Present_Street2, new { @class = "form-control", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Present_Street2, "", new { @class = "text-danger error_message_box" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Village, new { @class = "required", data_i18n = "village" })
+                            @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Present_Village, new { @class = "form-control", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Present_Village, "", new { @class = "text-danger error_message_box" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_DistrictId, new { @class = "required", data_i18n = "district" })
+                            @Html.DropDownListFor(m => m.Scheme_GeneralDetails.Present_DistrictId, Model.Scheme_GeneralDetails.DistrictList, new { @class = "form-select", autocomplete = "off", @readonly = "readonly" })
+                            @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Present_DistrictId, "", new { @class = "text-danger error_message_box" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_TalukId, new { @class = "required", data_i18n = "taluk" })
+                            @Html.DropDownListFor(m => m.Scheme_GeneralDetails.Present_TalukId, Model.Scheme_GeneralDetails.Present_TalukList, new { @class = "form-select", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Present_TalukId, "", new { @class = "text-danger error_message_box" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Scheme_GeneralDetails.Present_Pincode, new { @class = "required", data_i18n = "pincode" })
+                            @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Present_Pincode, new { @class = "form-control  vs_pincode_number_field", autocomplete = "off" })
+                            @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Present_Pincode, "", new { @class = "text-danger error_message_box" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @*<div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header">
+                Administrative Location
+            </h4>
+            <div class="row">
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.LocationId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.LocationId, Model.Scheme_GeneralDetails.LocationList, new { @class = "form-select" , autocomplete ="off"})
+
+                        <span class="LocationIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="blockshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.BlockId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.BlockId, Model.Scheme_GeneralDetails.BlockList, new { @class = "form-select" , autocomplete ="off"})
+
+                        <span class="BlockIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="villageshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.VillagePanchayatId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.VillagePanchayatId, Model.Scheme_GeneralDetails.VillagePanchayatList, new { @class = "form-select" , autocomplete ="off"})
+
+                        <span class="VillagePanchayatIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="municipalityshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.MunicipalityId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.MunicipalityId, Model.Scheme_GeneralDetails.MunicipalityList, new { @class = "form-select" , autocomplete ="off"})
+
+                        <span class="MunicipalityIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6" id="townpanchayatshow">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.TownPanchayatId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.TownPanchayatId, Model.Scheme_GeneralDetails.TownPanchayatList, new { @class = "form-select" , autocomplete ="off"})
+
+                        <span class="TownPanchayatIdError text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.WardId,  new { @class = ""})
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.WardId,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.WardId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.AssemblyConstitutionId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.Scheme_GeneralDetails.AssemblyConstitutionId, Model.Scheme_GeneralDetails.AssemblyConstitutionList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.AssemblyConstitutionId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>*@
+
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="familyIncome">
+                Family Income
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.Occupation, new { @class = "required", data_i18n = "occupation" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.Occupation, new { @class = "form-control", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.Occupation, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @* @Html.LabelFor(m => m.Scheme_GeneralDetails.AnnualIncome,  new { @class = "required"}) <span style="color:#06568e;">(Income must be less the 3,00,000 and should not exceed more that that)</span> *@
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.AnnualIncome, new { @class = "required", data_i18n = "annualIncome" }) <span style="color:#06568e;" data-i18n="annualIncomeNote">(Family Income must be less than 3,00,000 lakh)</span>
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.AnnualIncome, new { @class = "form-control  vs_decimal_only_field", @maxlength = 8, autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.AnnualIncome, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="idCardNumbers">
+                Document numbers
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.AadharNumber, new { @class = "required", data_i18n = "aadharNumber" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.AadharNumber, new { @class = "form-control  vs_aadhaar_number_field", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.AadharNumber, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.FamilyCardNumber, new { @class = "required", data_i18n = "familyCardNumber" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.FamilyCardNumber, new { @class = "form-control vs_aplpha_numericfieldonly_12", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.FamilyCardNumber, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.VoterId, new { @class = "", data_i18n = "voterId" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.VoterId, new { @class = "form-control", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.VoterId, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.PANNumber, new { @class = "", data_i18n = "panNumber" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.PANNumber, new { @class = "form-control vs_aplpha_numericfieldonly_123", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.PANNumber, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_GeneralDetails.EBNo, new { @class = "", data_i18n = "ebNo" })
+                        @Html.TextBoxFor(m => m.Scheme_GeneralDetails.EBNo, new { @class = "form-control", autocomplete = "off" })
+                        @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.EBNo, "", new { @class = "text-danger error_message_box" })
+                    </div>
+                </div>
+
+                @* @if (Model.MasterDetails.SchemeCode == "NSES")
+            {
+            <div class="col-md-6">
+            <div class="form-group">
+            @Html.LabelFor(m => m.Scheme_GeneralDetails.PANNumber,  new { @class = "required"})
+            @Html.TextBoxFor(m => m.Scheme_GeneralDetails.PANNumber,  new { @class = "form-control vs_aplpha_numericfieldonly_123" , autocomplete ="off"})
+            @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.PANNumber,"", new { @class = "text-danger error_message_box"})
+            </div>
+            </div>
+            }
+            else
+            {
+            <div class="col-md-6">
+            <div class="form-group">
+            @Html.LabelFor(m => m.Scheme_GeneralDetails.EBNo,  new { @class = ""})
+            @Html.TextBoxFor(m => m.Scheme_GeneralDetails.EBNo,  new { @class = "form-control" , autocomplete ="off"})
+            @Html.ValidationMessageFor(m => m.Scheme_GeneralDetails.EBNo,"", new { @class = "text-danger error_message_box"})
+            </div>
+            </div>
+            } *@
+            </div>
+        </div>
+    </div>
+
+}
+
+<script>
+    $(document).ready(function () {
+
+
+        // $("#MobileNumberDisplay,.Scheme_GeneralDetailsDistrictId_Disable").prop("disabled", true);
+        $("#MobileNumberDisplay,.Scheme_GeneralDetailsDistrictId_Disable").prop("disabled", true);
+
+        // ===== Cleanliness Worker (Tncwwb) toggle =====
+        function ToggleCleanlinessWorker() {
+            if ($("#IsCleanlinessWorker").val() == "YES") {
+                $(".Tncwwb_Container").show();
+            } else {
+                $(".Tncwwb_Container").hide();
+                $("#Scheme_GeneralDetails_Tncwwb").val("");
+                $(".Tncwwberror").html("");
+            }
+        }
+
+        if ($("#IsCleanlinessWorker").length > 0) {
+            // edit mode: card number already irundha YES set pannu
+            if ($("#Scheme_GeneralDetails_Tncwwb").val() != null && $.trim($("#Scheme_GeneralDetails_Tncwwb").val()) != "") {
+                $("#IsCleanlinessWorker").val("YES");
+            }
+            ToggleCleanlinessWorker();
+
+            $("#IsCleanlinessWorker").change(function () {
+                ToggleCleanlinessWorker();
+            });
+
+            // YES select panna card number mandatory
+            $("#Scheme_GeneralDetails_Tncwwb").on("change keyup", function () {
+                if ($.trim($(this).val()) != "") {
+                    $(".Tncwwberror").html("");
+                }
+            });
+        }
+
+        // Global validation helper - saveform / onbegin la call pannalam
+        window.ValidateCleanlinessWorker = function () {
+            if ($("#IsCleanlinessWorker").length === 0) {
+                return true;
+            }
+            if ($("#IsCleanlinessWorker").val() == "YES" && $.trim($("#Scheme_GeneralDetails_Tncwwb").val()) == "") {
+                $(".Tncwwberror").html("Please enter your card number");
+                $("#Scheme_GeneralDetails_Tncwwb").focus();
+                return false;
+            }
+            return true;
+        };
+        // ===== End Cleanliness Worker =====
+
+        var readURL = function (input) {
+            if (input.files && input.files[0]) {
+                var fileUploadq = $(".vs-file-upload").get(0);
+                var totalSize = 0;
+                var fileqs = fileUploadq.files;
+                for (var i = 0; i < fileqs.length; i++) {
+                    totalSize = totalSize + fileqs[i].size;
+                }
+
+                if (totalSize > 2000000) {
+                    $(".file-upload-error").html("Maximum size: 2MB.");
+                    return;
+                }
+
+                var reader = new FileReader();
+
+                reader.onload = function (e) {
+                    $('.vs-profile-pic').attr('src', e.target.result);
+                }
+
+                reader.readAsDataURL(input.files[0]);
+
+                // Image Upload
+                var fileData = new FormData();
+                fileData.append("MasterId", $("#MasterIdForImageUpload").val());
+                fileData.append("ApplicantImageExist", $("#ApplicantImageExist").val());
+
+                var fileUpload = $(".vs-file-upload").get(0);
+                var files = fileUpload.files;
+                for (var i = 0; i < files.length; i++) {
+                    fileData.append("ImageFile", files[i]);
+                }
+
+
+                $(".file-upload-error").html("");
+
+                ShowLoader();
+                $.ajax({
+                    url: '@Url.Action("SaveProfileImage", "EDP")',
+                    type: "POST",
+                    contentType: false,
+                    processData: false,
+                    data: fileData,
+                    success: function (result) {
+
+                        HideLoader();
+
+                        $("#ApplicantImageExist").val(result.savedName);
+                        $.notify("File Uploaded Successfully", "success");
+                        
+                        $(".file-upload-missing").html("");
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            }
+        }
+
+
+        $(".vs-file-upload").on('change', function () {
+            readURL(this);
+        });
+
+        $(".vs-upload-button").on('click', function () {
+            $(".vs-file-upload").click();
+        });
+
+
+        // ------------------------Copy Address Script------------------------
+
+        var schemeCode_n = '@Model?.MasterDetails.SchemeCode';
+
+        if (schemeCode_n == "NSES") {
+            $("#Scheme_GeneralDetails_Street1").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_Street1").val($("#Scheme_GeneralDetails_Street1").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_Street2").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_Street2").val($("#Scheme_GeneralDetails_Street2").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_Village").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_Village").val($("#Scheme_GeneralDetails_Village").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_DistrictId").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_DistrictId").val($("#Scheme_GeneralDetails_DistrictId").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_TalukId").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_TalukId").val($("#Scheme_GeneralDetails_TalukId").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_Pincode").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_Pincode").val($("#Scheme_GeneralDetails_Pincode").val());
+                }
+            });
+
+
+            // Reverse
+
+            $("#Scheme_GeneralDetails_Present_Street1").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_Street1").val($("#Scheme_GeneralDetails_Street1").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_Present_Street2").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_Street2").val($("#Scheme_GeneralDetails_Street2").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_Present_Village").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_Village").val($("#Scheme_GeneralDetails_Village").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_Present_DistrictId").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_DistrictId").val($("#Scheme_GeneralDetails_DistrictId").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_Present_TalukId").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_TalukId").val($("#Scheme_GeneralDetails_TalukId").val());
+                }
+            });
+            $("#Scheme_GeneralDetails_Present_Pincode").change(function () {
+                if ($("#Scheme_GeneralDetails_SameAsPermenentAddress").prop('checked') == true) {
+                    $("#Scheme_GeneralDetails_Present_Pincode").val($("#Scheme_GeneralDetails_Pincode").val());
+                }
+            });
+
+            $("#Scheme_GeneralDetails_SameAsPermenentAddress").change(function (event) {
+
+
+
+                if ($(this).prop('checked') == true) {
+
+                    var valid_af = true;
+
+                    var Scheme_GeneralDetails_Street1 = $("#Scheme_GeneralDetails_Street1");
+                    if (Scheme_GeneralDetails_Street1.val() == null || Scheme_GeneralDetails_Street1.val() == "") {
+                        valid_af = false;
+                        Scheme_GeneralDetails_Street1.focus();
+                        $(".Scheme_GeneralDetailsStreet1_error").html("Please enter value");
+                        Scheme_GeneralDetails_Street1.change(function () {
+                            $(".Scheme_GeneralDetailsStreet1_error").html("");
+                        });
+                    }
+                    var Scheme_GeneralDetails_Street2 = $("#Scheme_GeneralDetails_Street2");
+                    if (Scheme_GeneralDetails_Street2.val() == null || Scheme_GeneralDetails_Street2.val() == "") {
+                        valid_af = false;
+                        Scheme_GeneralDetails_Street2.focus();
+                        $(".Scheme_GeneralDetailsStreet2_error").html("Please enter value");
+                        Scheme_GeneralDetails_Street2.change(function () {
+                            $(".Scheme_GeneralDetailsStreet2_error").html("");
+                        });
+                    }
+                    var Scheme_GeneralDetails_Village = $("#Scheme_GeneralDetails_Village");
+                    if (Scheme_GeneralDetails_Village.val() == null || Scheme_GeneralDetails_Village.val() == "") {
+                        valid_af = false;
+                        Scheme_GeneralDetails_Village.focus();
+                        $(".Scheme_GeneralDetailsVillage_error").html("Please enter value");
+                        Scheme_GeneralDetails_Village.change(function () {
+                            $(".Scheme_GeneralDetailsVillage_error").html("");
+                        });
+                    }
+                    var Scheme_GeneralDetails_DistrictId = $("#Scheme_GeneralDetails_DistrictId");
+                    if (Scheme_GeneralDetails_DistrictId.val() == null || Scheme_GeneralDetails_DistrictId.val() == "") {
+                        valid_af = false;
+                        Scheme_GeneralDetails_DistrictId.focus();
+                        $(".Scheme_GeneralDetailsDistrictId_error").html("Please select value");
+                        Scheme_GeneralDetails_DistrictId.change(function () {
+                            $(".Scheme_GeneralDetailsDistrictId_error").html("");
+                        });
+                    }
+                    var Scheme_GeneralDetails_TalukId = $("#Scheme_GeneralDetails_TalukId");
+                    if (Scheme_GeneralDetails_TalukId.val() == null || Scheme_GeneralDetails_TalukId.val() == "") {
+                        valid_af = false;
+                        Scheme_GeneralDetails_TalukId.focus();
+                        $(".Scheme_GeneralDetailsTalukId_error").html("Please select value");
+                        Scheme_GeneralDetails_TalukId.change(function () {
+                            $(".Scheme_GeneralDetailsTalukId_error").html("");
+                        });
+                    }
+                    var Scheme_GeneralDetails_Pincode = $("#Scheme_GeneralDetails_Pincode");
+                    if (Scheme_GeneralDetails_Pincode.val() == null || Scheme_GeneralDetails_Pincode.val() == "") {
+                        valid_af = false;
+                        Scheme_GeneralDetails_Pincode.focus();
+                        $(".Scheme_GeneralDetailsPincode_error").html("Please enter value");
+                        Scheme_GeneralDetails_Pincode.change(function () {
+                            $(".Scheme_GeneralDetailsPincode_error").html("");
+                        });
+                    }
+
+                    $("#Scheme_GeneralDetails_Present_TalukId").html($("#Scheme_GeneralDetails_TalukId").html());
+
+                    $("#Scheme_GeneralDetails_Present_Street1").val($("#Scheme_GeneralDetails_Street1").val());
+                    $("#Scheme_GeneralDetails_Present_Street2").val($("#Scheme_GeneralDetails_Street2").val());
+                    $("#Scheme_GeneralDetails_Present_Village").val($("#Scheme_GeneralDetails_Village").val());
+                    $("#Scheme_GeneralDetails_Present_DistrictId").val($("#Scheme_GeneralDetails_DistrictId").val());
+                    $("#Scheme_GeneralDetails_Present_TalukId").val($("#Scheme_GeneralDetails_TalukId").val());
+                    $("#Scheme_GeneralDetails_Present_Pincode").val($("#Scheme_GeneralDetails_Pincode").val());
+
+                } else {
+                    $("#Scheme_GeneralDetails_Present_Street1").val("");
+                    $("#Scheme_GeneralDetails_Present_Street2").val("");
+                    $("#Scheme_GeneralDetails_Present_Village").val("");
+                    $("#Scheme_GeneralDetails_Present_DistrictId").val("");
+                    $("#Scheme_GeneralDetails_Present_TalukId").val("");
+                    $("#Scheme_GeneralDetails_Present_Pincode").val("");
+
+                    $(".Scheme_GeneralDetailsStreet1_error").html("");
+                    $(".Scheme_GeneralDetailsStreet2_error").html("");
+                    $(".Scheme_GeneralDetailsVillage_error").html("");
+                    $(".Scheme_GeneralDetailsDistrictId_error").html("");
+                    $(".Scheme_GeneralDetailsTalukId_error").html("");
+                    $(".Scheme_GeneralDetailsPincode_error").html("");
+                }
+
+
+            });
+        }
+        else if (schemeCode_n == "SEPY-C") {
+
+        }
+
+        // ------------------------Copy Address Script------------------------
+
+
+        getlocalbidyList();
+
+        $("#Scheme_GeneralDetails_LocalBody").change(function () {
+            $("#Scheme_GeneralDetails_LocationId").val("");
+            $("#Scheme_GeneralDetails_MunicipalityId").val("");
+            $("#Scheme_GeneralDetails_BlockId").val("");
+            $("#Scheme_GeneralDetails_VillagePanchayatId").val("");
+            $("#Scheme_GeneralDetails_CorporationId").val("");
+            $("#Scheme_GeneralDetails_TownPanchayatId").val("");
+
+            SetLocalBody();
+        });
+
+    });
+
+    function SetLocalBody() {
+
+        var optionString = "";
+        if ($("#Scheme_GeneralDetails_LocalBody").val() == "RURAL") {
+            $("#LocationIdshow").hide();
+            optionString += '<option value="BLOCK">BLOCK</option>';
+            $("#Scheme_GeneralDetails_LocationId").html(optionString);
+            $("#Scheme_GeneralDetails_LocationId").val("BLOCK");
+        } else if ($("#Scheme_GeneralDetails_LocalBody").val() == "URBAN") {
+            $("#LocationIdshow").show();
+            setLocationFieldOption(true);
+        } else {
+            $("#Scheme_GeneralDetails_LocationId").val("");
+            $("#LocationIdshow").hide();
+            $("#townpanchayatshow").hide();
+            $("#corporationshow").hide();
+            $("#municipalityshow").hide();
+            $("#villageshow").hide();
+            $("#blockshow").hide();
+        }
+
+        setvisibility();
+    }
+
+    function getlocalbidyList() {
+
+        if ($(".Scheme_GeneralDetailsDistrictId_Disable").val() != "") {
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '@Url.Action("GetLocalBodyList", "EDP")',
+                data: { districtId: $(".Scheme_GeneralDetailsDistrictId_Disable").val() },
+                async: false,
+                traditional: true,
+                success: function (data) {
+                    var vald = $("#Scheme_GeneralDetails_LocalBody").val();
+                    $("#Scheme_GeneralDetails_LocalBody").html("");
+
+                    var optionString = "";
+                    var arrayLength = data.length;
+                    for (var i = 0; i < arrayLength; i++) {
+                        if (data[i].selected == true) {
+                            optionString += '<option selected="selected" value="' + data[i].value + '">' + data[i].text + '</option>';
+                        } else {
+                            optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                        }
+                    }
+                    $("#Scheme_GeneralDetails_LocalBody").html(optionString);
+                    $("#Scheme_GeneralDetails_LocalBody").val(vald);
+
+                    SetLocalBody();
+
+                }
+            });
+        }
+    }
+
+    function setLocationFieldOption(calledonChange = false) {
+
+        if ($(".Scheme_GeneralDetailsDistrictId_Disable").val() != "") {
+            $.ajax({
+                type: 'GET',
+                cache: false,
+                url: '@Url.Action("GetDistrictInfo", "EDP")',
+                data: { districtId: $(".Scheme_GeneralDetailsDistrictId_Disable").val() },
+                async: false,
+                traditional: true,
+                success: function (data) {
+
+                    var optionString = "<option value=\"\">Select</option>";
+                    var setSelected = false;
+                    var count = 0;
+                    if (Number(data.isCorporationAvailable) > 0) {
+                        var selectedString = !setSelected ? 'selected="selected"' : '';
+                        optionString += '<option ' + selectedString + ' value="CORPORATION">Corporation</option>';
+                        setSelected = true;
+                        count++;
+                    }
+                    if (Number(data.isMunicipalityAvailable) > 0) {
+                        var selectedString = !setSelected ? 'selected="selected"' : '';
+                        optionString += '<option ' + selectedString + ' value="MUNICIPALITY">Municipality</option>';
+                        setSelected = true;
+                        count++;
+                    }
+                    if (Number(data.isTownPanchayatAvailable) > 0) {
+                        var selectedString = !setSelected ? 'selected="selected"' : '';
+                        optionString += '<option ' + selectedString + ' value="TOWN_PANCHAYAT">Town Panchayat</option>';
+                        setSelected = true;
+                        count++;
+                    }
+
+                    if (count == 1) {
+                        optionString = optionString.replace("<option value=\"\">Select</option>", "");
+                    }
+
+                    var Scheme_GeneralDetails_LocationId = $("#Scheme_GeneralDetails_LocationId").val();
+
+                    if (Scheme_GeneralDetails_LocationId == "" || Scheme_GeneralDetails_LocationId == null || Scheme_GeneralDetails_LocationId == undefined) {
+                        $("#Scheme_GeneralDetails_LocationId").html(optionString);
+                        $("#Scheme_GeneralDetails_LocationId").val($("#Scheme_GeneralDetails_LocationId option:first").val());
+                    } else {
+                        $("#Scheme_GeneralDetails_LocationId").html(optionString);
+                        $("#Scheme_GeneralDetails_LocationId").val(Scheme_GeneralDetails_LocationId);
+                    }
+                    if (($("#Scheme_GeneralDetails_CorporationId").val() == "" || $("#Scheme_GeneralDetails_CorporationId").val() == null ||
+                        $("#Scheme_GeneralDetails_CorporationId").val() == undefined) && $("#Scheme_GeneralDetails_LocationId").val() == "CORPORATION") {
+                        loadCorporation();
+                    } else if (($("#Scheme_GeneralDetails_MunicipalityId").val() == "" || $("#Scheme_GeneralDetails_MunicipalityId").val() == null ||
+                        $("#Scheme_GeneralDetails_MunicipalityId").val() == undefined) && $("#Scheme_GeneralDetails_LocationId").val() == "MUNICIPALITY") {
+                        loadMinucipality();
+                    } else if (($("#Scheme_GeneralDetails_TownPanchayatId").val() == "" || $("#Scheme_GeneralDetails_TownPanchayatId").val() == null ||
+                        $("#Scheme_GeneralDetails_TownPanchayatId").val() == undefined) && $("#Scheme_GeneralDetails_LocationId").val() == "TOWN_PANCHAYAT") {
+                        loadTownPanchayat();
+                    }
+                }
+            });
+        }
+    }
+</script>
+

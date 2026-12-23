@@ -1,0 +1,263 @@
+﻿@model ReportFilterModel
+
+@{
+    int idstrsing = 0;
+    bool IsApplicantAccess = Convert.ToBoolean(ViewData["IsApplicantAccess"]);
+    if (IsApplicantAccess)
+    {
+        Layout = "_EligibilityLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+    string SchemeName = "Reports";
+    ViewData["Title"] = "Reports";
+    string flagString = Utils.StringFunctions.EncodeText("12345");
+
+
+    List<string> Edpreleatedschemes = new List<string> { "CM-ARISE", "EDP", "SEPY", "SEPY-C", "PM-AJAY" };
+    List<string> LPreleatedschemes = new List<string> { "LPS", "NNMT", "PMA", "FPI", "NMNT-O" };
+    Layout = "_EligibilityLayout";
+}
+
+<style>
+    .exportpr {
+        background-color: #f4f466;
+        padding: 10px;
+        border-radius: 5px;
+    }
+</style>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h2>Reports</h2>
+        <ul class="breadcrumb">
+            @if (IsApplicantAccess)
+            {
+                <li><a asp-action="Applicant" asp-controller="Eligibility">Home</a></li>
+            }
+            else
+            {
+                <li><a asp-action="Applications" asp-controller="User">Home</a></li>
+            }
+            <li>@SchemeName</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            @if (Model != null && Model.ReportSelections != null)
+            {
+                if (Model.ReportSelections.Contains("APPLICATION_INFO"))
+                {
+                    <div id="appInfo"></div> 
+                }
+                if (Model.ReportSelections.Contains("APPLICATION_DOCUMENTS"))
+                {
+                    <div id="ApplicationDocuments"></div>
+                }
+                if (Model.ReportSelections.Contains("APPLICATION_SHG_MEMBERS"))
+                {
+                    <div id="ApplicationSGHMembers"></div>
+
+                }
+                if (Model.ReportSelections.Contains("APPLICATION_STATUSES"))
+                {
+                    <div id="ApplicationStatus"></div> 
+                }
+                if (Model.ReportSelections.Contains("EDUCATIONAL_FEES_AND_LOAN"))
+                {
+                    <div id="EducationalFeesAndLoan"></div> 
+                }
+                if (Model.ReportSelections.Contains("TAHDCO_LOAN_INFORMATION"))
+                {
+                    <div id="LoanInformation"></div> 
+                }
+                if (Model.ReportSelections.Contains("LOAN_RECOVERY_SCHEDULES"))
+                {
+                    <div id="LoanSchedules"></div> 
+                }
+                if (Model.ReportSelections.Contains("LOAN_RECOVERY_PAYMENTS"))
+                {
+                    <div id="LoanPayments"></div> 
+                }
+                if (Model.ReportSelections.Contains("UC_UPLOADS"))
+                {
+                    <div id="UCUplods"></div> 
+                }
+                if (Model.ReportSelections.Contains("FORM_3_UPLOADS"))
+                {
+                    <div id="Form3Rep"></div> 
+                }
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        var d = @(Json.Serialize(Model));
+        if ($("#appInfo").length>=1){
+        $.ajax({
+            url: '@Url.Action("ApplicationInfo", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                $("#appInfo").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+        });
+        }
+        if ($("#ApplicationDocuments").length >= 1) {
+        $.ajax({
+            url: '@Url.Action("ApplicationDocuments", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                $("#ApplicationDocuments").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+            });
+        }
+        if ($("#ApplicationSGHMembers").length >= 1) {
+        $.ajax({
+            url: '@Url.Action("ApplicationSGHMembers", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                $("#ApplicationSGHMembers").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+        });
+        }
+        if ($("#ApplicationStatus").length >= 1) {
+        $.ajax({
+            url: '@Url.Action("ApplicationStatus", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                $("#ApplicationStatus").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+            });
+        }
+        if ($("#EducationalFeesAndLoan").length >= 1) {
+        $.ajax({
+            url: '@Url.Action("EducationalFeesAndLoan", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                $("#EducationalFeesAndLoan").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+            });
+        }
+        if ($("#LoanInformation").length >= 1) {
+        $.ajax({
+            url: '@Url.Action("LoanInformation", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                $("#LoanInformation").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+            });
+        }
+        if ($("#LoanSchedules").length >= 1) {
+        $.ajax({
+            url: '@Url.Action("LoanSchedules", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                $("#LoanSchedules").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+            });
+        }
+        if ($("#LoanPayments").length >= 1) {
+        $.ajax({
+            url: '@Url.Action("LoanPayments", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                $("#LoanPayments").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+        }); 
+        } 
+        if ($("#UCUplods").length >= 1) {
+        $.ajax({
+            url: '@Url.Action("UCUploads", "Report")',
+            type: "POST",
+            data: d,
+            async: false,
+            success: function (result) {
+                    $("#UCUplods").html(result)
+                HideLoader();
+            },
+            datatype: 'JSON',
+            error: function (err) {
+                alert(err.statusText);
+            }
+        }); 
+        }
+        if ($("#Form3Rep").length >= 1) {
+            $.ajax({
+                url: '@Url.Action("Form3Uploads", "Report")',
+                type: "POST",
+                data: d,
+                async: false,
+                success: function (result) {
+                    $("#Form3Rep").html(result)
+                    HideLoader();
+                },
+                datatype: 'JSON',
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+    });
+</script>
+

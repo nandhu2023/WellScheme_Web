@@ -1,0 +1,212 @@
+@{
+    ViewData["Title"] = "Console Reports";
+    string initialTab = ViewBag.InitialTab ?? "summary";
+}
+<link href="~/css/beneficiary-console.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="bc-page" id="bcReportsRoot" data-initial-tab="@initialTab">
+    <div class="bc-header-row">
+        <div>
+            <h1 class="bc-title">Console Reports</h1>
+            <p class="bc-subtitle">Summary registry insights, detailed beneficiary records and scheme application exports.</p>
+        </div>
+        @if (Context.Session.GetCurrentUser().IsSuperAdmin)
+        {
+            <a href="/ReportSchedule/Index" class="btn btn-outline-primary btn-sm">
+                <i class="fa fa-clock-o"></i> Scheduled Emails
+            </a>
+        }
+    </div>
+
+    <ul class="bc-tabs" id="bcReportTabs">
+        <li><a class="active" href="#" data-tab="summary">Summary reports</a></li>
+        <li><a href="#" data-tab="member">Beneficiary details</a></li>
+        <li><a href="#" data-tab="scheme">Scheme details</a></li>
+    </ul>
+
+    <!-- TAB 1: SUMMARY REPORTS -->
+    <div id="bcTabSummary">
+        <div class="bc-card">
+            <div class="bc-filter-box">
+                <div class="bc-filter-grid">
+                    <div>
+                        <label class="bc-label">Financial year</label>
+                        <select id="bcSumFy" class="form-select form-select-sm">
+                            <option value="">Any year</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="bc-label">From (dd-mm-yyyy)</label>
+                        <input type="text" id="bcSumFrom" class="form-control form-control-sm" placeholder="dd-mm-yyyy" maxlength="10" />
+                    </div>
+                    <div>
+                        <label class="bc-label">To (dd-mm-yyyy)</label>
+                        <input type="text" id="bcSumTo" class="form-control form-control-sm" placeholder="dd-mm-yyyy" maxlength="10" />
+                    </div>
+                    <div>
+                        <label class="bc-label">Quick range</label>
+                        <div class="bc-quick-group" id="bcSumQuick">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-days="7">7d</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-days="30">30d</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-days="90">90d</button>
+                            <button type="button" class="btn btn-outline-secondary btn-sm" data-days="365">365d</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="bc-label">Status</label>
+                        <select id="bcSumMembership" class="form-select form-select-sm">
+                            <option value="active" selected>Active</option>
+                            <option value="all">All</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="bc-label">District</label>
+                        <div id="bcSumDistrict"></div>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center mt-3" style="gap:10px;">
+                    <div id="bcSumBasis" class="small text-muted"></div>
+                    <button type="button" id="bcSumClearBtn" class="btn btn-outline-secondary btn-sm">Clear</button>
+                </div>
+                <div id="bcSumPeriodErr" class="small text-danger mt-2 d-none"></div>
+            </div>
+        </div>
+
+        <div id="bcSummaryCardsContainer">
+            <div class="bc-card"><div class="bc-skeleton"></div><div class="bc-skeleton"></div></div>
+        </div>
+    </div>
+
+    <!-- TAB 2 & TAB 3: DETAILED REPORTS -->
+    <div id="bcTabDetail" class="d-none">
+        <div class="bc-card">
+            <div class="bc-filter-box">
+                <div class="bc-filter-grid">
+                    <div>
+                        <label class="bc-label">District</label>
+                        <div id="bcDetDistrict"></div>
+                    </div>
+                    <div>
+                        <label class="bc-label">Local Body (Area)</label>
+                        <select id="bcDetArea" class="form-select form-select-sm" disabled>
+                            <option value="">Any area</option>
+                        </select>
+                    </div>
+                    <div class="d-none" id="bcDetUrbanTypeWrap">
+                        <label class="bc-label">Urban Body Type</label>
+                        <select id="bcDetUrbanType" class="form-select form-select-sm">
+                            <option value="">Any type</option>
+                        </select>
+                    </div>
+                    <div class="d-none" id="bcDetUrbanWrap">
+                        <label class="bc-label">Urban Local Body</label>
+                        <div id="bcDetUrbanBody"></div>
+                    </div>
+                    <div class="d-none" id="bcDetBlockWrap">
+                        <label class="bc-label">Block</label>
+                        <div id="bcDetBlock"></div>
+                    </div>
+                    <div class="d-none" id="bcDetVpWrap">
+                        <label class="bc-label">Village Panchayat</label>
+                        <div id="bcDetVp"></div>
+                    </div>
+                    <div class="d-none" id="bcDetSchemeWrap">
+                        <label class="bc-label">Scheme</label>
+                        <div id="bcDetScheme"></div>
+                    </div>
+                    <div>
+                        <label class="bc-label">Application Status</label>
+                        <div id="bcDetStatus"></div>
+                    </div>
+                    <div class="member-only-filter">
+                        <label class="bc-label">Duplicates</label>
+                        <select id="bcDetDup" class="form-select form-select-sm">
+                            <option value="all">All records</option>
+                            <option value="duplicates">Duplicates only</option>
+                            <option value="non_duplicates">Non-duplicates only</option>
+                        </select>
+                    </div>
+                    <div class="member-only-filter">
+                        <label class="bc-label">Missing info</label>
+                        <select id="bcDetMissing" class="form-select form-select-sm">
+                            <option value="any">Any record</option>
+                            <option value="missing_any">Missing anything required</option>
+                            <option value="no_mobile">No mobile</option>
+                            <option value="no_aadhaar">No Aadhaar</option>
+                            <option value="no_district">No district</option>
+                            <option value="no_gender">No gender</option>
+                            <option value="no_local_body">No local body</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="bc-label">Financial year</label>
+                        <div id="bcDetFy"></div>
+                    </div>
+                    <div>
+                        <label class="bc-label">From (dd-mm-yyyy)</label>
+                        <input type="text" id="bcDetFrom" class="form-control form-control-sm" placeholder="dd-mm-yyyy" maxlength="10" />
+                    </div>
+                    <div>
+                        <label class="bc-label">To (dd-mm-yyyy)</label>
+                        <input type="text" id="bcDetTo" class="form-control form-control-sm" placeholder="dd-mm-yyyy" maxlength="10" />
+                    </div>
+                </div>
+
+                <div class="bc-filter-actions">
+                    <button type="button" id="bcDetSearchBtn" class="btn btn-primary btn-sm"><i class="fa fa-search"></i> Search</button>
+                    <button type="button" id="bcDetResetBtn" class="btn btn-outline-secondary btn-sm">Reset</button>
+                    <span id="bcDetDateErr" class="small text-danger"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bc-card mb-0">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3" style="gap:10px;">
+                <div id="bcDetCountLine" class="small fw-bold text-secondary">Loading&#8230;</div>
+                <button type="button" id="bcDetExportBtn" class="btn btn-outline-success btn-sm">
+                    <i class="fa fa-file-excel"></i> Download Excel (All Matching)
+                </button>
+            </div>
+            <div class="bc-table-wrap">
+                <table class="bc-table">
+                    <thead id="bcDetHead"></thead>
+                    <tbody id="bcDetBody"></tbody>
+                </table>
+            </div>
+            <div id="bcDetPager" class="bc-pager"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Summary Report Modal -->
+<div class="modal fade" id="bcSummaryModal" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h5 class="modal-title fw-bold mb-0" id="bcSumModalTitle">Report</h5>
+                    <div class="small text-muted" id="bcSumModalMeta"></div>
+                </div>
+                <button type="button" class="btn-close" id="bcSumModalXClose" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="bc-table-wrap">
+                    <table class="bc-table">
+                        <thead id="bcSumModalHead"></thead>
+                        <tbody id="bcSumModalBody"></tbody>
+                    </table>
+                </div>
+                <div id="bcSumModalPager" class="bc-pager"></div>
+                <div class="small text-muted mt-2" id="bcSumModalFoot"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="bcSumModalExport" class="btn btn-outline-success btn-sm"><i class="fa fa-file-excel"></i> Excel</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="bcSumModalCloseBtn">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/beneficiary-console/console-common.js" asp-append-version="true"></script>
+<script src="~/js/beneficiary-console/reports.js" asp-append-version="true"></script>

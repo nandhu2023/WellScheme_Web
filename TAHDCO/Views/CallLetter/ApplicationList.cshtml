@@ -1,0 +1,66 @@
+﻿@model List<CallLetterApplicationModel>
+@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-hover table-striped">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Status</th>
+            <th>Applicant</th>
+            <th>Application Number</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model?.ToList().Count() > 0)
+        {
+            int num = 1;
+
+            foreach (var item in Model)
+            {
+                var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+                var istZone = TimeZoneInfo.FindSystemTimeZoneById("India Standard Time");
+                var istTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, istZone);
+
+
+                <tr>
+                    <td>@num</td>
+                    <td>
+                        @if (item.IsSent == true)
+                        {
+                            <span style="color:green;">Sent</span>
+                        }
+                        else
+                        {
+                            <span style="color:blue;">Not Sent</span>
+                        }
+                    </td>
+                    <td>@item.ApplicantName</td>
+                    <td>@item.ApplicationNumber</td>
+                    <td>@item.EmalId</td>
+                    <td>@item.Mobile</td>
+                    <td>
+                        @if (istTime <= item.MeetingTimeTo)
+                        {
+                            @if (!string.IsNullOrEmpty(item.EmalId) || !string.IsNullOrEmpty(item.Mobile))
+                            {
+                                <a onclick="ApplicationSendMessage(@item.Id,'SCHEDULED')" href="#"><span class="fa fa-paper-plane" title="Send interview Schedule"></span></a>
+                            }
+                            @if ((!string.IsNullOrEmpty(item.EmalId) || !string.IsNullOrEmpty(item.Mobile)) && item.IsSent == true)
+                            {
+                                <a onclick="ApplicationSendMessage(@item.Id,'RESCHEDULED')" href="#"><span class="fa fa-history" title="Send interview Re-Schedule"></span></a>
+                            }
+                        }
+                        <a asp-controller="CallLetter" asp-action="PrintCallLetter" asp-route-ApplicationId="@idString" target="_blank"><span class="fa fa-print" title="Print"></span></a>
+                    </td>
+                </tr>
+
+                num = num + 1;
+            }
+        }
+    </tbody>
+</table>

@@ -1,0 +1,51 @@
+﻿@model EDPModel
+
+@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+    <thead>
+        <tr>
+            <th data-i18n="sno">S.No</th>
+            <th data-i18n="firstName">First Name</th>
+            <th data-i18n="lastName">Last Name</th>
+            <th data-i18n="fatherName">Father Name</th>
+            <th data-i18n="dateOfBirth">Date of Birth</th>
+            <th data-i18n="action">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.SHGModel != null && Model.SHGModel.SGHMemberDetailsList != null && Model.SHGModel.SGHMemberDetailsList.Count > 0)
+        {
+            int num = 1;
+
+            foreach (SGHMemberDetailsModel item in Model.SHGModel.SGHMemberDetailsList)
+            {
+                <tr>
+                    <td>@num</td>
+                    <td>@item.FirstName</td>
+                    <td>@item.LastName</td>
+                    <td>@item.FathersName</td>
+                    <td>@item.DOB</td>
+                    <td>
+                        @if(Model.MasterDetails.IsView == false && Model.MasterDetails.IsApprovalStatus == false)
+                        {
+                            <a href="javascript:void(0)" onclick="ShowMemberForm('@item.Id', @item.MasterId, 0)"><span class="fa fa-pencil"></span></a>
+                            <a href="javascript:void(0)" onclick="DeleteMemberItem('@item.Id', @item.MasterId)"><span class="fa fa-trash"></span></a>
+                        }
+                        <a href="javascript:void(0)" onclick="ShowMemberForm('@item.Id', @item.MasterId, 1)"><span class="fa fa-eye"></span></a>
+                    </td>
+                </tr>
+
+                num++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" data-i18n="noRecords">No Records</td>
+            </tr>
+        }
+    </tbody>
+</table>

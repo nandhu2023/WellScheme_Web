@@ -1,0 +1,405 @@
+@{
+    UserPrivillageInfoModel user = HttpContextAccessor?.HttpContext?.Session.GetCurrentUser() ?? new UserPrivillageInfoModel();
+    AppGeneralSettings brand = GeneralConfigService.GetSettings();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="index, follow">
+    <meta name="google-site-verification" content="f9MLnRwlBcCGBrbMhyo73nwYHd57QQAl5rADUoj407I">
+    <base href="/">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/theme/main.css?v=1.0" rel="stylesheet" />
+    <link href="~/css/theme/panel.css" rel="stylesheet" />
+    <link href="~/css/site.css" rel="stylesheet" />
+    <!-- Font-icon css-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+          integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link href="~/lib/multiselect/style.css" rel="stylesheet" />
+    <link href="~/lib/fullscreenloader/css/jquery.loadingmodal.min.css" rel="stylesheet" />
+    <link href="~/lib/jquery-confirm/css/jquery-confirm.css" rel="stylesheet" />
+    <link href="~/lib/magnific-popup/magnific-popup.css" rel="stylesheet" />
+
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/css/select2.min.css" rel="stylesheet" />
+    <partial name="_BrandingHead" model='new TAHDCO.Models.BrandingHeadOptions()' />
+</head>
+
+<style>
+    .required:after {
+        content: " *";
+        color: #f00;
+    }
+
+    .AlignCenter {
+        text-align: center;
+    }
+
+    .AlignRight {
+        text-align: right;
+    }
+
+    .IncidentCount_Style {
+        /*padding:10px;*/
+        border-radius: 50%;
+        display: inline-block;
+        padding-left: 8px;
+        padding-right: 10px;
+        text-align: center;
+        color: #fff !important;
+        background-color: #f44336 !important;
+    }
+
+    .vs-sub-group-header {
+        background: var(--theme-primary, #063553);
+        color: #FFFFFF;
+        padding: 12px 16px;
+        font-size: 15px;
+        margin: 10px 0px 20px 0px;
+        font-weight: 700;
+        border-radius: 6px;
+        border-left: 4px solid var(--theme-accent, #86c043);
+    }
+
+    .dropdown-menu {
+        padding: 10px !important;
+        width: fit-content !important;
+    }
+
+    .multiselect-container .multiselect-filter > input.multiselect-search {
+        padding-left: 2rem !important;
+    }
+
+    .multiselect-native-select > .btn-group {
+        width: 100% !important;
+    }
+
+        .multiselect-native-select > .btn-group > button {
+            text-align: left !important;
+        }
+
+        .multiselect-native-select > .btn-group > .multiselect-container {
+            width: 100% !important;
+        }
+
+            .multiselect-native-select > .btn-group > .multiselect-container > .multiselect-option {
+                overflow: hidden;
+            }
+
+    /* ===== Header logo box (logo from General Configuration) ===== */
+    .app-header__logo {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        overflow: hidden;
+        text-decoration: none !important;
+    }
+
+    .header_logo_single {
+        position: static !important;
+        max-height: 54px !important;
+        max-width: 200px !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain;
+    }
+
+    .header_name_with_logo {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--theme-primary, #063553);
+        line-height: 1.1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* The name is shown only when no logo is configured */
+    .header_logo_single + .header_name_with_logo {
+        display: none;
+    }
+
+    .header_logo_single_sd {
+        max-height: 50px !important;
+        width: auto !important;
+        object-fit: contain;
+        vertical-align: middle;
+    }
+
+    .header_name_with_logo_sd {
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--theme-primary, #063553);
+        vertical-align: middle;
+    }
+
+    .header_logo_single_sd + .header_name_with_logo_sd {
+        display: none;
+    }
+</style>
+<body class="app sidebar-mini rtl">
+    <button id="hidden_button_show_uploaded_images_in_popup" style="display:none!important;"></button>
+    <header class="app-header">
+        <a class="app-header__logo hidden-xs" asp-action="Index" asp-controller="Home">
+            @*<img src="~/images/logo.png" class="img-fluid" />*@
+            @if (!string.IsNullOrWhiteSpace(brand.SidebarLogo))
+            {
+                <img src="@brand.SidebarLogo" class="header_logo_single" alt="@brand.ShortName" />
+            }
+            <span class="header_name_with_logo">@brand.ShortName</span>
+        </a>
+        <!-- Sidebar toggle button-->
+        <a class="app-sidebar__toggle" href="#" data-toggle="sidebar" aria-label="Hide Sidebar"></a>
+        <!-- Navbar Right Menu-->
+        <ul class="app-nav">
+            <li class="topid">
+                <i class="fa fa-user"></i> Welcome, <span>@user.FirstName @user.LastName</span>
+                @if (user?.IsSuperAdmin == true)
+                {
+                    <span class="role-badge">Super Admin</span>
+                }
+            </li>
+        </ul>
+    </header>
+    <!-- Sidebar menu-->
+    <div class="app-sidebar__overlay" data-toggle="sidebar"></div>
+    <aside class="app-sidebar">
+
+        <br />
+        <ul class="app-menu">
+
+            <li>
+                <a class="app-menu__item" asp-controller="User" asp-action="Dashboard">
+                    <i class="app-menu__icon fa fa-dashboard"></i>
+                    <span class="app-menu__label">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a class="app-menu__item" asp-controller="User" asp-action="Applications">
+                    <i class="app-menu__icon fa fa-file-text"></i>
+                    <span class="app-menu__label">Applications</span>
+                </a>
+            </li>
+            <li>
+                <a class="app-menu__item" asp-controller="EDP" asp-action="ApproveRejectBulk">
+                    <i class="app-menu__icon fa fa-file-text"></i>
+                    <span class="app-menu__label">Bulk Approval</span>
+                </a>
+            </li>
+            @if (!(user?.Designation?.Contains("bank", StringComparison.InvariantCultureIgnoreCase) ?? false))
+            {
+                <li>
+                    <a class="app-menu__item" asp-controller="CallLetter" asp-action="Index">
+                        <i class="app-menu__icon fa fa-paper-plane"></i>
+                        <span class="app-menu__label">Call Letter</span>
+                    </a>
+                </li>
+            }
+            <li>
+                <a class="app-menu__item" asp-controller="Report" asp-action="Index">
+                    <i class="app-menu__icon fa fa-file"></i>
+                    <span class="app-menu__label">Reports</span>
+                </a>
+            </li>
+            <li>
+                <a class="app-menu__item" asp-controller="Report" asp-action="DumpIndex">
+                    <i class="app-menu__icon fa fa-file"></i>
+                    <span class="app-menu__label">Report Dump</span>
+                </a>
+            </li>
+            @if (user != null && user.UserId > 0 && (user.IsSuperAdmin || (user.Privillage != null && user.Privillage.Any(p => p.CanView))))
+            {
+                <li class="treeview">
+                    <a class="app-menu__item" href="#" data-toggle="treeview">
+                        <i class="app-menu__icon fa fa-id-card"></i>
+                        <span class="app-menu__label">Beneficiary Console</span>
+                        <i class="treeview-indicator fa fa-angle-right"></i>
+                    </a>
+                    <ul class="treeview-menu">
+                        <li><a class="treeview-item" asp-controller="BeneficiaryConsole" asp-action="Directory"><i class="icon fa fa-users"></i> Beneficiary Directory</a></li>
+                        <li><a class="treeview-item" asp-controller="BeneficiaryConsole" asp-action="Schemes"><i class="icon fa fa-list"></i> Scheme Catalogue</a></li>
+                        <li><a class="treeview-item" asp-controller="BeneficiaryConsole" asp-action="Reports"><i class="icon fa fa-file-excel"></i> Console Reports</a></li>
+                    </ul>
+                </li>
+            }
+            @if (user?.IsSuperAdmin == true)
+            {
+                <li>
+                    <a class="app-menu__item" asp-controller="User" asp-action="Index">
+                        <i class="app-menu__icon fa fa-users"></i>
+                        <span class="app-menu__label">Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="app-menu__item" asp-controller="User" asp-action="Upload">
+                        <i class="app-menu__icon fa fa-upload"></i>
+                        <span class="app-menu__label">User Upload</span>
+                    </a>
+                </li>
+
+                <li class="treeview">
+                    <a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-cogs"></i><span class="app-menu__label">Configurations</span><i class="treeview-indicator fa fa-angle-right"></i></a>
+                    <ul class="treeview-menu">
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="ConfigurationIndex">Configurations</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="DependentConfigurationIndex">Dependent Configuration</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="GeneralConfigurationIndex">General Configuration</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="DocumentConfigurationIndex" asp-route-IdString="@(Utils.StringFunctions.EncodeText("0"))">Document Configuration</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="SchemeConfigurationIndex" asp-route-IdString="@(Utils.StringFunctions.EncodeText("0"))">Scheme Configuration</a></li>
+                        @* <li><a class="treeview-item" asp-controller="Status" asp-action="Index">Status/Scheme Configuration</a></li> *@
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="RoleConfigurationIndex">Role</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="BankIndex">Bank Branch</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="LoanCalculationIndex">Loan Configuration</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="SchemeGroupIndex">Scheme Group</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="SchemeDetailIndex">Scheme Info</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="InfographicIndex">Infographics</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="SubsidyIndex">Subsidy Configuration</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="FtpsIndex">Ftps Configuration</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="HelpDocumentConfigIndex">Help Documents</a></li>
+                        <li><a class="treeview-item" asp-controller="ReportSchedule" asp-action="Index">Scheduled Reports</a></li>
+                    </ul>
+                </li>
+                <li class="treeview">
+                    <a class="app-menu__item" href="#" data-toggle="treeview"><i class="app-menu__icon fa fa-sitemap"></i><span class="app-menu__label">Mappings</span><i class="treeview-indicator fa fa-angle-right"></i></a>
+                    <ul class="treeview-menu">
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="DocumentMapping" asp-route-IdString="@(Utils.StringFunctions.EncodeText("0"))">Document Mapping </a></li>
+                        <li><a class="treeview-item" asp-controller="EDP" asp-action="ApplicationsToUpdateGender">Gender Update</a></li>
+                        <li><a class="treeview-item" asp-controller="Settings" asp-action="SchemeStatusConfigurationForm">Status Mapping</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a class="app-menu__item" asp-controller="User" asp-action="ApplicationsModified">
+                        <i class="app-menu__icon fa fa-list"></i>
+                        <span class="app-menu__label">Subsidy Required</span>
+                    </a>
+                </li>
+
+            }
+            @if ((user?.Designation?.Contains("District", StringComparison.InvariantCultureIgnoreCase) ?? false) && (user?.Designation?.Contains("Manager", StringComparison.InvariantCultureIgnoreCase) ?? false))
+            {
+                <li>
+                    <a class="app-menu__item" asp-controller="User" asp-action="ApplicationsInterestSubsidyPage">
+                        <i class="app-menu__icon fa fa-handshake"></i>
+                        <span class="app-menu__label">Interest Subsidy</span>
+                    </a>
+                </li>
+            }
+
+            <li class="treeview">
+                <a class="app-menu__item" target="_blank" asp-controller="Home" asp-action="UserHelp">
+                    <i class="app-menu__icon fa fa-question-circle"></i>
+                    <span class="app-menu__label">Help</span>
+                </a>
+            </li>
+
+            <li class="treeview">
+                <a class="app-menu__item" href="/Login/Logout">
+                    <i class="app-menu__icon fa fa-power-off"></i>
+                    <span class="app-menu__label">Logout</span>
+                </a>
+            </li>
+
+        </ul>
+    </aside>
+    <main class="app-content">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div align="center" class="logo-mob">
+                    <div class="img-thumbnail" style="padding-top: 13px;">
+                        @if (!string.IsNullOrWhiteSpace(brand.ApplicationLogo))
+                        {
+                            <img src="@brand.ApplicationLogo" class="header_logo_single_sd" alt="@brand.ShortName" />
+                        }
+                        <span class="header_name_with_logo_sd">@brand.ShortName</span>
+                    </div>
+                </div>
+
+                <script src="~/js/site.js"></script>
+                <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+                <script src="~/lib/jquery/dist/jquery.min.js"></script>
+                <script src="~/lib/sweetalert2/sweetalert2.all.min.js" asp-append-version="true"></script>
+                <script src="~/js/ajax-error-details.js" asp-append-version="true"></script>
+
+                @*<script src="~/lib/jquery-validation/dist/additional-methods.min.js"></script>*@
+
+                <script src="~/js/theme/popper.min.js"></script>
+                <script src="~/js/theme/main.js"></script>
+                <script>
+                    // Keep the sidebar group of the current page open and highlight the current menu item.
+                    $(function () {
+                        var current = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+                        if (!current) return;
+                        var best = null, bestLength = 0;
+                        $('.app-menu a[href]').each(function () {
+                            var href = this.getAttribute('href');
+                            if (!href || href.charAt(0) === '#') return;
+                            var link = document.createElement('a');
+                            link.href = href;
+                            var path = link.pathname.replace(/\/+$/, '').toLowerCase();
+                            if (!path || path === '/') return;
+                            if ((current === path || current.indexOf(path + '/') === 0) && path.length > bestLength) {
+                                best = this;
+                                bestLength = path.length;
+                            }
+                        });
+                        if (!best) return;
+                        $(best).addClass('active');
+                        $(best).closest('.treeview-menu').closest('.treeview').addClass('is-expanded');
+                    });
+                </script>
+                <script src="~/js/theme/plugins/pace.min.js"></script>
+                <script src="~/js/theme/moment.min.js"></script>
+                <script src="~/lib/multiselect/script.js"></script>
+                <script src="~/js/theme/daterangepicker.js"></script>
+
+                <!-- jQuery Datatable js -->
+                <script src="https://cdn.datatables.net/1.10.21/js/jquery.dataTables.min.js"></script>
+                <!-- Bootstrap Datatable js -->
+                <script src="https://cdn.datatables.net/1.10.21/js/dataTables.bootstrap4.min.js"></script>
+
+                <script src="~/lib/fullscreenloader/js/jquery.loadingmodal.min.js"></script>
+                <script src="~/js/loaderinitscript.js" asp-append-version="true"></script>
+
+                <script src="~/lib/locationimageupload/locationimageplugin.js"></script>
+                <link href="~/lib/locationimageupload/locationimageplugin.css" rel="stylesheet" />
+
+                <script src="~/lib/jquery-confirm/js/jquery-confirm.js"></script>
+                <script src="~/lib/notify/notify.js"></script>
+                <script src="~/lib/magnific-popup/jquery.magnific-popup.min.js"></script>
+                <script src="~/js/uploadedimagepopup_init.js"></script>
+                <script src="~/js/setbankinfo.js"></script>
+
+
+                <script src="~/multiselect/docs/js/bootstrap.bundle-4.5.2.min.js"></script>
+                <link href="~/multiselect/css/bootstrap-multiselect.min.css" rel="stylesheet" />
+                <script src="~/multiselect/js/bootstrap-multiselect.min.js"></script>
+
+                <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
+
+                <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.js"></script>
+                <script src="~/i18n/dictionary.js" asp-append-version="true"></script>
+                <script src="~/js/i18n-global.js"></script>
+
+                @RenderBody()
+
+                <script src="~/js/commonvalidations.js"></script>
+                <script>
+                    $(document).ready(function () {
+                        $(window).keydown(function (event) {
+                            if (event.keyCode == 13) {
+                                event.preventDefault();
+                                return false;
+                            }
+                        });
+                    });
+                </script>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

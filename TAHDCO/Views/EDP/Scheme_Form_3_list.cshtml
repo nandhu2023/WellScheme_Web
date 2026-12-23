@@ -1,0 +1,58 @@
+﻿@model EDPModel
+@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-hover table-striped VS_Form3Table_Class" id="table_Master_Configuration">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Name & Address of the Applicant</th>
+            <th>Name of Trade</th>
+            <th>@BrandLabels.RefNo</th>
+            <th>Prom. Cont. (Rs.)</th>
+            <th>Subsidy (Rs.) </th>
+            <th>Bank Loan (Rs.)</th>
+            <th>Total Unit Cost (Rs.)</th>
+            @if (Model.CanEdit_Form3 && !(Model.MasterDetails?.IsView ?? false))
+            {
+                <th>Action</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Form3?.Count() > 0)
+        {
+            int num = 1;
+
+            foreach (SchemeForm3Model item in Model.Form3)
+            {
+                <tr class="valid_row">
+                    <td>@num</td>
+                    <td>@item.NameAndAddress</td>
+                    <td>@item.NameOfTrade</td>
+                    <td>@item.TAHDCORefNumber</td>
+                    <td>@item.PromotorContribution</td>
+                    <td>@item.Subsidy</td>
+                    <td>@item.BankLoan</td>
+                    <td>@item.TotalUtilCost</td>
+                    @if (Model.CanEdit_Form3 && !(Model.MasterDetails?.IsView ?? false))
+                    {
+                        <td>
+                            <a href="javascript:void(0)" onclick="ShowCreatePopUp_Form3(@item.Id, @item.SchemeId, @item.ApplicationId)"><span class="fa fa-pencil"></span></a>
+                            <a href="javascript:void(0)" onclick="DeleteForm3Record(@item.Id, @item.ApplicationId)"><span class="fa fa-trash"></span></a>
+                        </td>
+                    }
+                </tr>
+
+                num++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="9">No Records</td>
+            </tr>
+        }
+    </tbody>
+</table>

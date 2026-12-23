@@ -1,0 +1,254 @@
+﻿@model List<CallLetterModel>
+
+@{
+    ViewData["Title"] = "User Master";
+    var idString_0 = Utils.StringFunctions.EncodeText("0");
+}
+
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Call Letter Generation</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+            <li>Call Letter Generation</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div class="table-responsive">
+                <div align="right" class="padbtn"> <a class="btn btn-success" asp-controller="CallLetter" asp-action="Create" asp-route-q="@idString_0">Create Call Letter</a> </div>
+
+                <div id="CallletterListBox"></div>
+
+
+               @*  <table class="table table-bordered table-hover table-striped" id="callLetter_table">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Call Letter Status</th>
+                            <th>Message</th>
+                            <th>Scheme</th>
+                            <th>District</th>
+                            <th>Date</th>
+                            <th>Time From</th>
+                            <th>Time To</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model?.ToList().Count() > 0)
+                        {
+                            var istZone = TimeZoneInfo.FindSystemTimeZoneById("India Standard Time");
+                            var istTime = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, istZone);
+
+                            int num = 1;
+
+                            foreach (var item in Model)
+                            {
+                                var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                                <tr>
+                                    <td>@num</td>
+                                    <td>
+                                        @if (item.MeetingStatus == "CANCELED")
+                                        {
+                                            <span style="color:gray;font-weight:bolder;">Canceled</span>
+                                        }
+                                        else if ((istTime >= item.MeetingTimeTo))
+                                        {
+                                            <span style="color:red;font-weight:bolder;">Expired</span>
+                                        }
+                                        else if ((istTime < item.MeetingTimeFrom))
+                                        {
+                                            <span style="color:green;font-weight:bolder;">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color:green;font-weight:bolder;">Active</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (item.IsMessageSentForAll)
+                                        {
+                                            <span style="color:green;font-weight:bolder;">Message Sent For All</span>
+                                        }
+                                        else
+                                        {
+                                            <span style="color:red;font-weight:bolder;">Message Not Sent For All</span>
+                                        }
+                                    </td>
+                                    <td>@item.SchemeName</td>
+                                    <td>@item.DistrictName</td>
+                                    <td>@item.MeetingDate.ToString("dd/MM/yyyy")</td>
+                                    <td style="width:100px;">@item.MeetingTimeFrom.ToString("hh:mm tt")</td>
+                                    <td style="width:100px;">@item.MeetingTimeTo.ToString("hh:mm tt")</td>
+                                    <td>
+                                        <div style="width:180px;">
+                                            <a asp-controller="CallLetter" asp-action="Create" asp-route-q="@idString" onclick="OptionClick()" title="Edit"><span class="fa fa-pencil" style="color:blue;font-size:25px;"></span></a>
+                                            @if ((istTime < item.MeetingTimeFrom) && item.MeetingStatus == "ACTIVE")
+                                            {
+                                                <a onclick="CallLetterSendMessage(@item.Id,'SCHEDULED')" href="#"><span class="fa fa-paper-plane" style="color:#23a123;font-size:25px;" title="Send interview Schedule"></span></a>
+                                                <a onclick="CallLetterSendMessage(@item.Id,'RESCHEDULED')" href="#"><span class="fa fa-history" style="color:#06568e;font-size:25px;" title="Send interview Re-Schedule"></span></a>
+                                                <a onclick="CancelCallLetter(@item.Id)" href="#"><b><span class="fa fa-times" style="color:brown; font-size:25px;" title="Cancel Meeting"></span></b></a>
+                                            }
+                                            <a onclick="ConfirmDeleteTimeSheet('@idString')" href="#"><span class="fa fa-trash" style="color:#ca0606;font-size:25px;" title="Delete"></span></a>
+                                            <a asp-controller="CallLetter" asp-action="PrintCallLetterApplicationList" asp-route-CallLetterId="@idString" style="font-size:25px;" target="_blank"><span class="fa fa-print" title="Print"></span></a>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                num = num + 1;
+                            }
+                        }
+                    </tbody>
+                </table> *@
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        //$('#callLetter_table').DataTable();
+
+        LoadCount();
+    });
+
+    function OptionClick() {
+        ShowLoader();
+    }
+
+    function LoadCount() {
+
+        // var District = Number($("#District").val());
+        // var Scheme = Number($("#Scheme").val());
+        // var Year = $("#Year").val();
+        // var Status = Number($("#Status").val());
+        // var IsExpired = Number($("#IsExpiredInputId").val()) == 1;
+
+        $.ajax({
+            type: 'GET',
+            url: '@Url.Action("LoadCallLetter", "CallLetter")',
+            datatype: 'JSON',
+            //async: false,
+            // data: {
+            //     SchemeId: Scheme,
+            //     DistrictId: District,
+            //     Year: Year,
+            //     Status: Status,
+            //     IsExpired: IsExpired
+            // },
+            success: function (data) {
+
+                $('#CallletterListBox').empty();
+                $("#CallletterListBox").html(data);
+
+            },
+            error: function (data) {
+                alert("Something went wrong");
+                HideLoader();
+            }
+
+        });
+    }
+
+    function CallLetterSendMessage(CallLetterId, Status) {
+
+        ShowLoader();
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("CallLetter_SendMessage", "CallLetter")',
+            data: { CallLetterId: CallLetterId, Status: Status },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $.notify("Call Letter Sent Succesfully", "success");
+
+                setTimeout(function () {
+                    location.reload();
+                    HideLoader();
+                }, 3000);
+            }
+        });
+
+    }
+    function CancelCallLetter(CallLetterId) {
+
+        ShowLoader();
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("CallLetter_Cancel", "CallLetter")',
+            data: { CallLetterId: CallLetterId },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $.notify("Call Letter Canceled Succesfully", "success");
+                location.reload();
+                HideLoader();
+            }
+        });
+
+    }
+
+
+
+    function ConfirmDeleteTimeSheet(id) {
+        $.confirm({
+            title: 'User Delete!',
+            content: 'Are you sure want to delete this item!',
+            buttons: {
+
+                yes: {
+                    text: 'Yes',
+                    btnClass: 'btn-red',
+                    action: function () {
+                        $.ajax({
+                            type: 'GET',
+                            url: '@Url.Action("Delete", "CallLetter")',
+                            datatype: 'JSON',
+                            data: { q: id },
+                            success: function (data) {
+                                if (data == 1) {
+                                    $.notify("Deleted succesfully", "success");
+                                    location.reload();
+                                } else {
+                                    $.notify("failed to delete!", "error");
+                                    location.reload();
+                                }
+                            },
+                            error: function (data) { alert(data.responseText); }
+
+                        });
+                    }
+                },
+                no: {
+                    text: 'No',
+                    btnClass: 'btn-blue',
+                    action: function () {
+
+                    }
+                }
+            }
+        });
+    }
+</script>

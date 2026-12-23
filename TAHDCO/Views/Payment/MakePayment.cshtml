@@ -1,0 +1,26 @@
+﻿@model PaymentRequestContentModel
+
+@{
+
+    string? LoginType = HttpContextAccessor?.HttpContext?.Session.GetString("LoginType")?.ToString();
+    
+    if (LoginType == "APPLICANT")
+    {
+        Layout = "_EligibilityLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+}
+
+<form id="payment_nonseamless" method="post" name="redirect" action="@Model.PaymentURL">
+    <input type="hidden" id="encRequest" name="encRequest" value="@Model.strEncRequest" />
+    <input type="hidden" name="access_code" id="Hidden1" value="@Model.strAccessCode" />
+</form>
+
+<script>
+    $(document).ready(function () {
+        $("#payment_nonseamless").submit();
+    });
+</script>

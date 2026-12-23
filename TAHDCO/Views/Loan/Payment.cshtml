@@ -1,0 +1,636 @@
+﻿@model LoanPaymentModel
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+@{
+    string? LoginType = HttpContextAccessor?.HttpContext?.Session.GetString("LoginType")?.ToString();
+    UserPrivillageInfoModel? currentUser = HttpContextAccessor?.HttpContext?.Session.GetCurrentUser();
+
+    if (LoginType == "APPLICANT")
+    {
+        Layout = "_EligibilityLayout";
+    }
+    else
+    {
+        Layout = "_Layout";
+    }
+    var emiduedate = "";
+    ViewData["Title"] = "Loan Payment";
+}
+<style>
+    .form-control[readonly] {
+        background-color: #e9ecef;
+        opacity: 1;
+    }
+</style>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Loan Summary</h1>
+        <ul class="breadcrumb">
+            @if (LoginType == "APPLICANT")
+            {
+                <li><a asp-action="Index" asp-controller="Applicant">Home</a></li>
+            }
+            else
+            {
+                <li><a asp-action="Applications" asp-controller="User">Home</a></li>
+            }
+            <li>Loan Payment</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-lg-12 col-xs-12">
+        <div class="row">
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.ApplicantionNumber,  new { @class = ""})
+
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.ApplicantionNumber,new { @class = "form-control" , autocomplete ="off" , @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.ApplicantionNumber,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.ApplicantName,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.ApplicantName,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.ApplicantName,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.Mobile,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.Mobile,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.Mobile,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.LoanNumber,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanNumber,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.LoanNumber,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.LoanAmount,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanAmount,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.LoanAmount,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.InterestRate,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.InterestRate,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.InterestRate,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.LoanTenure,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanTenure,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.LoanTenure,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.LoanScheduletype,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanScheduletype,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.LoanScheduletype,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.LoanPaymentstarted,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanPaymentstarted,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.LoanPaymentstarted,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="offset-md-3 col-md-3 col-sm-12">
+                    @Html.LabelFor(m => m.LoanPaymentEnd,  new { @class = ""})
+                </div>
+                <div class="col-md-3 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanPaymentEnd,new { @class = "form-control" , autocomplete ="off", @readonly="readonly"})
+                    @Html.ValidationMessageFor(m => m.LoanPaymentEnd,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.currentDue != null && Model.currentDue.LoanEMI > 0)
+    {
+        <div class="col-lg-12 col-xs-12">
+            <div class="form-cont-sdw form-cont-sdw-common-fields">
+                <h4 class="vs-sub-group-header">
+                    Current Due
+                </h4>
+                <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+                    <thead>
+                        <tr>
+                            <th>EMI Due Date</th>
+                            <th>Loan EMI</th>
+                            <th>Previous Due</th>
+                            <th>Penalty</th>
+                            <th>Total Due</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            @{
+                                emiduedate = Model?.currentDue?.EMIDueDate.ToString("MMM-yyyy");
+                            }
+                            <td>@Model?.currentDue?.EMIDueDate.ToString("MMM-yyyy")</td>
+                            <td>@Model?.currentDue?.LoanEMI</td>
+                            <td>@Model?.currentDue?.PreviousDue</td>
+                            <td>@Model?.currentDue?.Penalty</td>
+                            <td>@Model?.currentDue?.TotalDue</td>
+                            <td>
+                                @if (LoginType == "APPLICANT" || Model.CanMakePayment)
+                                {
+                                    <a asp-controller="Loan" asp-action="MakePayment" asp-route-content="@Model?.EncryptedPaymentstring" class="btn btn-primary">Make Payment</a>
+                                }
+                                @if (LoginType != "APPLICANT" && Model.CanMakePayment)
+                                {
+                                    <button onclick="AddBulkpayment('@Model?.EncryptedPaymentstring','@emiduedate','@Model?.currentDue?.TotalDue','@Model?.RegularDDPaymentstring',false)" class="btn btn-primary">Make Payment by DD</button>
+                                }
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    <div class="clearfix"></div>
+
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header">
+                Payments History
+            </h4>
+            <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+                <thead>
+                    <tr>
+                        <th>S No</th>
+                        <th>Year</th>
+                        <th>Loan EMI</th>
+                        <th>Previous Due</th>
+                        <th>Penalty</th>
+                        <th>Total Payment</th>
+                        <th>Payment Status</th>
+                        <th>Payment Made Date</th>
+                        @if (LoginType != "APPLICANT")
+                        {
+                            <th>Action</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.loanPayments != null && Model.loanPayments.Where(x => !x.IsUpcoming).Count() > 0)
+                    {
+                        int num = 1;
+
+                        foreach (LoanPaymentScheduleModel item in Model.loanPayments.Where(x => !x.IsUpcoming).ToList())
+                        {
+                            <tr>
+                                <td>@num</td>
+                                <td>@item.year</td>
+                                <td>@item.EMI</td>
+                                <td>@item.PreviousDue</td>
+                                <td>@item.Penalty</td>
+                                <td>@item.TotalPayment</td>
+                                <td>@item.PaymentStatus</td>
+                                <td>@item.CreatedDate</td>
+                                @if (LoginType != "APPLICANT")
+                                {
+                                    <td>
+                                        @if (num == 1 && item.PaymentStatus == "SUCCESS" && LoginType != "APPLICANT" && Model.CanMakePayment)
+                                        {
+                                            <a href="#" onclick="UpdateStatus(@item.Id)"><button class="btn btn-primary">Payment Failed</button></a>
+                                        }
+
+                                    </td>
+                                }
+                            </tr>
+                            num++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9">No Records</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @if (Model != null && Model.loanPayments != null && Model.loanPayments.Where(x => x.IsUpcoming).Count() > 0 && LoginType != "APPLICANT" && Model.CanMakePayment)
+    {
+        <div class="col-lg-12 col-xs-12" align="right">
+            <button type="button" class="btn btn-primary" onclick="AddBulkpayment('','','0', '@Model.BulkPaymentstring', true)">Add Bulk Payment</button>
+            <button type="button" class="btn btn-primary" onclick="Advancepayment('@Model?.Encryptedupcomingstring','@emiduedate', '@Model?.AdvancePaymentstring')">Advance Payment</button>
+            <button type="button" class="btn btn-primary" onclick="Adjustmentpayment('@Model?.Encryptedupcomingstring','@emiduedate', '@Model?.AdjustmentPaymentstring')">Payment Adjustment </button>
+        </div>
+    }
+
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header">
+                Upcoming Payments
+            </h4>
+            <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+                <thead>
+                    <tr>
+                        <th>S No</th>
+                        <th>Year</th>
+                        <th>Principal</th>
+                        <th>Interest</th>
+                        <th>Penalty</th>
+                        <th>Total Payment</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.loanPayments != null && Model.loanPayments.Where(x => x.IsUpcoming).Count() > 0)
+                    {
+                        int num = 1;
+
+                        foreach (LoanPaymentScheduleModel item in Model.loanPayments.Where(x => x.IsUpcoming).ToList())
+                        {
+                            <tr>
+                                <td>@num</td>
+                                <td>@item.year</td>
+                                <td>@item.Principle</td>
+                                <td>@item.Interest</td>
+                                <td>@item.Penalty</td>
+                                <td>@item.TotalPayment</td>
+                                <td>@item.Balance</td>
+                            </tr>
+                            num++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9">No Records</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="LoanCalculation_Form_Model" class="modal fade" style="opacity: 1 !important;" role="dialog">
+    <div class="modal-dialog" style="max-width: 55%;">
+        <div class="modal-content">
+            <div class="modal-header" style="display:block!important;">
+                <button type="button" class="close" id="LoanCalculation_Form_Model_Close_btn" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title" id="modeltitle">Add DD Payment</h4>
+            </div>
+            <div class="modal-body" id="LoanCalculation_Form_Div">
+                <form data-ajax="true" asp-action="BulkPayment" asp-controller="Loan" data-ajax-success="successPayment" data-ajax-failure="failurePayment" data-ajax-method="post">
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(m => m.Id,  new { @class = ""})
+                    @Html.HiddenFor(m => m.EncryptedPaymentstring,  new { @class = "", @id="paymentstring"})
+                    <input type="hidden" name="isBulkPayment">
+                    <input type="hidden" name="isAdvanceOrAdjustPayment" id="isAdvanceOrAdjustPayment">
+                    <input type="hidden" name="" id="isAdjustPayment">
+                    <div class="row">
+                        <div class="col-md-6 col-md-3" style="display:none" id="PaymentDueDate">
+                            <div class=" form-group">
+                                @Html.Label("","Payment Due Date",  new { @class = "required"})
+                                @Html.TextBox("PaymentDueDateinput","" ,  new { @class = "form-control", @readonly="readonly" , autocomplete ="off"})
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-md-3" style="display:none" id="NoofDuesid">
+                            <div class=" form-group">
+                                @Html.Label("","No of Advance Dues",  new { @class = "required"})
+                                @Html.TextBox("NoofDues","" ,  new { @class = "form-control vs_decimal_only_field" ,@maxlength="3", autocomplete ="off", @onchange="getnextduedate()"})
+                                <span id="tergettedDue" class="badge" style="color: blue;background-color: burlywood;font-size: medium;"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-md-3" style="display:none" id="CurrentDate">
+                            <div class=" form-group">
+                                @Html.Label("","Current Date time",  new { @class = "required"})
+                                @Html.TextBox("CurrentDatetime",DateTime.Now ,  new { @class = "form-control", @readonly="readonly" , autocomplete ="off"})
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="form-group">
+                                @Html.Label("","Amount",  new { @class = "required", @id="amountFieledTextBox"})
+                                @Html.TextBox("Amount","",  new { @class = "form-control vs_decimal_only_field",@maxlength="8" , autocomplete ="off"})
+                                <span class="text-danger error_message_box" id="errorAmount"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 hidedd">
+                            <div class="form-group">
+                                @Html.Label("","DD Number",  new { @class = "required"})
+                                @Html.TextBox("DDNumber","",  new { @class = "form-control",@maxlength="10" , autocomplete ="off"})
+                                <span class="text-danger error_message_box" id="errorDDNumber"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 hidedd">
+                            <div class="form-group">
+                                @Html.Label("","Type",  new { @class = "required"})
+                                @Html.TextBox("Type","DD",  new { @class = "form-control" , @readonly="readonly" , autocomplete ="off"})
+                                <span class="text-danger error_message_box" id="errorType"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12 hidedd">
+                            <div class="form-group">
+                                @Html.Label("","DD File Upload",  new { @class = "required"})
+                                <input type="file" name="File" accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx" id="DDFile" class="form-control vs-custom-file-input" style="background-color: white!important;" />
+                                <input type="hidden" name="DDOriginalFileName" id="DDFileName" class="form-control" style="background-color: white!important;" />
+                                <input type="hidden" name="DDSavedFileName" id="DDSavedFileName" class="form-control" style="background-color: white!important;" />
+                                <input type="hidden" name="DDFileType" id="DDFileType" class="form-control" style="background-color: white!important;" />
+                                <span class="text-danger error_message_box" id="errorDDFileName"></span>
+                                <span id="ddSavedFileNamedata"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12" align="right">
+                        <button type="button" onclick="validateform()" class="btn btn-primary">Submit</button>
+                        <button type="submit" id="bulkform" hidden class=" btn btn-primary">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    function UpdateStatus(id) {
+        if (confirm("Are you sure, last payment is failed?")) {
+            $.ajax({
+                type: 'GET',
+                dataType: "JSON",
+                contentType: "application/json",
+                cache: false,
+                url: '@Url.Action("UpdatePaymentStatus", "Loan")',
+                data: { hostoryid: id, status: "" },
+                async: false,
+                traditional: true,
+                success: function (data) {
+                    location.reload();
+                    HideLoader();
+                }
+            });
+        }
+    }
+    function validateform() {
+
+        var valid = true;
+        var Amount = $("#Amount");
+        if ($("#Amount").val() == null || $("#Amount").val() == "") {
+            valid = false;
+            $("#Amount").focus();
+            $("#errorAmount").html("Please enter Amount");
+            Amount.change(function () {
+                $("#errorAmount").html("");
+            });
+        }
+        if (Number($("#Amount").val()) < 0) {
+            valid = false;
+            $("#Amount").focus();
+            $("#errorAmount").html("Please enter valid Amount");
+            Amount.change(function () {
+                $("#errorAmount").html("");
+            });
+        }
+        if (Number($("#Amount").val()) > 0 && $("#isAdjustPayment").val() == 'false') {
+
+            var DDNumber = $("#DDNumber");
+            if ($("#DDNumber").val() == null || $("#DDNumber").val() == "") {
+                valid = false;
+                $("#DDNumber").focus();
+                $("#errorDDNumber").html("Please enter DD Number");
+                DDNumber.change(function () {
+                    $("#errorDDNumber").html("");
+                });
+            }
+            var DDFileName = $("#DDFileName");
+            if ($("#DDFileName").val() == null || $("#DDFileName").val() == "") {
+                valid = false;
+                $("#errorDDFileName").html("Please choose file");
+                DDFileName.change(function () {
+                    $("#errorDDFileName").html("");
+                });
+            }
+
+        }
+        if (valid == false) {
+            return false;
+        } else {
+            $("#bulkform").click();
+        }
+    }
+    $(document).ready(() => {
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+        $("#LoanCalculation_Form_Model_Close_btn").click(function () {
+            $("#LoanCalculation_Form_Model").modal("hide");
+            $("#errorDDNumber").html("");
+            $("#errorDDFileName").html("");
+            $("#errorAmount").html("");
+            $("#DDSavedFileName").val("");
+            $("#DDFileName").val("");
+            $("#DDFileType").val("");
+            $("#ddSavedFileNamedata").val("");
+            $("#isBulkPayment").val("");
+            $("#isAdvanceOrAdjustPayment").val("");
+            $("#isAdjustPayment").val("");
+            $("#PaymentDueDateinput").val("");
+            $("#NoofDues").val("");
+            $("#Amount").val("");
+            $("#DDNumber").val("");
+            $("#tergettedDue").text("");
+        });
+
+        $(".vs-custom-file-input").change(function (e) {
+
+            ShowLoader();
+
+            var fileData = new FormData();
+
+            var fileUpload = $(".vs-custom-file-input").get(0);
+            var files = fileUpload.files;
+
+            for (var i = 0; i < files.length; i++) {
+                fileData.append("File", files[i]);
+            }
+
+            $.ajax({
+                url: '@Url.Action("UploadDDFile", "Loan")',
+                type: "POST",
+                contentType: false,
+                processData: false,
+                data: fileData,
+                success: function (result) {
+
+                    $("#DDSavedFileName").val(result.ddSavedFileName);
+                    $("#DDFileName").val(result.ddOriginalFileName);
+                    $("#DDFileType").val(result.ddFileType);
+                    $("#ddSavedFileNamedata").text(result.ddOriginalFileName);
+                    $("#errorDDFileName").html("");
+
+                    HideLoader();
+
+                    $.notify("File Uploaded Successfully", "success");
+
+
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+
+
+        });
+    });
+    function Addpayment(encryptedmsg) {
+        var dd = {
+            "EncryptedPaymentstring": encryptedmsg
+        }
+        ShowLoader();
+        $.ajax({
+            type: 'POST',
+            dataType: "JSON",
+            contentType: "application/json",
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            cache: false,
+            url: '@Url.Action("MakePayment", "Loan")',
+            data: JSON.stringify(dd),
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                location.reload();
+                HideLoader();
+            }
+        });
+    }
+    function successPayment(e) {
+        if (!isNaN(e)) {
+            location.reload();
+        } else {
+            $.notify(e, "error");
+        }
+    }
+    function failurePayment(e) {
+        if (!isNaN(e)) {
+            location.reload();
+        } else {
+            $.notify(e, "error");
+        }
+    }
+    function Advancepayment(value, date, paymenttype) {
+        $("#modeltitle").text("Add Advance payment");
+        $("#amountFieledTextBox").text("Amount (Including Advance + current due)");
+        $("#paymentstring").val(value);
+        $("#PaymentDueDateinput").val(date);
+        $("#isAdvanceOrAdjustPayment").val(paymenttype);
+        $("#CurrentDate").show();
+        $("#PaymentDueDate").show();
+        $("#NoofDuesid").show();
+        $(".hidedd").show();
+        $("#isAdjustPayment").val(false);
+
+        $("#LoanCalculation_Form_Div").html();
+        $("#LoanCalculation_Form_Model").modal("show");
+    }
+    function Adjustmentpayment(value, date, paymenttype) {
+        $("#modeltitle").text("Add payment adjustment");
+        $("#amountFieledTextBox").text("Amount");
+        $("#paymentstring").val(value);
+        $("#PaymentDueDateinput").val(date);
+        $("#isAdvanceOrAdjustPayment").val(paymenttype);
+        $("#CurrentDate").show();
+        $("#PaymentDueDate").show();
+        $("#NoofDuesid").show();
+        $("#isAdjustPayment").val(true);
+        $(".hidedd").hide();
+
+        $("#LoanCalculation_Form_Div").html();
+        $("#LoanCalculation_Form_Model").modal("show");
+    }
+    function getnextduedate() {
+
+        var paymentstring = $("#paymentstring").val();
+        var fileData = new FormData();
+
+        fileData.append("paymentstring", paymentstring);
+        fileData.append("NoOfDues", $("#NoofDues").val());
+
+        $.ajax({
+            url: '@Url.Action("getnextduedate", "Loan")',
+            type: "POST",
+            contentType: false,
+            processData: false,
+            data: fileData,
+            success: function (result) {
+                $("#tergettedDue").text(result);
+            },
+            error: function (err) {
+                alert(err.statusText);
+            }
+        });
+
+    }
+    function AddBulkpayment(value, date, dueamount, paymenttype, isbulk) {
+        $("#paymentstring").val(value);
+        $("#amountFieledTextBox").text("Amount");
+        $("#PaymentDueDateinput").val(date);
+        $("#Amount").val(dueamount);
+        $("#isAdvanceOrAdjustPayment").val(paymenttype);
+        $("#isBulkPayment").val(isbulk);
+        $(".hidedd").show();
+        $("#isAdjustPayment").val(false);
+        if (isbulk == true) {
+            $("#modeltitle").text("Add bulk payment");
+            $("#CurrentDate").show();
+            $("#PaymentDueDate").hide();
+            $("#NoofDuesid").hide();
+            $("#NoofDuesid").hide();
+        } else {
+            $("#modeltitle").text("Add Regular payment");
+            $("#CurrentDate").hide();
+            $("#PaymentDueDate").show();
+            $("#NoofDuesid").show();
+            $("#NoofDuesid").hide();
+        }
+        $("#LoanCalculation_Form_Div").html();
+        $("#LoanCalculation_Form_Model").modal("show");
+    }
+</script>

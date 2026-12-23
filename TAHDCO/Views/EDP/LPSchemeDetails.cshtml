@@ -1,0 +1,272 @@
+﻿@model EDPModel
+
+@{
+    Layout = null;
+}
+
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header" data-i18n="landDetailsHeader">
+            Land Details
+        </h4>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.DetailsOfLandOwner, new { @class = "required", data_i18n = "detailsOfLandOwner" })
+                    @Html.TextBoxFor(m =>m.LPModel.DetailsOfLandOwner,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.DetailsOfLandOwner,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.ClassificationOfLand, new { @class = "required", data_i18n = "classificationOfLand" })
+                    @Html.DropDownListFor(m =>m.LPModel.ClassificationOfLand, Model.LPModel.ClassificationLandList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.ClassificationOfLand,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.District, new { @class = "required", data_i18n = "district" })
+                    @Html.DropDownListFor(m => m.LPModel.District,
+                             Model.LPModel.DistrictList,
+                             "Select District",
+                             new { @class = "form-select", id = "ddlLandDistrict" })
+                    @Html.ValidationMessageFor(m => m.LPModel.District, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.Taluk, new { @class = "required", data_i18n = "taluk" })
+                    @if (Model.MasterDetails.IsPrint)
+                    {
+                        var talukName = Model.LPModel.TalukList.FirstOrDefault(x => x.Value == Model.LPModel.Taluk.ToString())?.Text ?? "";
+                        <input type="text" class="form-control" readonly value="@talukName" />
+                    }
+                    else
+                    {
+                        @Html.DropDownListFor(m => m.LPModel.Taluk,
+                                 Model.LPModel.TalukList,
+                                 "Select Taluk",
+                                 new { @class = "form-select", id = "ddlLandTaluk" })
+                        @Html.ValidationMessageFor(m => m.LPModel.Taluk, "", new { @class = "text-danger" })
+                    }
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.Village, new { @class = "required", data_i18n = "village" })
+                    @Html.TextBoxFor(m =>m.LPModel.Village,  new { @class = "form-control",autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.Village,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.SurveyNumber, new { @class = "required", data_i18n = "surveyNumber" })
+                    @Html.TextBoxFor(m =>m.LPModel.SurveyNumber,  new { @class = "form-control",autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.SurveyNumber,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.Extend, new { @class = "required", data_i18n = "extent" })
+                    @Html.TextBoxFor(m => m.LPModel.Extend, new {
+                    @class = "form-control vs_number_only_field",
+                                        autocomplete = "off",
+                                        type = "number",
+                                        min = "0",
+                                        step = "1",
+                                        onkeypress = "return event.charCode >= 48 && event.charCode <= 57"
+                                        })
+                    @Html.ValidationMessageFor(m =>m.LPModel.Extend,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            @if (Model.MasterDetails.SchemeCode == "NNMT")
+            {
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.LPModel.DetailsOfDevelopmentActivities, new { @class = "required", data_i18n = "detailsOfDevelopmentActivities" })
+                        @Html.TextBoxFor(m =>m.LPModel.DetailsOfDevelopmentActivities,  new { @class = "form-control" ,  autocomplete ="off"})
+                        @Html.ValidationMessageFor(m =>m.LPModel.DetailsOfDevelopmentActivities,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.GuidelineValue, new { @class = "required", data_i18n = "guidelineValue" })
+                    @Html.TextBoxFor(m => m.LPModel.GuidelineValue, new { @class = "form-control vs_number_only_field", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.LPModel.GuidelineValue, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.MarketValue, new { @class = "required", data_i18n = "marketValue" })
+                    @Html.TextBoxFor(m => m.LPModel.MarketValue, new { @class = "form-control vs_number_only_field", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.LPModel.MarketValue, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.FairValue, new { data_i18n = "fairValue" })
+                    @Html.TextBoxFor(m => m.LPModel.FairValue, new { @class = "form-control vs_number_only_field", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.LPModel.FairValue, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.ForcedValue, new { data_i18n = "forcedValue" })
+                    @Html.TextBoxFor(m => m.LPModel.ForcedValue, new { @class = "form-control vs_number_only_field", autocomplete = "off" })
+                    @Html.ValidationMessageFor(m => m.LPModel.ForcedValue, "", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+        <h4 class="vs-sub-group-header" data-i18n="landSellerDetailsHeader">
+            Land Seller Details
+        </h4>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.OwnerName, new { @class = "required", data_i18n = "ownerName" })
+                    @Html.TextBoxFor(m =>m.LPModel.OwnerName,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.OwnerName,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.Street1, new { @class = "required", data_i18n = "street1" })
+                    @Html.TextBoxFor(m =>m.LPModel.Street1,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.Street1,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.Street2, new { @class = "required", data_i18n = "street2" })
+                    @Html.TextBoxFor(m =>m.LPModel.Street2,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.Street2,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.OwnerVillage, new { @class = "required", data_i18n = "ownerVillage" })
+                    @Html.TextBoxFor(m =>m.LPModel.OwnerVillage,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.OwnerVillage,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.OwnerSurveyNumber, new { @class = "required", data_i18n = "ownerSurveyNumber" })
+                    @Html.TextBoxFor(m =>m.LPModel.OwnerSurveyNumber,  new { @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.OwnerSurveyNumber,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.OwnerDistrict, new { @class = "required", data_i18n = "ownerDistrict" })
+                    @Html.DropDownListFor(m =>m.LPModel.OwnerDistrict, Model.LPModel.DistrictList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.OwnerDistrict,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.OwnerTaluk, new { @class = "required", data_i18n = "ownerTaluk" })
+                    @Html.DropDownListFor(m =>m.LPModel.OwnerTaluk, Model.LPModel.OnwerTalukList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.OwnerTaluk,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    @Html.LabelFor(m => m.LPModel.Pincode, new { @class = "required", data_i18n = "pincode" })
+                    @Html.TextBoxFor(m =>m.LPModel.Pincode,  new { @class = "form-control vs_number_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m =>m.LPModel.Pincode,"", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.MasterDetails.SchemeCode != "NSTFDC")
+{
+    <div class="col-lg-12 col-xs-12">
+        <div class="form-cont-sdw form-cont-sdw-common-fields">
+            <h4 class="vs-sub-group-header" data-i18n="landCostDetailsHeader">
+                Land Cost Details
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.LPModel.ProjectCost,  new { @class = "required", data_i18n = "projectCost" })
+                        @Html.TextBoxFor(m => m.LPModel.ProjectCost,  new { @class = "form-control vs_number_only_field" , autocomplete ="off", @onchange="changesum()"})
+                        @Html.ValidationMessageFor(m => m.LPModel.ProjectCost,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script type="text/javascript">
+    $(document).ready(function () {
+        // Function to load taluks for Land Details district
+        function loadLandTaluksByDistrict(districtId, selectedTalukId) {
+            var $landTaluk = $("#ddlLandTaluk");
+            $landTaluk.empty().append('<option value="">Select Taluk</option>');
+
+            if (districtId && districtId !== '') {
+                $.ajax({
+                    type: 'GET',
+                    cache: false,
+                    url: '@Url.Action("GetList", "Status")',
+                    data: {
+                        type: 'TALUK',
+                        schemeid: -2,
+                        isgeneral: 1,
+                        configid: districtId
+                    },
+                    success: function (data) {
+                        if (data && data.length > 0) {
+                            $.each(data, function (i, item) {
+                                var isSelected = (item.value == selectedTalukId);
+                                $landTaluk.append($('<option>', {
+                                    value: item.value,
+                                    text: item.text,
+                                    selected: isSelected
+                                }));
+                            });
+                        }
+                    },
+                    error: function () {
+                        console.log('Error loading land taluks');
+                    }
+                });
+            }
+        }
+
+        // Get initial land district and taluk values from model
+        var initialLandDistrictId = '@Model.LPModel.District';
+        var initialLandTalukId = '@Model.LPModel.Taluk';
+
+        // Set the initial land district value
+        if (initialLandDistrictId && initialLandDistrictId > 0) {
+            $("#ddlLandDistrict").val(initialLandDistrictId);
+        }
+
+        // If editing existing record, load taluks for the selected land district
+        if (initialLandDistrictId && initialLandDistrictId > 0) {
+            loadLandTaluksByDistrict(initialLandDistrictId, initialLandTalukId);
+        }
+
+        // On land district change, load taluks
+        $("#ddlLandDistrict").change(function () {
+            var districtId = $(this).val();
+            var currentTalukId = ''; // Don't preselect when changing district
+            loadLandTaluksByDistrict(districtId, currentTalukId);
+        });
+
+        // Owner District/Taluk functionality - KEEP YOUR EXISTING CODE AS IS
+        // Don't modify anything related to Owner District/Taluk
+    });
+</script>

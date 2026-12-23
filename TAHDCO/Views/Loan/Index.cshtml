@@ -1,0 +1,268 @@
+﻿@model LoanapplicationpaymentmasterModel
+
+@{
+    ViewData["Title"] = "Loan Calculation";
+}
+<style>
+    .form-control[readonly] {
+        background-color: #e9ecef;
+        opacity: 1;
+    }
+</style>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Loan Calculation</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+            <li>Loan Calculation</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <form class="configuration-form" id="payment" data-ajax="false" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure" asp-action="Paymentschedule" asp-controller="Loan">
+
+            @Html.HiddenFor(m=>m.Id)
+            @Html.HiddenFor(m=>m.LoanNumber)
+            @Html.HiddenFor(m=>m.RunningNumber)
+            @Html.HiddenFor(m=>m.Prefix)
+            @Html.HiddenFor(m=>m.Suffix)
+            @Html.HiddenFor(m=>m.MasterId)
+            @Html.HiddenFor(m=>m.HistoryCount)
+            @Html.HiddenFor(m=>m.PenaltyAmount)
+            @Html.HiddenFor(m=>m.PenaltyPercentage)
+            @Html.HiddenFor(m=>m.SubsidyPercentage)
+
+            <div class="container-fluid row">
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ActualFees,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.ActualFees, new { @class = "form-control" , autocomplete ="off" , @readonly="readonly",  @disabled="disabled"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.LoanApproved,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.LoanApproved, new { @class = "form-control" , autocomplete ="off" , @readonly="readonly", @disabled="disabled"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ApplicationNumber,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.ApplicationNumber, new { @class = "form-control" , autocomplete ="off" , @readonly="readonly",  @disabled="disabled"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ApplicantName,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.ApplicantName, new { @class = "form-control" , autocomplete ="off" , @readonly="readonly", @disabled="disabled"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SchemeId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.SchemeId, Model.SchemeList, new { @class = "form-select" , autocomplete ="off", @disabled="disabled"})
+                        @Html.ValidationMessageFor(m => m.SchemeId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.CommunityId,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.CommunityId, Model.CommunityList, new { @class = "form-select" , autocomplete ="off", @disabled="disabled"})
+                        @Html.ValidationMessageFor(m => m.CommunityId,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.LoanSanctionedAmount,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.LoanSanctionedAmount, new { @class = "form-control vs_number_only_field" , autocomplete ="off" , @onkeyup="fetchSubsidyDetails()"})
+                        @Html.ValidationMessageFor(m => m.LoanSanctionedAmount,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.SubsidyAmount,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.SubsidyAmount, new { @class = "form-control vs_number_only_field" , autocomplete ="off", @readonly="readonly"})
+                        @Html.ValidationMessageFor(m => m.SubsidyAmount,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.LoanAmount,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.LoanAmount, new { @class = "form-control vs_number_only_field"  , autocomplete ="off", @readonly="readonly"})
+                        @Html.ValidationMessageFor(m => m.LoanAmount,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.InterestPercentage,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.InterestPercentage, new { @class = "form-control vs_number_only_field" , autocomplete ="off", @readonly="readonly"})
+                        @Html.ValidationMessageFor(m => m.InterestPercentage,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.LoanTenureMax,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.LoanTenureMax, new { @class = "form-control vs_number_only_field" , autocomplete ="off", @readonly="readonly"})
+                        @Html.ValidationMessageFor(m => m.LoanTenureMax,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.LoanPaymentTenureChosen,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.LoanPaymentTenureChosen, new { @class = "form-control vs_number_only_field" , autocomplete ="off" , @onkeyup="fetchSubsidyDetails()"})
+                        @Html.ValidationMessageFor(m => m.LoanPaymentTenureChosen,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.EMIStartsFrom,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.EMIStartsFrom, new { @class = "form-control" , autocomplete ="off" , @onchange="fetchSubsidyDetails()"})
+                        @Html.ValidationMessageFor(m => m.EMIStartsFrom,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.LoanScheduledType,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.LoanScheduledType, Model.LoanScheduledTypeList, new { @class = "form-select" , autocomplete ="off" , @onchange="fetchSubsidyDetails()"})
+                        @Html.ValidationMessageFor(m => m.LoanScheduledType,"", new { @class = "text-danger error_message_box"})
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-3" align="right">
+                <div class="form-group btn-container">
+                    <button type="button" onclick="generateSchedule()" class="btn btn-secondary">Generate Schedule</button>
+                    @if (Model.HistoryCount == 0)
+                    {
+                        <button type="submit" id="loanform" hidden class="btn btn-primary">Submit</button>
+                        <button type="button" onclick="formsubmit()" id="submitbtnenable" class="btn btn-primary">Submit</button>
+                    }
+                </div>
+            </div>
+            <div id="paymentlist">
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        generateSchedule();
+        var minDate = new Date(2000, 1, 1);
+        $('#EMIStartsFrom').daterangepicker({
+            timePicker: false,
+            singleDatePicker: true,
+            showDropdowns: true,
+            minDate: minDate,
+            locale: {
+                format: 'DD/MM/YYYY hh:mm A'
+            }
+        });
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+    });
+    function formsubmit() {
+        var isvosoble = $('#loansummary').is(":visible");
+        if (isvosoble) {
+            $("#loanform").click();
+        } else {
+            $.notify("Please generate a schedule and submit!", "warning");
+        }
+
+    }
+    function generateSchedule() {
+
+        $("#submitbtnenable").attr("disabled", true);
+        $.ajax({
+            type: 'POST',
+            cache: false,
+            url: '@Url.Action("getPaymentschedule", "Loan")',
+            data: new FormData(document.querySelector('#payment')),
+            async: true,
+            traditional: false,
+            processData: false,
+            contentType: false,
+            onbegin: function () {
+            },
+            success: function (data) {
+                $("#paymentlist").html("");
+                $("#paymentlist").html(data);
+                $("#submitbtnenable").attr("disabled", false);
+            },
+            error: function (data) {
+                HideLoader(); $.notify("Failed to fetch, Please try again!", "error");
+            }
+        });
+    }
+    function fetchSubsidyDetails() {
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("getSubsidyDetails", "Loan")',
+            data: { LoanSanctionedAmount: Number($("#LoanSanctionedAmount").val()), schemeid: Number($("#SchemeId").val()), communityid: Number($("#CommunityId").val()) },
+            async: true,
+            onbegin: function () {
+            },
+            success: function (data) {
+                if (data != null && data.rangeList != null) {
+                    var rangedata = data.rangeList[0];
+                    if (Number($("#Id").val()) == 0) {
+                        if (rangedata.subsidyAmount <= 0) {
+                            var LoanSanctionedAmount = Number($("#LoanSanctionedAmount").val())
+                            var loanmount = LoanSanctionedAmount * Number(rangedata.subsidyPercentage) * 0.01;
+                            $("#SubsidyAmount").val(loanmount);
+                        } else {
+
+                            $("#SubsidyAmount").val(rangedata.subsidyAmount);
+                        }
+                    }
+                    $("#InterestPercentage").val(rangedata.loanInterestBeneficiary);
+                    $("#PenaltyAmount").val(rangedata.penaltyAmount);
+                    $("#PenaltyPercentage").val(rangedata.penaltyPercentage);
+                    $("#SubsidyPercentage").val(rangedata.subsidyPercentage);
+                    $("#LoanTenureMax").val(rangedata.loanMaxDuration);
+                    var loan = Number($("#LoanSanctionedAmount").val()) - Number($("#SubsidyAmount").val())
+                    if (loan <= 0) {
+                        $("#LoanAmount").val(0);
+                    } else {
+                        $("#LoanAmount").val(loan);
+                    }
+                } else {
+                    $("#SubsidyAmount").val("");
+                    $("#InterestPercentage").val("");
+                    $("#LoanTenureMax").val("");
+                    $("#LoanAmount").val("");
+                }
+                generateSchedule();
+            },
+            error: function (data) {
+                HideLoader(); $.notify("Failed to fetch, Please try again!", "error");
+                generateSchedule();
+            }
+        });
+    }
+    function success(e) {
+        $("#paymentlist").html(e);
+        //if (e > 0) {
+        //    //$.notify("Saved Successfully", "success");
+        //}
+        //else {
+
+        //    $.notify("Failed to Save, Please try again!", "error");
+        //}
+    }
+    function failure() {
+
+        $.notify("Something went wrong, Please try again!", "error");
+    }
+</script>

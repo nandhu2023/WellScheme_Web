@@ -1,0 +1,260 @@
+﻿@{
+    AppGeneralSettings brand = GeneralConfigService.GetSettings();
+}
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <partial name="_BrandingHead" model='new TAHDCO.Models.BrandingHeadOptions { Title = brand.ShortName, Description = "", IncludeTheme = false }' />
+    <style>
+        .Box_Body_Section {
+            margin: 10px 10px 10px 10px;
+        }
+
+        .required:after {
+            content: " *";
+            color: #f00;
+        }
+
+        .AlignCenter {
+            text-align: center;
+        }
+
+        .AlignRight {
+            text-align: right;
+        }
+
+        .IncidentCount_Style {
+            /*padding:10px;*/
+            border-radius: 50%;
+            display: inline-block;
+            padding-left: 8px;
+            padding-right: 10px;
+            text-align: center;
+            color: #fff !important;
+            background-color: #f44336 !important;
+        }
+
+        .vs-sub-group-header {
+            background: #06568e;
+            color: #FFFFFF;
+            padding: 15px;
+            font-size: 16px;
+            margin: 10px 0px 20px 0px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .dropdown-menu {
+            padding: 10px !important;
+            width: fit-content !important;
+        }
+
+        .multiselect-container .multiselect-filter >
+        input.multiselect-search {
+            padding-left: 2rem !important;
+        }
+
+        .multiselect-native-select > .btn-group {
+            width: 100% !important;
+        }
+
+        .multiselect-native-select >
+        .btn-group > button {
+            text-align: left !important;
+        }
+
+        .multiselect-native-select >
+        .btn-group > .multiselect-container {
+            width: 100% !important;
+        }
+
+        .multiselect-native-select >
+        .btn-group > .multiselect-container >
+        .multiselect-option {
+            overflow: hidden;
+        }
+
+        .header_logo_single {
+            position: absolute !important;
+            top: 4px !important;
+            height: 62px !important;
+            left: 8px !important;
+        }
+
+        .header_name_with_logo {
+            float: right;
+            font-size: 35px;
+            font-weight: bold;
+            color: #a84c4c;
+        }
+
+        .header_logo_single_sd {
+            position: relative !important;
+            top: -10px !important;
+            height: 62px !important;
+            left: -10px !important;
+        }
+
+        .header_name_with_logo_sd {
+            font-size: 35px;
+            font-weight: bold;
+            color: #a84c4c;
+        }
+
+        /* Basic card styles */
+        .card {
+            /* Adjust width as needed */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin: 20px;
+            background-color: #fff;
+        }
+
+        .card-header {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .card-body {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        /* Example of hover effect */
+        .card:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Example of a button inside the card */
+        .card-button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .card-button:hover {
+            background-color: #0056b3;
+        }
+
+        .row {
+            margin-right: -15px;
+            /* Adjust based on your gutter requirements */
+            margin-left: -15px;
+            /* Adjust based on your gutter requirements */
+        }
+
+        /* Basic column styles */
+        .col-6 {
+            flex: 0 0 47%;
+            /* Flex basis for half-width columns */
+            max-width: 50%;
+            min-width: 47%;
+            /* Max width for half-width columns */
+            padding-right: 15px;
+            /* Adjust based on your gutter requirements */
+            padding-left: 15px;
+            /* Adjust based on your gutter requirements */
+        }
+
+        /* Responsive breakpoints */
+        @@media (max-width: 768px) {
+            .col-6 {
+                flex: 0 0 100% !important;
+                /* Full width on smaller screens */
+                width: 100% !important;
+                /* Full width on smaller screens */
+            }
+        }
+
+        .mb-4 {
+            margin-bottom: 1.5rem;
+            /* Adjust the margin-bottom value as needed */
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ccc;
+            /* Default border for the table */
+        }
+
+        /* Basic table cell styles */
+        th,
+        td {
+            border: 1px solid #ccc;
+            /* Default border for table cells */
+            padding: 8px;
+            /* Adjust padding as needed */
+            text-align: left;
+            /* Adjust text alignment */
+        }
+
+        /* Styling for table header */
+        th {
+            background-color: #f2f2f2;
+            /* Background color for table header */
+            font-weight: bold;
+            /* Font weight for table header */
+        }
+
+        /* Styling for table rows */
+        tr {
+            background-color: #fff;
+            /* Background color for table rows */
+        }
+
+            /* Example of hover effect on table rows */
+        tr:hover {
+            background-color: #f5f5f5;
+            /* Hover background color */
+        }
+
+        .label-bold {
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="material-half-bg">
+    <div class="header" style="padding: 0px 0px; margin-bottom:5px;">
+        <div class="logo-div">
+            <div class="container-fluid">
+                <div class="">
+                    <div class="logo_txt col-sm-12 col-md-8">
+                        <div style="text-align: center;">
+                            <h1>@brand.ShortName</h1>
+                            <p><strong>@brand.OrganizationName</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="Box_Body_Section">
+        <div class="">
+            @RenderBody()
+        </div>
+    </div>
+
+</body>
+</html>

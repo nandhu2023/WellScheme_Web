@@ -1,0 +1,121 @@
+﻿@model ConfigHelpDocumentViewModel
+@{
+    ViewData["Title"] = "Help";
+    Layout = "_WelcomeLayout";
+}
+
+<style>
+    .SchemeLink{
+        padding:10px;
+        margin:10px;
+        text-align:center;
+        border:1px solid gray;
+        background-color:#1a6194;
+        font-size:20px;
+        color:white;
+        font-weight:700;
+        cursor:pointer;
+    }
+
+    .SchemeLink:hover{
+            background-color: #124a72;
+    }
+</style>
+
+<!-- Modal -->
+<div id="HelpDocument_Model" class="modal fade" style="opacity: 1 !important;" role="dialog">
+    <div class="modal-dialog" style="max-width: 95%;">
+        <div class="modal-content">
+            <div class="modal-header" style="display:block!important;">
+                <button type="button" class="close" id="HelpDocument_Model_Close_btn" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title HelpDocument_Model_title"></h4>
+            </div>
+            <div class="modal-body" id="HelpDocument_Div" style="overflow-x:scroll;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="SchemeLinkContainer">
+        <br />
+        @if (Model != null && Model.RoleList != null && Model.RoleList.Count > 0)
+        {
+            foreach (KeyValuePairs item in Model.RoleList)
+            {
+                <div class="SchemeLink" onclick="ShowModel(@item.Int_Value, '@item.String_Key', 'ROLE')">@item.String_Key</div>
+            }
+        }
+        <br />
+        @if (Model != null && Model.GeneralList != null && Model.GeneralList.Count > 0)
+        {
+            foreach (KeyValuePairs item in Model.GeneralList)
+            {
+                <div class="SchemeLink" onclick="ShowModel(@item.Int_Value, 'How to apply for a scheme', 'GENERAL')">@item.String_Key</div>
+            }
+        }
+        <br />
+        @if (Model != null && Model.SchemeList != null && Model.SchemeList.Count > 0)
+        {
+            foreach(KeyValuePairs item in Model.SchemeList)
+            {
+                <div class="SchemeLink" onclick="ShowModel(@item.Int_Value, '@item.String_Key', 'SCHEME')">@item.String_Code</div>
+            }
+        }
+        @if ((Model?.RoleList == null || Model.RoleList.Count == 0)
+            && (Model?.GeneralList == null || Model.GeneralList.Count == 0)
+            && (Model?.SchemeList == null || Model.SchemeList.Count == 0))
+        {
+            <div class="alert alert-info text-center mt-4">No help documents are configured yet.</div>
+        }
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+
+        $('#HelpDocument_Model').modal({ backdrop: 'static', keyboard: false });
+        $("#HelpDocument_Model_Close_btn").click(function () {
+            $("#HelpDocument_Div").html("");
+            $(".HelpDocument_Model_title").html("");
+            $("#HelpDocument_Model").modal("hide");
+        });
+        $("#HelpDocument_Model").on("hidden.bs.modal", function () {
+            $("#HelpDocument_Div").html("");
+            $(".HelpDocument_Model_title").html("");
+        });
+
+    });
+
+    function ShowModel(id, name, type) {
+
+        $(".HelpDocument_Model_title").html("Help Document - " + name);
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("HelpPagePopup", "Home")',
+            data: { Id: id, Name: name, Type: type },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#HelpDocument_Div").html("");
+                $("#HelpDocument_Div").html(data);
+
+                $("#HelpDocument_Model").modal("show");
+            }
+        });
+    }
+
+    function Downloaditem(savedfileNAme, originalfileNAme) {
+        window.open("/Home/DownloadHelpDocumentConfig?" + $.param({ savedfileNAme: savedfileNAme, originalfileNAme: originalfileNAme }));
+    }
+
+    function PlayVideo(path, name) {
+        $("#VideoTitle").text(name);
+        $("#IframeVideoTag").attr("src", path);
+    }
+</script>
+

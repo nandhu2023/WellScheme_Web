@@ -1,0 +1,187 @@
+﻿@model IEnumerable<SelectListItem>
+@{
+    ViewData["Title"] = "Status Mapping";
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Scheme Configuration</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+            <li>Scheme Configuration</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-4">
+                    <div class="form-group">
+                        <label class="required" for="Scheme">Scheme </label>
+                        @Html.DropDownList("SchemeId", Model.ToList(), new { @class = "form-select", autocomplete = "off" })
+                    </div>
+                    <div class="form-group">
+                        <label class="required" for="Status">Status </label>
+                        @Html.ListBox("StatusId", new List<SelectListItem>(), new { @class = "form-select", autocomplete = "off" })
+                    </div>
+                    <div class="form-group">
+                        <br />
+                        <button class="btn btn-success" type="button" id="SetStatusBtn" onclick="SetStatus();">Set Status</button>
+                    </div>
+                </div>
+                <div id="formdata" class="col-4"></div>
+                <div class="col-4" style="margin-top:50px;">
+                    <br />
+                    <button class="btn btn-success" type="button" id="saveBtn" onclick="SaveOrder();">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#saveBtn").hide();
+
+        $("#StatusId").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+
+        $("#SchemeId").change(function () {
+            if (Number($(this).val()) > 0) {
+                LoadStatus(Number($(this).val()));
+                LoadStatusView(Number($(this).val()));
+                $("#saveBtn").show();
+            } else {
+                $("#saveBtn").hide();
+                $("#StatusId").html("");
+                $('#StatusId').multiselect('destroy');
+                $("#StatusId").multiselect({
+                    nonSelectedText: 'Select',
+                    enableCaseInsensitiveFiltering: true,
+                    disableIfEmpty: true,
+                    enableClickableOptGroups: true,
+                    enableCollapsibleOptGroups: true,
+                    enableFiltering: true,
+                    includeSelectAllOption: true,
+                });
+            }
+        });
+
+        // $("#StatusId").change(function () {
+        //     SetStatus();
+        // });
+
+    });
+
+    function SetStatus() {
+        if (Number($("#SchemeId").val()) > 0) {
+
+            var val = $("#StatusId").val();
+            var StageShortOrderString = JSON.stringify(val);
+
+            // console.log(StageShortOrderString);
+            // console.log(val);
+
+            if (val.length > 0) {
+
+                $.ajax({
+                    type: 'GET',
+                    cache: false,
+                    url: '@Url.Action("SchemeStatusConfigurationView", "Settings")',
+                    data: { statusIds: val, SchemeId: $("#SchemeId").val() },
+                    async: false,
+                    traditional: true,
+                    success: function (data) {
+
+                        $("#formdata").html(data);
+                    }
+                });
+            }
+
+        } else {
+            alert("Please select scheme");
+        }
+    }
+
+    function LoadStatus(SchemeId) {
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetSelectedStatusList", "Settings")',
+            data: { schemeId: SchemeId },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#StatusId").html("");
+                $('#StatusId').multiselect('destroy');
+
+                var optionString = "";
+
+                for (let i = 0; i < data.length; i++) {
+
+                    if (Number(data[i].mappingId) > 0) {
+                        optionString += "<option value='" + data[i].id + "' selected>" + data[i].statusName + "</option>";
+                    } else {
+                        optionString += "<option value='" + data[i].id + "'>" + data[i].statusName + "</option>";
+                    }
+                }
+
+                $("#StatusId").html(optionString);
+                $("#StatusId").multiselect({
+                    nonSelectedText: 'Select',
+                    enableCaseInsensitiveFiltering: true,
+                    disableIfEmpty: true,
+                    enableClickableOptGroups: true,
+                    enableCollapsibleOptGroups: true,
+                    enableFiltering: true,
+                    includeSelectAllOption: true,
+                });
+            }
+        });
+    }
+
+    function LoadStatusView(SchemeId) {
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("SchemeStatusConfigurationView", "Settings")',
+            data: { schemeId: SchemeId },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#formdata").html(data);
+            }
+        });
+    }
+
+    function success(e) {
+        if (e > 0) {
+            $.notify("Saved Successfully", "success");
+        }
+        else {
+
+            $.notify("Failed to Save, Please try again!", "error");
+        }
+    }
+    function failure() {
+
+        $.notify("Something went wrong, Please try again!", "error");
+    }
+
+</script>

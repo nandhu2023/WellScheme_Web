@@ -1,0 +1,150 @@
+﻿@model LoanCalculationConfigInRangeModel
+
+@{
+    Layout = null;
+    List<string> NSFDC_schemes = new List<string> { "NSFDC-TL", "NSFDC-MCF", "NSFDC-MSY", "NSFDC-MAY", "NSFDC-LVY", "NSFDC-GBS", "NSFDC-SUY", "NSFDC-ELS",
+    "NSKFDC-MSY", "NSKFDC-MAY", "NSKFDC-MCF", "NSKFDC-GTL", "NSKFDC-EL", "NSKFDC-SUY", "NSKFDC-SPUC", "NSKFDC-SPSRV", "NSKFDC-SM", "NSKFDC-GB", "NSKFDC-SDT",
+    "NSTFDC-TL", "NSTFDC-AMSY", "NSTFDC-ASRY", "NSTFDC-TFDES", "NSTFDC-MCSFSGH" };
+}
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<style>
+    .form-group {
+        margin-bottom: 10px;
+    }
+</style>
+<form class="configuration-form" data-ajax="true" data-ajax-method="post" data-ajax-success="successRange" data-ajax-failure="failureRange" asp-action="LoanCalculationRangeView" asp-controller="Settings">
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m=>m.Id)
+    @Html.HiddenFor(m=>m.LoanCalculationConfigurationId, new {id="idd"})
+
+    <div class="row">
+
+        <div class="col-md-12 col-lg-12 col-sm-12">
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.LoanAmountRangeFrom,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanAmountRangeFrom,  new { @class = "required form-control vs_decimal_only_field", @onkeyup="$('#Validationmsgs').text('')"})
+                    @Html.ValidationMessageFor(m => m.LoanAmountRangeFrom,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.LoanAmountRangeTo,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanAmountRangeTo,  new { @class = "required form-control vs_decimal_only_field", @onkeyup="$('#Validationmsgs').text('')"})
+                    @Html.ValidationMessageFor(m => m.LoanAmountRangeTo,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            @if (NSFDC_schemes.Contains(Model.SchemeCode))
+            {
+                <div class="form-group row">
+                    <div class="col-md-6 col-sm-12">
+                        @Html.LabelFor(m => m.LoanMaxApprovalPercentage,  new { @class = "required"})
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        @Html.TextBoxFor(m => m.LoanMaxApprovalPercentage,  new { @class = "required form-control vs_decimal_only_field"})
+                        @Html.ValidationMessageFor(m => m.LoanMaxApprovalPercentage,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-6 col-sm-12">
+                        @Html.LabelFor(m => m.Gender,  new { @class = "required"})
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                        @Html.DropDownListFor(m => m.Gender, Model.GenderList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Gender,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+            }
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.SubsidyPercentage,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.SubsidyPercentage,  new { @class = "required form-control vs_decimal_only_field"})
+                    @Html.ValidationMessageFor(m => m.SubsidyPercentage,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.SubsidyAmount,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.SubsidyAmount,  new { @class = "required form-control vs_decimal_only_field"})
+                    @Html.ValidationMessageFor(m => m.SubsidyAmount,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.LoanInterestSCA,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanInterestSCA,  new { @class = "required form-control vs_decimal_only_field"})
+                    @Html.ValidationMessageFor(m => m.LoanInterestSCA,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.LoanInterestBeneficiary,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanInterestBeneficiary,  new { @class = "required form-control vs_decimal_only_field"})
+                    @Html.ValidationMessageFor(m => m.LoanInterestBeneficiary,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.LoanMaxDuration,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.LoanMaxDuration,  new { @class = "required form-control vs_decimal_only_field"})
+                    @Html.ValidationMessageFor(m => m.LoanMaxDuration,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.PaymentInterval,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.DropDownListFor(m => m.PaymentInterval, Model.PaymentIntervalList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.PaymentInterval,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.PenaltyPercentage,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.PenaltyPercentage,  new { @class = "required form-control vs_decimal_only_field"})
+                    @Html.ValidationMessageFor(m => m.PenaltyPercentage,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.PenaltyAmount,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.PenaltyAmount,  new { @class = "required form-control vs_decimal_only_field"})
+                    @Html.ValidationMessageFor(m => m.PenaltyAmount,"", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12" align="right">
+        <br />
+        <p id="Validationmsgs" style="font-size: large;" class="text-danger"></p>
+        <div class="form-group btn-container">
+            <button type="submit" class="btn btn-success">Save</button>
+            <button type="button" onclick="$('#LoanRangeCalculation_Form_Model_Close_btn').click()" class="btn btn-secondary" id="ResetButon">Cancel</button>
+        </div>
+    </div>
+</form>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+    });
+</script>

@@ -1,0 +1,653 @@
+﻿@model TAHDCO.Models.GeneralConfigurationPageModel
+@using K = global::Model.Constants.GeneralConfigConstants
+@{
+    ViewData["Title"] = "General Configuration";
+    AppGeneralSettings branding = Model.Branding;
+    bool canEdit = Model.CanEditBranding;
+    string? disabledVal = canEdit ? null : "disabled";
+    const string NoImage = "No Image";
+
+    GeneralConfigField F(string key) => GeneralConfigCatalog.Find(key)!;
+}
+
+@{
+    // ---- Field label; a red * marks a value that cannot be left empty ----
+    void FieldLabel(GeneralConfigField field, bool required)
+    {
+        <label class="config-label">
+            @field.Label
+            @if (required)
+            {
+                <span class="required-star" title="Mandatory">*</span>
+            }
+        </label>
+    }
+
+    // ---- What an image box shows when nothing is uploaded ----
+    // The loader falls back to the default animated loader (js/loaderinitscript.js), so it is previewed here.
+    void EmptyPreview(string key)
+    {
+        if (key == K.ApplicationLoaderLogo)
+        {
+            <div class="gc-default-loader" title="Default loader (used when no loader image is uploaded)">
+                <div class="sk-double-bounce"><div class="sk-child sk-double-bounce1"></div><div class="sk-child sk-double-bounce2"></div></div>
+                <span>Default</span>
+            </div>
+        }
+        else
+        {
+            <span class="no-image">@NoImage</span>
+        }
+    }
+
+    // ---- Text / textarea field: label, input with attached Save button, hint ----
+    void TextField(string key, string colClass, int rows = 0, string? placeholder = null)
+    {
+        GeneralConfigField field = F(key);
+        string value = branding.Raw(key);
+        string inputType = field.FieldType == GeneralConfigFieldType.Email ? "email" : field.FieldType == GeneralConfigFieldType.Url ? "url" : "text";
+        <div class="@colClass gc-field" data-key="@key" data-type="@field.FieldType">
+            @{ FieldLabel(field, field.IsMandatory); }
+            <div class="input-group">
+                @if (rows > 0)
+                {
+                    <textarea class="form-control gc-value" rows="@rows" maxlength="@field.MaxLength" placeholder="@placeholder" disabled="@disabledVal">@value</textarea>
+                }
+                else
+                {
+                    <input type="@inputType" class="form-control gc-value" value="@value" maxlength="@field.MaxLength" placeholder="@placeholder" disabled="@disabledVal" />
+                }
+                <button type="button" class="btn btn-save-field gc-save" disabled="@disabledVal">Save</button>
+            </div>
+            <div class="config-help-text">@field.Hint</div>
+        </div>
+    }
+
+    // ---- Image field: preview, Upload / Remove, hint (no path box) ----
+    void ImageField(string key, string colClass, string hint, bool wide = false)
+    {
+        GeneralConfigField field = F(key);
+        string value = branding.Raw(key);
+        <div class="@colClass gc-field" data-key="@key" data-type="Image">
+            @{ FieldLabel(field, field.IsMandatory); }
+            <template class="gc-empty">@{ EmptyPreview(key); }</template>
+            <div class="file-upload-wrapper">
+                <div class="img-preview-box gc-preview @(wide ? "img-preview-wide" : "")">
+                    @if (!string.IsNullOrWhiteSpace(value))
+                    {
+                        <img src="@value" alt="" />
+                    }
+                    else
+                    {
+                        EmptyPreview(key);
+                    }
+                </div>
+                <div>
+                    <input type="file" class="gc-file" accept="@field.AllowedExtensions" disabled="@disabledVal" />
+                    <div class="upload-actions">
+                        <button type="button" class="btn btn-upload-asset gc-upload" disabled="@disabledVal"><i class="fa fa-upload"></i> Upload</button>
+                        @if (!field.IsMandatory)
+                        {
+                            <button type="button" class="btn btn-remove-asset gc-remove" disabled="@disabledVal" style="@(string.IsNullOrWhiteSpace(value) ? "display:none;" : "")"><i class="fa fa-trash"></i> Remove</button>
+                        }
+                    </div>
+                    <div class="config-help-text">@hint</div>
+                </div>
+            </div>
+        </div>
+    }
+
+    // ---- Colour field: picker + hex, Save, Reset ----
+    void ColorField(string key)
+    {
+        GeneralConfigField field = F(key);
+        string value = branding.ThemeColor(key);
+        <div class="col-md-4 gc-field" data-key="@key" data-type="Color">
+            @* A colour cannot be saved empty (Reset restores the default), so it is always required *@
+            @{ FieldLabel(field, true); }
+            <div class="input-group">
+                <input type="color" class="form-control form-control-color gc-color-picker" value="@value" disabled="@disabledVal" />
+                <input type="text" class="form-control gc-value gc-hex" value="@value" maxlength="7" data-default="@field.DefaultValue" disabled="@disabledVal" />
+                <button type="button" class="btn btn-save-field gc-save" disabled="@disabledVal">Save</button>
+                <button type="button" class="btn btn-reset-field gc-reset" title="Default @field.DefaultValue" disabled="@disabledVal">Reset</button>
+            </div>
+            <div class="config-help-text">@field.Hint</div>
+        </div>
+    }
+}
+
+<style>
+    .config-card { background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 25px; border: 1px solid #e5e7eb; }
+    .config-card-header { padding: 16px 20px; background: #f8fafc; border-bottom: 1px solid #e5e7eb; border-top-left-radius: 8px; border-top-right-radius: 8px; }
+    .config-card-header h4 { margin: 0; font-size: 17px; font-weight: 700; color: var(--theme-primary, #063553); }
+    .config-card-header h4 i { margin-right: 6px; }
+    .config-card-body { padding: 24px 24px 6px; }
+    .config-card-body .row > .gc-field,
+    .config-card-body .row > .rule-col { margin-bottom: 22px; }
+    .config-label { font-weight: 600; color: #334155; margin-bottom: 6px; display: block; }
+    .config-help-text { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .config-card .input-group > .form-control { border-color: #cbd5e1; }
+    .config-card .input-group > textarea.form-control { resize: vertical; }
+    .btn-save-field { background-color: #10b981; border-color: #10b981; color: #fff; font-weight: 700; min-width: 72px; }
+    .btn-save-field:hover, .btn-save-field:focus { background-color: #059669; border-color: #059669; color: #fff; }
+    .btn-reset-field { background: #fff; border: 1px solid #cbd5e1; color: #475569; font-weight: 600; }
+    .btn-reset-field:hover { background: #f1f5f9; color: #1e293b; }
+    .required-star { color: #dc2626; font-weight: 700; }
+    .gc-default-loader { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.7); }
+    .gc-default-loader .sk-double-bounce { width: 30px; height: 30px; margin: 0; }
+    .gc-default-loader span { font-size: 10px; color: #fff; margin-top: 4px; letter-spacing: .3px; }
+    .file-upload-wrapper { display: flex; align-items: flex-start; }
+    .file-upload-wrapper input[type="file"] { display: none; }
+    .img-preview-box { width: 90px; height: 70px; border: 2px dashed #cbd5e1; border-radius: 6px; display: flex; align-items: center; justify-content: center; background: #f8fafc; overflow: hidden; margin-right: 15px; flex-shrink: 0; }
+    .img-preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .img-preview-box.img-preview-wide { width: 120px; height: 75px; }
+    .img-preview-box.img-preview-wide img { width: 100%; height: 100%; object-fit: cover; }
+    .img-preview-box .no-image { font-size: 11px; color: #94a3b8; }
+    .upload-actions { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+    .btn-upload-asset, .btn-remove-asset { font-size: 12px; font-weight: 600; padding: 4px 14px; border-radius: 4px; background: #fff; border: 1px solid; border-bottom-width: 3px; }
+    .btn-upload-asset { color: #0f766e; border-color: #0f766e; }
+    .btn-upload-asset:hover { background: #0f766e; color: #fff; }
+    .btn-remove-asset { color: #ef4444; border-color: #ef4444; }
+    .btn-remove-asset:hover { background: #ef4444; color: #fff; }
+    .gc-subhead { color: var(--theme-primary, #063553); font-weight: 600; font-size: 16px; margin: 0 0 14px; padding-top: 16px; border-top: 1px dashed #cbd5e1; }
+    .gc-color-picker { max-width: 52px; padding: 4px; }
+    .gc-hex { font-family: monospace; }
+    .theme-preview { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: -4px 0 20px; }
+    .theme-preview span { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 16px; border-radius: 6px; color: #fff; font-size: 12px; font-weight: 600; }
+    .gc-notice { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; padding: 10px 14px; border-radius: 6px; margin-bottom: 18px; }
+    .btn-save-all { background: var(--theme-primary, #063553); border-color: var(--theme-primary, #063553); color: #fff; font-weight: 700; padding: 8px 18px; }
+    .btn-save-all:hover { background: var(--theme-accent, #86c043); border-color: var(--theme-accent, #86c043); color: #fff; }
+    .rule-row { align-items: center; }
+</style>
+
+<div class="tile">
+    @Html.AntiForgeryToken()
+    <div class="col-lg-12 col-xs-12">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+                <h1 style="margin-bottom: 5px;">General Configuration</h1>
+                <ul class="breadcrumb" style="margin-bottom: 10px;">
+                    <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+                    <li>General Configuration</li>
+                </ul>
+            </div>
+            @if (canEdit)
+            {
+                <div>
+                    <button type="button" class="btn btn-save-all" id="btnSaveAllBranding"><i class="fa fa-save"></i> Save All Settings</button>
+                </div>
+            }
+        </div>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+
+    <div class="dash-box">
+        <div class="container-fluid">
+
+            @if (!canEdit)
+            {
+                <div class="gc-notice">Branding settings can be changed by a Super Admin only. They are shown here read-only.</div>
+            }
+
+            <!-- Section 1: Application Titles & Branding Text -->
+            <div class="config-card">
+                <div class="config-card-header"><h4><i class="fa fa-font"></i> Application Titles &amp; Branding Text</h4></div>
+                <div class="config-card-body">
+                    <div class="row">
+                        @{ TextField(K.ApplicationTitle1, "col-md-3"); }
+                        @{ TextField(K.ApplicationTitle2, "col-md-3"); }
+                        @{ TextField(K.ApplicationTitle3, "col-md-3"); }
+                        @{ TextField(K.ApplicationPrefix, "col-md-3"); }
+                    </div>
+                    <div class="row">
+                        @{ TextField(K.ApplicationTitle1Tamil, "col-md-3"); }
+                        @{ TextField(K.ApplicationTitle2Tamil, "col-md-3"); }
+                        @{ TextField(K.MetaDescription, "col-md-6"); }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Logos, Favicon & Loader Assets -->
+            <div class="config-card">
+                <div class="config-card-header"><h4><i class="fa fa-image"></i> Logos, Favicon &amp; Loader Assets</h4></div>
+                <div class="config-card-body">
+                    <div class="row">
+                        @{ ImageField(K.ApplicationLogo, "col-md-6 col-lg-4", "PNG, JPG, SVG (Max 5MB)"); }
+                        @{ ImageField(K.HeaderLeftLogo, "col-md-6 col-lg-4", "Government/Partner Logo"); }
+                        @{ ImageField(K.HeaderRightLogo, "col-md-6 col-lg-4", "Corporate/Brand Logo"); }
+                        @{ ImageField(K.Favicon, "col-md-6 col-lg-4", "Browser icon (.ico or .png)"); }
+                        @{ ImageField(K.ApplicationLoaderLogo, "col-md-6 col-lg-4", "GIF, PNG, SVG loader animation (default loader when empty)"); }
+                        @{ ImageField(K.FooterLogo, "col-md-6 col-lg-4", "Shown above the footer text"); }
+                        @{ ImageField(K.SidebarLogo, "col-md-6 col-lg-4", "Staff header/sidebar top-left logo"); }
+                        @{ ImageField(K.LoginLogo, "col-md-6 col-lg-4", "Login page logo (uses Header Right Logo when empty)"); }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Footer & Contact Details -->
+            <div class="config-card">
+                <div class="config-card-header"><h4><i class="fa fa-info-circle"></i> Footer &amp; Contact Details</h4></div>
+                <div class="config-card-body">
+                    <div class="row">
+                        @{ TextField(K.FooterContent, "col-md-12", rows: 2); }
+                        @{ TextField(K.FooterContentTamil, "col-md-12", rows: 2); }
+                        @{ TextField(K.FooterEnquiry, "col-md-6"); }
+                        @{ TextField(K.FooterEnquiryTamil, "col-md-6"); }
+                        @{ TextField(K.FooterEmail, "col-md-6"); }
+                        @{ TextField(K.FooterPhone, "col-md-6"); }
+                        @{ TextField(K.DevelopedBy, "col-md-6"); }
+                        @{ TextField(K.DevelopedByUrl, "col-md-6", placeholder: "https://"); }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Landing Page Hero Banner & Slider -->
+            <div class="config-card">
+                <div class="config-card-header"><h4><i class="fa fa-sliders"></i> Landing Page Hero Banner &amp; Slider Configuration</h4></div>
+                <div class="config-card-body">
+                    <div class="row">
+                        @{ TextField(K.HeroTitle, "col-md-6"); }
+                        @{ TextField(K.HeroTitleTamil, "col-md-6"); }
+                        @{ TextField(K.HeroSubtitle, "col-md-6"); }
+                        @{ TextField(K.HeroSubtitleTamil, "col-md-6"); }
+                    </div>
+                    <div class="gc-subhead">Slider Background Images</div>
+                    <div class="row">
+                        @{ ImageField(K.SliderImage1, "col-md-4", "Slide 1 banner image", wide: true); }
+                        @{ ImageField(K.SliderImage2, "col-md-4", "Slide 2 banner image", wide: true); }
+                        @{ ImageField(K.SliderImage3, "col-md-4", "Slide 3 banner image", wide: true); }
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Theme Colours -->
+            <div class="config-card">
+                <div class="config-card-header"><h4><i class="fa fa-palette"></i> Theme Colours</h4></div>
+                <div class="config-card-body">
+                    <div class="row">
+                        @{ ColorField(K.ThemePrimary); }
+                        @{ ColorField(K.ThemeSecondary); }
+                        @{ ColorField(K.ThemeAccent); }
+                    </div>
+                    <div class="theme-preview">
+                        <span id="tpPrimary" style="background:@branding.ThemeColor(K.ThemePrimary)">Header / Sidebar / Button</span>
+                        <span id="tpSecondary" style="background:@branding.ThemeColor(K.ThemeSecondary)">Hover / Active</span>
+                        <span id="tpAccent" style="background:@branding.ThemeColor(K.ThemeAccent)">Highlight</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Scheme & District Rules (original settings, unchanged behaviour) -->
+            <div class="config-card">
+                <div class="config-card-header"><h4><i class="fa fa-cogs"></i> Scheme &amp; District Rules</h4></div>
+                <div class="config-card-body">
+                    @if (Model.SchemeRules != null && Model.SchemeRules.Count > 0)
+                    {
+                        foreach (GeneralConfigurationModel item in Model.SchemeRules)
+                        {
+                            <div class="row rule-row">
+                                <div class="col-md-3 rule-col"><strong>@item.ConfigName</strong></div>
+                                <div class="col-md-6 rule-col">
+                                    @if (item.ConfigKey == "INTERESTSUBSIDYPERCENTAGE")
+                                    {
+                                        <input type="text" class="form-control valuebox vs_decimal_only_field" value="@item.ConfigValue" />
+                                    }
+                                    else
+                                    {
+                                        @Html.ListBox("DistrictList_"+item.ConfigKey, new List<SelectListItem>(), new { @class = "form-control" , autocomplete ="off"})
+                                        @Html.Hidden("Value_"+item.ConfigKey, item.ConfigValue)
+                                    }
+                                </div>
+                                <div class="col-md-3 rule-col">
+                                    <button class="btn btn-save-field" onclick="SaveConfig('@item.Id', '@item.ConfigKey', this)">Save</button>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        LoadList();
+
+        $("#DistrictList_RURALDISTRICT").multiselect({
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        $("#DistrictList_URBANDISTRICT").multiselect({
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+    });
+
+    function LoadList() {
+
+        ShowLoader();
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetDistrictListbyCode", "Settings")',
+            data: { Categorycode: "DISTRICT" },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#DistrictList_RURALDISTRICT").html("");
+                $("#DistrictList_URBANDISTRICT").html("");
+
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionString += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                $("#DistrictList_RURALDISTRICT").html(optionString);
+
+                var optionStringwe = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    optionStringwe += '<option value="' + data[i].value + '">' + data[i].text + '</option>';
+                }
+                HideLoader();
+                $("#DistrictList_URBANDISTRICT").html(optionStringwe);
+
+
+                $("#DistrictList_RURALDISTRICT").val(($("#Value_RURALDISTRICT").val() || "").split(','));
+                $("#DistrictList_URBANDISTRICT").val(($("#Value_URBANDISTRICT").val() || "").split(','));
+
+
+                $("#DistrictList_RURALDISTRICT").multiselect({
+                    nonSelectedText: 'Select', columns: 15,
+                    enableCaseInsensitiveFiltering: true,
+                    disableIfEmpty: true,
+                    enableClickableOptGroups: true,
+                    enableCollapsibleOptGroups: true,
+                    enableFiltering: true,
+                    includeSelectAllOption: true,
+                });
+                $("#DistrictList_URBANDISTRICT").multiselect({
+                    nonSelectedText: 'Select', columns:15,
+                    enableCaseInsensitiveFiltering: true,
+                    disableIfEmpty: true,
+                    enableClickableOptGroups: true,
+                    enableCollapsibleOptGroups: true,
+                    enableFiltering: true,
+                    includeSelectAllOption: true,
+                });
+
+            }
+        });
+    }
+    function SaveConfig(Id, key, e) {
+
+        var row = e.closest('.row');
+        var value = "";
+        if (key == "INTERESTSUBSIDYPERCENTAGE") {
+            value = $(row).find(".valuebox").val();
+        }
+        else {
+            value = ($(row).find("select").val()).join(",");
+        }
+
+        $.ajax({
+            type: 'POST',
+            cache: false,
+            url: '@Url.Action("SaveGeneralConfigurationIndex", "Settings")',
+            data: {
+                Id: Id,
+                ConfigValue: value
+            },
+            success: function (data) {
+
+                $.notify("Saved Successfully", "success");
+                UnsavedGuard.markSaved($(row));
+
+            },
+            error: function (data) {
+                HideLoader(); $.notify("Failed to Save, Please try again!", "error");
+            }
+        });
+
+    }
+
+    // ===================== Branding =====================
+    (function () {
+        var token = $('input[name="__RequestVerificationToken"]').first().val();
+        var urls = {
+            save: '@Url.Action("SaveBrandingSetting", "Settings")',
+            saveAll: '@Url.Action("SaveAllBrandingSettings", "Settings")',
+            upload: '@Url.Action("UploadBrandingImage", "Settings")',
+            remove: '@Url.Action("RemoveBrandingImage", "Settings")'
+        };
+        var hexRe = /^#[0-9a-fA-F]{6}$/;
+        var previewIds = { THEME_PRIMARY: '#tpPrimary', THEME_SECONDARY: '#tpSecondary', THEME_ACCENT: '#tpAccent' };
+
+        function notifyResult(res) {
+            $.notify(res && res.message ? res.message : "Failed, please try again!", res && res.success ? "success" : "error");
+        }
+        function fail() { HideLoader(); $.notify("Failed, please try again!", "error"); }
+        function fieldValue($field) { return ($field.find('.gc-value').val() || '').trim(); }
+
+        function saveOne($field, value) {
+            ShowLoader();
+            $.ajax({
+                type: 'POST', url: urls.save, headers: { 'RequestVerificationToken': token },
+                data: { configKey: $field.data('key'), configValue: value },
+                success: function (res) {
+                    HideLoader(); notifyResult(res);
+                    if (res && res.success) { UnsavedGuard.markSaved($field); }
+                },
+                error: fail
+            });
+        }
+
+        // Text / textarea / colour: Save
+        $(document).on('click', '.gc-field .gc-save', function () {
+            var $field = $(this).closest('.gc-field');
+            var value = fieldValue($field);
+            if ($field.data('type') === 'Color' && !hexRe.test(value)) {
+                $.notify("Enter a colour in #RRGGBB format.", "error");
+                return;
+            }
+            saveOne($field, value);
+        });
+
+        // Colour picker <-> hex text, live preview
+        function setColour($field, v) {
+            $field.find('.gc-hex').val(v);
+            $field.find('.gc-color-picker').val(v);
+            var id = previewIds[$field.data('key')];
+            if (id) { $(id).css('background', v); }
+        }
+        $(document).on('input change', '.gc-color-picker', function () {
+            setColour($(this).closest('.gc-field'), this.value);
+        });
+        $(document).on('input', '.gc-hex', function () {
+            var v = this.value.trim();
+            if (hexRe.test(v)) {
+                var $field = $(this).closest('.gc-field');
+                $field.find('.gc-color-picker').val(v.toLowerCase());
+                var id = previewIds[$field.data('key')];
+                if (id) { $(id).css('background', v); }
+            }
+        });
+        $(document).on('click', '.gc-reset', function () {
+            var $field = $(this).closest('.gc-field');
+            var def = $field.find('.gc-hex').data('default');
+            setColour($field, def);
+            saveOne($field, def);
+        });
+
+        // Images
+        $(document).on('click', '.gc-upload', function () {
+            $(this).closest('.gc-field').find('.gc-file').trigger('click');
+        });
+        $(document).on('change', '.gc-file', function () {
+            var $field = $(this).closest('.gc-field');
+            var file = this.files && this.files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) { $.notify("File size exceeds the 5MB limit.", "error"); this.value = ''; return; }
+
+            var fd = new FormData();
+            fd.append('configKey', $field.data('key'));
+            fd.append('file', file);
+            var input = this;
+            ShowLoader();
+            $.ajax({
+                type: 'POST', url: urls.upload, headers: { 'RequestVerificationToken': token },
+                data: fd, processData: false, contentType: false,
+                success: function (res) {
+                    HideLoader(); notifyResult(res);
+                    if (res && res.success && res.url) {
+                        $field.find('.gc-preview').empty().append($('<img alt="">').attr('src', res.url));
+                        $field.find('.gc-remove').show();
+                    }
+                    input.value = '';
+                },
+                error: function () { input.value = ''; fail(); }
+            });
+        });
+        $(document).on('click', '.gc-remove', function () {
+            var $field = $(this).closest('.gc-field');
+            if (!$field.find('.gc-preview img').length) { return; }
+            $.confirm({
+                title: 'Remove image', content: 'Remove this image from the configuration?',
+                buttons: {
+                    confirm: function () {
+                        ShowLoader();
+                        $.ajax({
+                            type: 'POST', url: urls.remove, headers: { 'RequestVerificationToken': token },
+                            data: { configKey: $field.data('key') },
+                            success: function (res) {
+                                HideLoader(); notifyResult(res);
+                                if (res && res.success) {
+                                    // Back to the empty state (the default loader for the loader logo)
+                                    $field.find('.gc-preview').html($field.find('template.gc-empty').html());
+                                    $field.find('.gc-remove').hide();
+                                }
+                            },
+                            error: fail
+                        });
+                    },
+                    cancel: function () { }
+                }
+            });
+        });
+
+        // Save All (text, textarea and colour fields; images are saved on upload)
+        $('#btnSaveAllBranding').on('click', function () {
+            var values = {};
+            var invalid = false;
+            $('.gc-field').each(function () {
+                var $field = $(this);
+                var type = $field.data('type');
+                if (type === 'Image') return;
+                var v = fieldValue($field);
+                if (type === 'Color' && !hexRe.test(v)) { invalid = true; }
+                values['values[' + $field.data('key') + ']'] = v;
+            });
+            if (invalid) { $.notify("Enter colours in #RRGGBB format.", "error"); return; }
+            ShowLoader();
+            $.ajax({
+                type: 'POST', url: urls.saveAll, headers: { 'RequestVerificationToken': token },
+                data: values,
+                success: function (res) {
+                    HideLoader(); notifyResult(res);
+                    if (res && res.success) { UnsavedGuard.markSaved($('.gc-field')); }
+                },
+                error: fail
+            });
+        });
+    })();
+
+    // ===================== Unsaved-changes guard =====================
+    // Remembers the saved value of every editable field. Leaving the page while a
+    // field differs from its saved value asks for confirmation; with no changes the
+    // page is left straight away. Images are saved on upload, so they never count.
+    var UnsavedGuard = (function () {
+        var leaving = false;
+        var editorSelector = '.gc-value, .valuebox, select';
+
+        function currentValue($el) {
+            var v = $el.val();
+            if ($.isArray(v)) { return v.slice().sort().join(','); }
+            v = (v || '').trim();
+            return $el.hasClass('gc-hex') ? v.toLowerCase() : v;
+        }
+        function editors() {
+            return $('.gc-field .gc-value, .rule-row .valuebox, .rule-row select');
+        }
+        function markSaved($scope) {
+            ($scope ? $scope.find(editorSelector) : editors()).each(function () {
+                $(this).data('saved-value', currentValue($(this)));
+            });
+        }
+        function isDirty() {
+            var dirty = false;
+            editors().each(function () {
+                if (currentValue($(this)) !== $(this).data('saved-value')) { dirty = true; return false; }
+            });
+            return dirty;
+        }
+        function confirmLeave(go) {
+            var leave = function () { leaving = true; go(); };
+            if (!window.Swal) {
+                if (window.confirm('You have changes that are not saved. Leave this page without saving?')) { leave(); }
+                return;
+            }
+            var primary = (getComputedStyle(document.documentElement).getPropertyValue('--theme-primary') || '').trim() || '#063553';
+            Swal.fire({
+                icon: 'warning',
+                title: 'Unsaved changes',
+                text: 'You have changes that are not saved. Do you want to leave this page without saving?',
+                showCancelButton: true,
+                confirmButtonText: 'Leave without saving',
+                cancelButtonText: 'Stay on this page',
+                confirmButtonColor: '#d33',
+                cancelButtonColor: primary,
+                reverseButtons: true,
+                focusCancel: true
+            }).then(function (result) {
+                if (result.isConfirmed) { leave(); }
+            });
+        }
+
+        // Baseline once the district lists have been filled (LoadList runs synchronously in the ready handler above)
+        $(function () { markSaved(); });
+
+        // Menu / header / breadcrumb links
+        $(document).on('click', 'a[href]', function (e) {
+            if (leaving || e.isDefaultPrevented()) return;
+            if (e.which > 1 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+            var a = this, href = a.getAttribute('href') || '';
+            if (href === '' || href.charAt(0) === '#' || /^javascript:/i.test(href) || a.target === '_blank' || a.hasAttribute('download')) return;
+            if (!isDirty()) return;
+            e.preventDefault();
+            confirmLeave(function () { window.location.href = a.href; });
+        });
+
+        // Browser back / refresh / close tab (browser's own prompt)
+        $(window).on('beforeunload', function (e) {
+            if (leaving || !isDirty()) return;
+            e.preventDefault();
+            e.originalEvent.returnValue = '';
+            return '';
+        });
+
+        return { markSaved: markSaved };
+    })();
+</script>

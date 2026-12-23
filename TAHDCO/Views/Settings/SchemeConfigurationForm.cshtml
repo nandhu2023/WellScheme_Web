@@ -1,0 +1,301 @@
+﻿@model SchemeConfigurationModel
+
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<style>
+    .form-group {
+        margin-bottom: 10px;
+    }
+</style>
+<form class="configuration-form configuratoinFormClass" data-ajax="true" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure" asp-action="SchemeConfigurationIndex" asp-controller="Settings">
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(m=>m.Id)
+    @Html.HiddenFor(m=>m.SchemeId, new {id="idd"})
+
+    <div class="row ">
+
+        <div class="col-md-6 col-lg-6 col-sm-12">
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.IsAlreadyAvailed,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.DropDownListFor(m => m.IsAlreadyAvailed, Model.IsAlreadyAvailedlist, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.IsAlreadyAvailed,"", new { @class = "text-danger error_message_box"})
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.EligibilityCastes,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.ListBoxFor(m => m.EligibilityCastes, Model.EligibilityCasteList, new { @class = "form-select ", autocomplete ="off", @style="display:block;"})
+                    @Html.ValidationMessageFor(m => m.EligibilityCastes,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.EligibilityReligions,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.ListBoxFor(m => m.EligibilityReligions, Model.EligibilityReligionList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.EligibilityReligions,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.EligibilityGenders,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.ListBoxFor(m => m.EligibilityGenders, Model.EligibilityGenderList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.EligibilityGenders,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.IsSanitaryWorkerScheme)
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.DropDownListFor(m => m.IsSanitaryWorkerScheme, Model.IsSanitaryWorkerSchemeList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.IsSanitaryWorkerScheme,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.EligibilityDistricts,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.ListBoxFor(m => m.EligibilityDistricts, Model.EligibilityDistrictList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.EligibilityDistricts,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.MinimumAge,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.MinimumAge,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.MinimumAge,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.MaximumAge,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.MaximumAge,  new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.MaximumAge,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.IsAutoKickOffLoan,  new { @class = ""})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.CheckBoxFor(m => m.IsAutoKickOffLoan,  new { @class = "form-check-input" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.IsAutoKickOffLoan,"", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-6 col-sm-12">
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.MinimumNoOfMembers,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.MinimumNoOfMembers,new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.MinimumNoOfMembers,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.MaximumNoOfMembers,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.MaximumNoOfMembers,new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.MaximumNoOfMembers,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.FinancialYearFrom,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.FinancialYearFrom, new { @value="28/02/2023", @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.FinancialYearFrom,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.FinancialYearTo,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.FinancialYearTo,new { @value="28/02/2023",  @class = "form-control" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.FinancialYearTo,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.OverAllLimit,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.OverAllLimit,new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.OverAllLimit,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.YearlyLimit,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.YearlyLimit,new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.YearlyLimit,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.SubsidyLimit,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.SubsidyLimit,new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.SubsidyLimit,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.SubsidyPerScheme,  new { @class = "required"})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.TextBoxFor(m => m.SubsidyPerScheme,new { @class = "form-control vs_decimal_only_field" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.SubsidyPerScheme,"", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="form-group row">
+                <div class="col-md-6 col-sm-12">
+                    @Html.LabelFor(m => m.LoanStartsStatus,  new { @class = ""})
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    @Html.DropDownListFor(m => m.LoanStartsStatus, Model.SchemeList, new { @class = "form-select" , autocomplete ="off"})
+                    @Html.ValidationMessageFor(m => m.LoanStartsStatus,"", new { @class = "text-danger" })
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="col-lg-12 col-xs-12">
+        <h4 class="vs-sub-group-header">
+            District Limits
+        </h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>District</th>
+                        <th>Limit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.DistrictWiseLimits != null)
+                    {
+                        int sno = 0;
+                        foreach (DistrictWiseLimitModel item in Model.DistrictWiseLimits)
+                        {
+                            sno++;
+                            <tr>
+                                <td>
+                                    @sno
+                                    <input type="hidden" asp-for="@Model.DistrictWiseLimits[sno-1].DistrictID" class="form-control" />
+                                    <input type="hidden" asp-for="@Model.DistrictWiseLimits[sno-1].SchemeId" class="form-control" />
+                                    <input type="hidden" asp-for="@Model.DistrictWiseLimits[sno-1].Id" class="form-control" />
+                                </td>
+                                <td>
+                                    <label class="form-label">@item.DistrictName</label>
+                                </td>
+                                <td>
+                                    <input type="text" asp-for="@Model.DistrictWiseLimits[sno-1].Limit" class="form-control vs_decimal_only_field" />
+                                    <span asp-validation-for="@Model.DistrictWiseLimits[sno-1].Limit" class="text-danger"></span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="col-md-12" align="right">
+        <br />
+        <div class="form-group btn-container">
+            <button type="submit" class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-secondary" id="ResetButon">Reset</button>
+        </div>
+    </div>
+</form>
+<script type="text/javascript">
+    var warnMessage = "You have unsaved changes on this page!";
+    $(document).ready(function () {
+        $('.configuratoinFormClass input:not(:button,:submit),textarea,select').change(function () {
+            window.onbeforeunload = function () {
+                if (warnMessage != null) return warnMessage;
+            }
+        });
+        $('.configuratoinFormClass input:submit').click(function (e) {
+            warnMessage = null;
+        });
+        $("#ResetButon").click(function () {
+            $("#SchemeId").val("")
+            $("#formdata").html("")
+        });
+        $('#FinancialYearFrom').daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+        $('#FinancialYearTo').daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+        $("#EligibilityCastes").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        $("#EligibilityReligions").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        $("#EligibilityGenders").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        $("#EligibilityDistricts").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+
+
+    });
+</script>

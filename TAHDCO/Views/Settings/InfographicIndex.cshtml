@@ -1,0 +1,380 @@
+﻿@model InfographicModel
+
+@{
+    ViewData["Title"] = "Infographics";
+}
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>Infographics</h1>
+        <ul class="breadcrumb">
+            <li><a href="#">Home</a></li>
+            <li>Infographics</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <form class="configuration-form" data-ajax="true" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure" asp-action="InfographicSave" asp-controller="Settings">
+                <div style="color:red;">
+                    @Html.ValidationSummary()
+                </div>
+                @Html.HiddenFor(m => m.ChildId)
+                @Html.HiddenFor(m => m.InfographicId)
+                @Html.HiddenFor(m => m.IsFromGroup)
+                <div class="row">
+                    <div class="col-md-4">
+                        <label>Group</label>
+                        @Html.DropDownListFor(m => m.ParentId, Model.Nodes, new { @class = "form-select" , autocomplete ="off"})
+                        <span class="ParentIdError text-danger"></span>
+                    </div>
+                    <div class="col-md-3" id="nodediv">
+                        <label>Child Group</label>
+                        @Html.TextBoxFor(m => m.NodeName, new { @class = "form-control" , autocomplete ="off"})
+                        <span class="NodeNameError text-danger"></span>
+                    </div>
+                    <div class="col-md-2">
+                        <label>Is Leaf</label>
+                        @Html.DropDownListFor(m => m.IsLeafnodeString, Model.isleafs, new { @class = "form-select" , autocomplete ="off"})
+                        <span class="IsLeafnodeStringError text-danger"></span>
+                    </div>
+                    <div class="col-md-3" id="schemediv">
+                        <label>Schemes</label>
+                        @Html.ListBoxFor(m => m.SchemeIds, Model.schemeLists, new { @class = "form-select" , autocomplete ="off"})
+                        <span class="SchemeIdsError text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12" align="right">
+                        <br />
+                        <div class="form-group btn-container">
+                            <button type="button" class="btn btn-success" onclick="Validatenode()">Save</button>
+                            <button type="submit" class="btn btn-success" style="display:none" id="submtbtn">Save</button>
+                            <button type="button" class="btn btn-secondary" id="ResetButon">Reset</button>
+                        </div>
+                        <br />
+                    </div>
+                </div>
+                <div id="InfographicList"></div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        $('#schemediv').hide();
+        $("#ResetButon").click(function () {
+            $("#InfographicId").val(0);
+            $("#ParentId").val(0);
+            $("#IsFromGroup").val('false');
+            $("#NodeName").val("");
+            $("#schemeIds").val("");
+            $(".configuration-form").find(".field-validation-error").find("span").html("");
+            $("#IsLeafnodeString").val("");
+            $('#nodediv').show();
+            $("#SchemeIds").val([]);
+            $('#SchemeIds').multiselect('refresh'); GetInfographicList();
+
+            $('#IsLeafnodeString option[value="Parent as Leaf"]').remove();
+        });
+        $('#SchemeIds').val('');
+        $('#SchemeIds').multiselect('destroy');
+        $("#SchemeIds").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        $("#IsLeafnodeString").change(function () {
+            if (this.value == "NO") {
+                $("#SchemeIds").val([]);
+                $('#SchemeIds').multiselect('refresh');
+                $('#schemediv').hide();
+                if ($("#IsFromGroup").val() != 'true') {
+                    $('#nodediv').show();
+                } else {
+                    $('#nodediv').hide();
+
+                }
+            } else if (this.value == "YES") {
+                $('#schemediv').show();
+                if ($("#IsFromGroup").val() != 'true') {
+                    $('#nodediv').show();
+                } else {
+                    $('#nodediv').hide();
+
+                }
+            } else if (this.value == "Parent as Leaf") {
+                $('#schemediv').show();
+                $('#nodediv').hide();
+            } else {
+                $("#SchemeIds").val([]);
+                $('#SchemeIds').multiselect('refresh');
+                $('#schemediv').hide();
+                $('#nodediv').hide();
+            }
+        })
+
+        LoadList();
+    });
+    function Validatenode() {
+
+        var valid = true;
+        var ParentId = $("#ParentId");
+        if ($("#ParentId").val() == "") {
+            valid = false;
+            $("#ParentId").focus();
+            $(".ParentIdError").html("Please choose Group");
+            ParentId.change(function () {
+                $(".ParentIdError").html("");
+            });
+        }
+        var IsLeafnodeString = $("#IsLeafnodeString");
+        var NodeName = $("#NodeName");
+        if ($("#IsLeafnodeString").val() == "") {
+            valid = false;
+            $("#IsLeafnodeString").focus();
+            $(".IsLeafnodeStringError").html("Please choose Is Leaf node");
+            IsLeafnodeString.change(function () {
+                $(".IsLeafnodeStringError").html("");
+            });
+        }
+
+        if (IsLeafnodeString.val() == "NO" && $("#IsFromGroup").val() != 'true') {
+            if (NodeName.val() == "") {
+
+                valid = false;
+                $("#NodeName").focus();
+                $(".NodeNameError").html("Please enter Child Group");
+                NodeName.change(function () {
+                    $(".NodeNameError").html("");
+                });
+            }
+        } else if (IsLeafnodeString.val() == "YES" && $("#IsFromGroup").val() != 'true') {
+            if (NodeName == "") {
+
+                valid = false;
+                $("#NodeName").focus();
+                $(".NodeNameError").html("Please enter Child Group");
+                NodeName.change(function () {
+                    $(".NodeNameError").html("");
+                });
+            }
+        } else if (IsLeafnodeString.val() == "Parent as Leaf") {
+            if (NodeName != "") {
+                $("#NodeName").val("");
+            }
+        }
+        var SchemeIds = $("#SchemeIds").val();
+
+        if (SchemeIds == "" && IsLeafnodeString.val() != "NO") {
+            valid = false;
+            $("#SchemeIds").focus();
+            $(".SchemeIdsError").html("Please choose schemes");
+            $("#SchemeIds").change(function () {
+                $(".SchemeIdsError").html("");
+            });
+        }
+        if (valid == false) {
+            return false;
+        } else {
+            $("#submtbtn").click();
+        }
+    }
+    function LoadList() {
+        ShowLoader();
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("InfographicList", "Settings")',
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#InfographicList").html("");
+                $("#InfographicList").html(data);
+
+                HideLoader();
+            }
+        });
+    }
+    function GetInfographicList() {
+
+
+        ShowLoader();
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetInfographicList", "Settings")',
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                HideLoader();
+
+                $("#ParentId").html("");
+                var optionString = "";
+                var arrayLength = data.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    if (data[i].disabled) {
+                        optionString += '<option value="' + data[i].value + '" disabled="disabled">' + data[i].text + '</option>';
+                    }
+                    else {
+                        optionString += '<option value="' + data[i].value + '" >' + data[i].text + '</option>';
+                    }
+                }
+                $("#ParentId").html(optionString);
+            }
+        });
+    }
+
+    function LoadEdit(IdString) {
+
+        ShowLoader();
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("GetInfographicsById", "Settings")',
+            data: { id: IdString },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                if (data.isFromGroup == true) {
+                    if ($('#IsLeafnodeString option[value="Parent as Leaf"]').length == 0) {
+                        $("#IsLeafnodeString").append('<option value="Parent as Leaf">Parent as Leaf</option>');
+                    }
+                } else {
+                    if ($('#IsLeafnodeString option[value="Parent as Leaf"]').length > 0) {
+                        $('#IsLeafnodeString option[value="Parent as Leaf"]').remove();
+                    }
+                }
+
+                HideLoader();
+                $("#ParentId").html("");
+                var optionString = "";
+                var arrayLength = data.nodes.length;
+                for (var i = 0; i < arrayLength; i++) {
+                    if (data.nodes[i].disabled) {
+
+                        optionString += '<option value="' + data.nodes[i].value + '" disabled="disabled">' + data.nodes[i].text + '</option>';
+                    }
+                    else {
+                        optionString += '<option value="' + data.nodes[i].value + '" >' + data.nodes[i].text + '</option>';
+
+                    }
+
+                }
+                $("#ParentId").html(optionString);
+                $("#InfographicId").val(data.infographicId);
+                $("#ParentId").val(data.parentId);
+                $("#ParentId").val(data.parentId);
+                $("#NodeName").val(data.nodeName);
+                $("#IsFromGroup").val(data.isFromGroup);
+                $("#IsLeafnodeString").val(data.isLeafnodeString);
+                if (data.isLeafnodeString == "NO") {
+                    $('#schemediv').hide();
+                    if (data.isFromGroup == true) {
+                        $('#nodediv').hide();
+                    } else {
+                        $('#nodediv').show();
+                    }
+                } else if (data.isLeafnodeString == "YES") {
+
+                    $('#schemediv').show();
+                    if (data.isFromGroup == true) {
+                        $('#nodediv').hide();
+                    } else {
+                        $('#nodediv').show();
+                    }
+                } else if (data.isLeafnodeString == "Parent as Leaf") {
+
+                    $('#nodediv').hide();
+                    $('#schemediv').show();
+                } else {
+                    $('#schemediv').hide();
+                    $('#nodediv').hide();
+                }
+                $("#SchemeIds").val(data.schemeIds);
+                $('#SchemeIds').multiselect('refresh');
+            }
+        });
+    }
+
+    function DeleteItem(IdString) {
+
+        $.confirm({
+            title: 'Delete!',
+            content: 'Are you sure want to delete this record!, Also this will delete all child records. ',
+            buttons: {
+                yes: {
+                    text: 'Yes',
+                    btnClass: 'btn-red',
+                    action: function () {
+                        $.ajax({
+                            type: 'GET',
+                            url: '@Url.Action("DeleteInfographicsById", "Settings")',
+                            datatype: 'JSON',
+                            data: { id: IdString },
+                            success: function (data) {
+                                if (data == 1) {
+                                    $.notify("Deleted succesfully", "success");
+                                    LoadList(); GetInfographicList();
+                                } else {
+                                    $.notify("Failed to delete, Please try again.", "error");
+                                    LoadList(); GetInfographicList();
+                                }
+                            },
+                            error: function (data) { alert(data.responseText); }
+                        });
+                    }
+                },
+                no: {
+                    text: 'No',
+                    btnClass: 'btn-blue',
+                    action: function () {
+
+                    }
+                }
+            }
+        });
+    }
+
+    function success(e) {
+        if (e > 0) {
+            LoadList(); GetInfographicList();
+            $("#InfographicId").val(0);
+            $("#NodeName").val("");
+            $("#schemeIds").val("");
+            $(".configuration-form").find(".field-validation-error").find("span").html("");
+            $("#IsLeafnodeString").val("");
+            $("#SchemeIds").val([]);
+            $("#IsFromGroup").val('false');
+            $('#SchemeIds').multiselect('refresh');
+            $('#schemediv').show();
+            $('#nodediv').show();
+
+            $.notify("Saved Successfully", "success");
+        } else if (e == -2) {
+            $.notify("Node name is already exist!", "error");
+        }
+        else {
+
+            $.notify("Failed to Save, Please try again!", "error");
+        }
+    }
+
+    function failure() {
+        LoadList(); GetInfographicList();
+
+        $.notify("Something went wrong, Please try again!", "error");
+    }
+</script>

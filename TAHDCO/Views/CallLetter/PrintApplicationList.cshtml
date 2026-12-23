@@ -1,0 +1,48 @@
+﻿@model IEnumerable<CallLetterApplicationModel>
+@{
+    ViewData["Title"] = "Call Letter Print";
+    Layout = "_PrintLayout";
+    CallLetterApplicationModel? first = @Model.FirstOrDefault();
+}
+<style>
+    .printTable td {
+        background-color: white;
+    }
+</style>
+<h3 style="text-align:center;">Application List</h3>
+@if (first != null)
+{
+    <div style="text-align:center;font-weight:bold;">
+        Date : @first.MeetingDate.ToString("dd/MM/yyyy") &nbsp;|&nbsp;    Time : @first.MeetingTimeFrom.ToString("hh:mm tt") - @first.MeetingTimeTo.ToString("hh:mm tt")
+    </div>
+}
+
+<table class="table table-bordered printTable">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Application</th>
+            <th>Applicant</th>
+            <th style="width:30%;">Note</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Count() > 0)
+        {
+            int number = 1;
+
+            foreach (CallLetterApplicationModel item in Model)
+            {
+                <tr>
+                    <td>@number</td>
+                    <td>@item.ApplicationNumber</td>
+                    <td>@item.FirstName @item.LastName</td>
+                    <td></td>
+                </tr>
+
+                number = number + 1;
+            }
+        }
+    </tbody>
+</table>
+

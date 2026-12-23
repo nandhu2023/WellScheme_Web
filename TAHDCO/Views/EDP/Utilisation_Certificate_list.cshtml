@@ -1,0 +1,68 @@
+﻿@model EDPModel
+@{
+    Layout = null;
+}
+
+<table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+    <thead>
+        <tr>
+            <th>S.No</th>
+            <th>Name & Address of the Applicant</th>
+            <th>Trade</th>
+            <th>Nodal. No</th>
+            <th>Prom. Cont. (Rs.)</th>
+            <th>Subsidy (Rs.) </th>
+            <th>Bank Loan (Rs.)</th>
+            <th>Total Amount Released (Rs.)</th>
+            <th>Date of Loan Sanction</th>
+            <th>Date of Disbursement</th>
+            <th>Date of Asset Created</th>
+            <th>Date of Asset Verified</th>
+            <th>Loan Account Number</th>
+            @if (Model.CanEdit_UtilisationCertificate && !Model.MasterDetails.IsView)
+            {
+                <th>Action</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.UtilisationCertificate?.Count() > 0)
+        {
+            int num = 1;
+
+            foreach (SchemeUtilisationCertificateModel item in Model.UtilisationCertificate)
+            {
+                <tr>
+                    <td>@num</td>
+                    <td>@item.NameAndAddress</td>
+                    <td>@item.NameOfTrade</td>
+                    <td>@item.NodalNumber</td>
+                    <td>@item.PromotorContribution</td>
+                    <td>@item.Subsidy</td>
+                    <td>@item.BankLoan</td>
+                    <td>@item.TotalAmountReleased</td>
+                    <td>@item.DateOfLoanSanction.ToString("dd/MM/yyyy")</td>
+                    <td>@item.DateOfDisbursement.ToString("dd/MM/yyyy")</td>
+                    <td>@item.DateOfAssetCreated.ToString("dd/MM/yyyy")</td>
+                    <td>@item.DateOfAssetVerified.ToString("dd/MM/yyyy")</td>
+                    <td>@item.LoanAccountNumber</td>
+                    @if (Model.CanEdit_UtilisationCertificate && !Model.MasterDetails.IsView)
+                    {
+                        <td>
+                            <a href="javascript:void(0)" onclick="ShowCreatePopUp_UC(@item.Id, @item.SchemeId, @item.ApplicationId)"><span class="fa fa-pencil"></span></a>
+                            <a href="javascript:void(0)" onclick="DeleteUCRecord(@item.Id, @item.ApplicationId)"><span class="fa fa-trash"></span></a>
+                        </td>
+                    }
+                </tr>
+
+                num++;
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="14">No Records</td>
+            </tr>
+        }
+    </tbody>
+</table>

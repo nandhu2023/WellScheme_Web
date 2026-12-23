@@ -1,0 +1,53 @@
+﻿@model IEnumerable<ConfigHelpDocumentModel>
+@{
+    Layout = null;
+}
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Document Type</th>
+                <th>Document for</th>
+                <th>Document Name</th>
+                <th>File Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.ToList().Count > 0)
+            {
+                int i = 1;
+
+                foreach (ConfigHelpDocumentModel item in Model.ToList())
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>@item.DocMainType</td>
+                        <td>@item.DocType</td>
+                        <td>@item.DocName</td>
+                        <td>@item.OriginalFileName</td>
+                        <td>
+                            <a href="javascript:void(0)" onclick="Downloaditem('@item.SavedFileName','@item.OriginalFileName')"><span class="fa fa-download"></span></a>
+                            <a href="javascript:void(0)" onclick="LoadEdit('@item.Id')"><span class="fa fa-pencil"></span></a>
+                            <a href="javascript:void(0)" onclick="DeleteItem('@item.Id')"><span class="fa fa-trash"></span></a>
+                        </td>
+                    </tr>
+
+                    i++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7">No Records</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script>
+    $(document).ready(function () {
+        //$('#table_Master_Configuration').DataTable();
+    });
+</script>

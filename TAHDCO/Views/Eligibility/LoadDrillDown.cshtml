@@ -1,0 +1,319 @@
+﻿@model List<InfographicModel>
+@{
+    Layout = null;
+    bool IsSchemeNodes = Model.FirstOrDefault()?.IsSchemeNode ?? false;
+}
+<link href="~/lib/infographic/s8cyrcleinfobox.css?v=0.1" rel="stylesheet" />
+<script src="~/lib/infographic/s8cyrcleinfobox.js?v=0.1"></script>
+
+<style>
+    .container {
+        padding: 50px;
+        background-color: #f1f1f1;
+        border-radius: 5px;
+        font-family: sans-serif;
+    }
+
+    p.title {
+        text-align: center;
+        font-weight: 700;
+        font-size: 20px;
+        color: #777;
+    }
+
+    .wStyle1 {
+        border: 1px solid #06568e;
+    }
+
+    .fStyle1 {
+        background-color: #06568e;
+        color: #fff;
+        font-weight: 600;
+        line-height: normal !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .circle2 {
+        box-sizing: border-box;
+    }
+
+    .fStyle2 {
+        background: #fff;
+        border: 2px dotted #aaa;
+    }
+
+    .wStyle2 {
+        border: 2px dotted #aaa;
+    }
+
+    .innerStyle2 {
+        background-color: #e6b4d6;
+        color: black;
+        width: 70% !important;
+        height: 70% !important;
+        -webkit-border-radius: 50%;
+        -moz-border-radius: 50%;
+        border-radius: 50%;
+        padding: 15% 22px;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .innerStyle3 {
+        font-size: 25px;
+        font-weight: 900;
+    }
+
+    .circleSelect3 {
+        background-color: #fafafa;
+    }
+
+    .fStyle4 {
+        background-color: #00b786;
+        color: #fff;
+    }
+
+        .fStyle4 span {
+            font-size: 23px;
+        }
+
+    .wStyle4 {
+        border: 2px solid #00b786;
+    }
+
+    .circleSelect4:after {
+        content: "";
+        width: 80%;
+        height: 80%;
+        border: 2px solid #fff;
+        position: absolute;
+        z-index: 999;
+        border-radius: 50%;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto;
+    }
+
+    .InfoGraphicBodyContainer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        width: 100%;
+    }
+
+    .ParentName {
+        font-size: 20px !important;
+    }
+
+    .node_btn_drill_down {
+        color: white;
+        margin-top: 10px;
+        padding: 5px;
+        background-color: #c00404;
+        border-radius: 20px;
+        display: none;
+    }
+
+        .node_btn_drill_down:hover {
+            background-color: #ff0000;
+        }
+
+    .Badge {
+        position: absolute;
+        right: -5px;
+        top: 5px;
+        min-width: 10px;
+        min-height: 10px;
+        line-height: 10px;
+        padding: 5px;
+        color: #fff !important;
+        background-color: #bf1f1f;
+        font-weight: bolder;
+        border-radius: 30px;
+    }
+
+</style>
+
+@if (Model != null && Model.Count > 0)
+{
+    List<string> ColorList = new List<string>() { "#008FFB", "#00E396", "#FEB019", "#FF4560", "#775DD0", "#546E7A", "#26a69a", "#D10CE8", "#008FFB", "#00E396", "#FEB019", "#FF4560", "#775DD0", "#546E7A", "#26a69a", "#D10CE8", "#008FFB", "#00E396", "#FEB019", "#FF4560", "#775DD0", "#546E7A", "#26a69a", "#D10CE8", "#008FFB", "#00E396", "#FEB019", "#FF4560", "#775DD0", "#546E7A", "#26a69a", "#D10CE8" };
+    int Num = 1;
+
+    var convertioncodes = new List<string> { "PM-AJAY", "PM-AJAY-GROUP", "LPS", "CM-ARISE" };
+    <div class="circle1" style="d-none">
+        <ul class="circleWrapper wStyle1">
+
+            @foreach (InfographicModel item in Model)
+            {
+                string boxId = "f" + Num;
+                string OuterCircleClass = "";
+                if (Num == 1)
+                {
+                    OuterCircleClass = "circleSelect";
+                }
+
+                string title = "";
+                string colorCode = "#06568e";
+                if (item.IsSchemeNode)
+                {
+                    title = item.schemeDetail?.SchemeName ?? "";
+                    colorCode = ColorList[Num - 1];
+                }
+                else
+                {
+                    title = item.NodeName;
+                }
+
+                <li>
+                    <div class="circleFeature fStyle1 @OuterCircleClass" data-cyrcleBox="@boxId" title="@title" style="background-color:@colorCode">
+                        @if (OuterCircleClass == "circleSelect")
+                        {
+                            <span class="Badge fa fa-check"></span>
+                        }
+                        else
+                        {
+                            <span style="display:none;" class="Badge fa fa-check"></span>
+                        }
+
+                        <div>
+                            @(
+                                item.NodeName == "PM-AJAY" ? "Individual loan" : (item.NodeName == "CM-ARISE" || item.NodeName == "LPS") ? "To proceed" : item.NodeName == "PM-AJAY-GROUP" ? "Group Loan" : item.NodeName
+                                )
+                            @if (!item.IsSchemeNode)
+                            {
+                                string boolString = item.IsLeafNode ? "true" : "false";
+
+                                <br />
+                                <span style="display:none;" class="node_btn_drill_down" onclick="LoadInitialDrillDown('@item.InfographicId', @boolString, '@item.NodeName', '@colorCode')">Click</span>
+                            }
+                            else
+                            {
+                                <br />
+                                <span style="display:none;" class="node_btn_drill_down" onclick="SelectScheme(@item.SchemeId, '@item.schemeDetail?.SchemeName', '@item.schemeDetail?.SchemeName_Ta')">
+                                    @(
+                                        convertioncodes.Contains(item.NodeName) ? "Click here" : "Select"
+                                        )
+                                </span>
+                            }
+                        </div>
+
+                    </div>
+                    <div class="circleBox innerStyle2" id="@boxId">
+                        <div class="InfoGraphicBodyContainer">
+                            <div>
+                                @* <p class="ParentName">@item.ParentNodeName</p> *@
+
+                                @if (item.IsSchemeNode)
+                                {
+                                    @* <p>@item.schemeDetail?.SchemeName</p> *@
+
+                                    @if (item.schemeDetail != null)
+                                    {
+                                        @if (!string.IsNullOrEmpty(item.schemeDetail.KeyFeature))
+                                        {
+                                            <p style="font-size:18px;">@item.schemeDetail.KeyFeature</p>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.schemeDetail.AmountAvail))
+                                        {
+                                            <p style="font-size:18px;">@item.schemeDetail.AmountAvail</p>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.schemeDetail.Subsidy))
+                                        {
+                                            <p style="font-size:18px;">@item.schemeDetail.Subsidy</p>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.schemeDetail.Interest))
+                                        {
+                                            <p style="font-size:18px;">@item.schemeDetail.Interest</p>
+                                        }
+                                        @if (!string.IsNullOrEmpty(item.schemeDetail.PaybackPeriod))
+                                        {
+                                            <p style="font-size:18px;">@item.schemeDetail.PaybackPeriod</p>
+                                        }
+
+                                        @*  <div style="display:flex;justify-content:center;font-size:15px;">
+                        <table>
+                        @if (!string.IsNullOrEmpty(item.schemeDetail.Subsidy))
+                        {
+                        <tr>
+                        <td style="text-align: left;">Subsidy</td>
+                        <td>:</td>
+                        <td>@item.schemeDetail.Subsidy</td>
+                        </tr>
+                        }
+                        @if (!string.IsNullOrEmpty(item.schemeDetail.Interest))
+                        {
+                        <tr>
+                        <td style="text-align: left;">Interest</td>
+                        <td>:</td>
+                        <td>@item.schemeDetail.Interest</td>
+                        </tr>
+                        }
+                        @if (!string.IsNullOrEmpty(item.schemeDetail.PaybackPeriod))
+                        {
+                        <tr>
+                        <td style="text-align: left;">Pay by</td>
+                        <td>:</td>
+                        <td>@item.schemeDetail.PaybackPeriod</td>
+                        </tr>
+                        }
+                        </table>
+                        </div>*@
+                                    }
+
+                                    <button style="display:none;" class="btn btn-success" type="button" onclick="SelectScheme(@item.SchemeId)">Click Here</button>
+                                }
+                                else
+                                {
+                                    <p>@item.NodeName</p>
+
+                                    <button style="display:none;" class="btn btn-success" type="button" onclick="LoadInitialDrillDown('@item.InfographicId', '@item.IsLeafNode', '@item.NodeName', '@colorCode')">Drill Down</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </li>
+
+                Num = Num + 1;
+            }
+        </ul>
+    </div>
+
+
+    <script>
+        $(document).ready(function () {
+
+
+            $(".circleFeature").mouseover(function () {
+                $(this).find(".node_btn_drill_down").show();
+
+                $(".Badge").hide();
+                $(this).find(".Badge").show();
+
+            });
+            $(".circleFeature").mouseout(function () {
+                $(this).find(".node_btn_drill_down").hide();
+            });
+
+
+            $(".circle1").s8CircleInfoBox({
+                autoSlide: false,
+                //action: "click"
+            });
+        });
+
+    </script>
+
+}
+else
+{
+    <div style="display:flex;justify-content:center;align-items:center;">
+        <div style="text-align:center;padding:15px;font-size:18px;font-weight:bold;color:#d9534f;">
+            @(ViewBag.NoSchemeMessage ?? "No Scheme Available")
+        </div>
+    </div>
+}

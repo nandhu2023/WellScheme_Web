@@ -1,0 +1,1190 @@
+﻿@model EligibilityCriteriaModel
+
+@{
+    ViewData["Title"] = "Eligibility Criteria";
+    Layout = "_EligibilityLayout";
+    List<string> ErrorMessage = new List<string>();
+
+    if (ViewData["errorss"] != null)
+    {
+        ErrorMessage = (List<string>)ViewData["errorss"] ?? new List<string>();
+    }
+
+    string boolString = Model.IsLeafe ? "true" : "false";
+    string boolString2 = "true";
+}
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation/jquery.unobtrusive-ajax.min.js"></script>
+<style>
+    .configuration-form .form-group {
+        margin-bottom: 10px;
+    }
+
+    .required:after {
+        content: " *";
+        color: #f00;
+    }
+
+    .SelectedNodeButtonsBox {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .SelectedNodeButton {
+        padding: 20px;
+        width: fit-content;
+        text-align: center;
+        background-color: #06568e;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        border-radius: 10px;
+        margin-left: 5px;
+        cursor: pointer;
+    }
+
+    .ArrowSymbol {
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .NodeCircle {
+        padding: 20px;
+        width: fit-content;
+        text-align: center;
+        background-color: green;
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+
+    /* INELIGIBILITY MESSAGE STYLING */
+    #IneligibilityMessageBox {
+        border-left: 5px solid #dc3545;
+        background-color: #f8d7da;
+        color: #721c24;
+        padding: 15px 20px;
+        border-radius: 4px;
+    }
+
+        #IneligibilityMessageBox h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #721c24;
+            font-weight: 600;
+        }
+
+        #IneligibilityMessageBox p {
+            margin-bottom: 0;
+        }
+
+    .form-disabled {
+        opacity: 0.6;
+        pointer-events: none;
+    }
+
+        .form-disabled .form-control,
+        .form-disabled .form-select,
+        .form-disabled input,
+        .form-disabled select {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
+
+    /* Circle-la "Click here" hover click venam - dropdown mattum use pannum */
+    #SchemeInfographicView {
+        visibility: hidden !important;
+        position: absolute !important;
+        height: 0 !important;
+        overflow: hidden !important;
+        pointer-events: none !important;
+    }
+</style>
+
+<div class="tile">
+
+    <div class="row">
+
+        @{
+            string groupNameTa = string.IsNullOrWhiteSpace(Model.GroupNameTamil) ? Model.GroupName : Model.GroupNameTamil;
+        }
+        <div class="col-lg-12 col-md-12 col-xs-12">
+            <h2 class="i18n" data-en="@Model.GroupName" data-ta="@groupNameTa" style="text-align:center;">
+                @Model.GroupName
+            </h2>
+            @if (ErrorMessage != null)
+            {
+                foreach (var item in ErrorMessage)
+                {
+                    <p style="color: red; text-align: center;">@item</p>
+                }
+            }
+        </div>
+
+        <div class="col-lg-6 col-md-6 col-xs-12">
+            <h4 class="i18n" data-en="Scheme Eligibility" data-ta="திட்ட தகுதி">
+                Scheme Eligibility
+            </h4>
+        </div>
+
+        <div class="col-lg-6 col-md-6 col-xs-12">
+            <h4 style="text-align: right; margin-bottom: 0px; margin-top: 10px;">
+                @Model.DateAndTime
+            </h4>
+        </div>
+
+
+    @* </div>
+    <hr style="margin-bottom: 30px;">
+    <div class="dash-box"> *@
+    </div>
+    <hr style="margin-bottom: 30px;">
+
+    <!-- INELIGIBILITY MESSAGE BOX -->
+    <div id="IneligibilityMessageBox" class="alert alert-danger" role="alert" style="display:none; margin: 20px 0;">
+        <h4 class="alert-heading" style="margin-top: 0;">⚠️ Not Eligible</h4>
+        <p style="margin-bottom: 0;">
+            <strong>Since you have already availed schemes, you are not eligible to apply for this scheme.</strong>
+        </p>
+    </div>
+
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div>
+                <form enctype="multipart/form-data" class="configuration-form form-horizontal" id="eligibilityid" data-ajax="false" data-ajax-method="post" data-ajax-success="success" data-ajax-failure="failure" asp-action="Index" asp-controller="Eligibility">
+                    @*@Html.ValidationSummary()*@
+                    @Html.HiddenFor(m => m.GroupCode)
+                    @Html.HiddenFor(m => m.GroupId)
+                    @Html.HiddenFor(m => m.GroupName)
+                    @Html.HiddenFor(m => m.SchemeId)
+
+                    @Html.HiddenFor(m => m.UserId)
+                    @Html.HiddenFor(m => m.Password)
+                    @Html.HiddenFor(m => m.OprCode)
+                    @Html.HiddenFor(m => m.UniqueId)
+                    @Html.HiddenFor(m => m.REQID)
+                    @Html.HiddenFor(m => m.ServiceID)
+                    @Html.HiddenFor(m => m.DepartmentID)
+                    @Html.HiddenFor(m => m.CentreCode)
+                    @Html.HiddenFor(m => m.CentreType)
+                    @Html.HiddenFor(m => m.Checksum)
+
+
+                    <div class="col-lg-12 col-xs-12">
+                        <div class="row">
+                            <div style="display: none;">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.DateAndTime)
+                                    @Html.TextBoxFor(m => m.DateAndTime, new { @class = "form-control", autocomplete = "off", @readonly = "true" })
+                                    @Html.ValidationMessageFor(m => m.DateAndTime, "", new { @class = "text-danger error_message_box" })
+                                </div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.LabelFor(m => m.IsAlreadyAvailed, new { @class = "required i18n", data_en = BrandLabels.AvailedAssistance, data_ta = BrandContext.ShortName + "-விடமிருந்து ஏதேனும் உதவி பெற்றுள்ளீர்களா" })
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.DropDownListFor(m => m.IsAlreadyAvailed, Model.IsAlreadyAvailedlist, new { @class = "form-select", autocomplete = "off", onchange = "LoadData()" })
+                                    @Html.ValidationMessageFor(m => m.IsAlreadyAvailed, "", new { @class = "text-danger error_message_box IsAlreadyAvailed_error" })
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            <div class="form-group row RefNo_Container">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.LabelFor(m => m.RefNo, new { @class = "required i18n", data_en = "Reference No", data_ta = "குறிப்பு எண்" })
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.TextBoxFor(m => m.RefNo, new { @class = "form-control", autocomplete = "off" })
+                                    @Html.ValidationMessageFor(m => m.RefNo, "", new { @class = "text-danger error_message_box" })
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.LabelFor(m => m.Caste, new { @class = "required i18n", data_en = "Community", data_ta = "இனம்" })
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.DropDownListFor(m => m.Caste, Model.EligibilityCasteList, new { @class = "form-select ", autocomplete = "off", onchange = "LoadData()" })
+                                    @Html.ValidationMessageFor(m => m.Caste, "", new { @class = "text-danger Caste_error" })
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            @*<div class="form-group row">
+                            <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                            @Html.LabelFor(m => m.Religion,  new { @class = "required"})
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                            @Html.DropDownListFor(m => m.Religion, Model.EligibilityReligionList, new { @class = "form-select" , autocomplete ="off", onchange="LoadData()"})
+                            @Html.ValidationMessageFor(m => m.Religion,"", new { @class = "text-danger Religion_error" })
+                            </div>
+                            <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>*@
+                            <div class="form-group row">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.LabelFor(m => m.Gender, new { @class = "required i18n", data_en = "Gender", data_ta = "பாலினம்" })
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.DropDownListFor(m => m.Gender, Model.EligibilityGenderList, new { @class = "form-select", autocomplete = "off", onchange = "LoadData()" })
+                                    @Html.ValidationMessageFor(m => m.Gender, "", new { @class = "text-danger Gender_error" })
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.LabelFor(m => m.DateofBirth, new { @class = "required i18n", data_en = "Date of Birth", data_ta = "பிறந்த தேதி" })
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.TextBoxFor(m => m.DateofBirth, new { @class = "form-control", autocomplete = "off", @readonly = "readonly", required = "required", title = "Date of Birth is requried" })
+                                    @Html.ValidationMessageFor(m => m.DateofBirth, "", new { @class = "text-danger Age_error" })
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.LabelFor(m => m.Age, new { @class = "required i18n", data_en = "Age", data_ta = "வயது" })
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.TextBoxFor(m => m.Age, new { @class = "form-control vs_decimal_only_field", autocomplete = "off", onchange = "LoadData()", title = "Age is requried" })
+                                    @Html.ValidationMessageFor(m => m.Age, "", new { @class = "text-danger Age_error" })
+                                    <span id="AgeLimitError" class="text-danger" style="display:none;"></span>
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            <div class="form-group row IsSanitaryWorkerScheme_container">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.LabelFor(m => m.IsSanitaryWorkerScheme, new { @class = "required" })
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.DropDownListFor(m => m.IsSanitaryWorkerScheme, Model.IsSanitaryWorkerSchemeList, new { @class = "form-select", autocomplete = "off", onchange = "LoadData()" })
+                                    @Html.ValidationMessageFor(m => m.IsSanitaryWorkerScheme, "", new { @class = "text-danger IsSanitaryWorkerScheme_error" })
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            <div class="form-group row">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.LabelFor(m => m.District, new { @class = "required i18n", data_en = "District", data_ta = "மாவட்டம்" })
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    @Html.DropDownListFor(m => m.District, Model.EligibilityDistrictList, new { @class = "form-select", autocomplete = "off", onchange = "LoadData()" })
+                                    @Html.ValidationMessageFor(m => m.District, "", new { @class = "text-danger District_error" })
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            @*<div class="form-group row">
+                            <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                            @Html.LabelFor(m => m.SchemeId,  new { @class = "required"})
+                            </div>
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                            @Html.DropDownListFor(m => m.SchemeId, Model.SchemeList?? new List<SelectListItem>(), new { @class = "form-select" , autocomplete ="off"})
+                            @Html.ValidationMessageFor(m => m.SchemeId,"", new { @class = "text-danger" })
+                            </div>
+                            <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>*@
+
+                            <!-- NODE SELECT DROPDOWN -->
+                            <div id="NodeSelectContainer" class="form-group row" style="display:none;">
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <label class="required i18n" data-en="Scheme Loan" data-ta="திட்ட கடன்">Scheme Loan</label>
+                                </div>
+                                <div class="col-lg-4 col-md-6 col-sm-12">
+                                    <select id="NodeSelectDropdown" class="form-select" autocomplete="off"></select>
+                                </div>
+                                <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                            </div>
+                            <!-- END NODE SELECT DROPDOWN -->
+                            @* <div class="form-group row">
+                                <div class="col-md-12 col-sm-12" align="right">
+                                    <a class="btn btn-secondary i18n" data-en="Back" data-ta="திரும்பு" asp-action="Index" asp-controller="Home">Back</a>
+                                </div>
+                            </div> *@
+                        </div>
+
+                    </div>
+                    @* <div class="col-lg-12 col-xs-12" id="SchemeInfographicViewDiv_Container">
+                        <div id="SchemeInfographicViewDiv" style="display:none;">
+                            <h4 class="vs-sub-group-header" style="padding:5px!important;"> *@
+                                @* Scheme Info Graphic *@
+                            @* </h4> *@
+                            @* <br /> *@
+                            @* <div class="row SchemeInfographicView_Box" style="display:none;">
+                                <div class="col-md-12"> *@
+                                    @* <div class="SelectedNodeButtonsBox">
+                                        <div style="display:flex;justify-content:center;align-items:center;"><a asp-action="Index" asp-controller="Home"><spn class="fa fa-home" style="color:green;font-size: 50px;cursor:pointer;"></spn></a><spn class="fa fa-arrow-right"></spn></div>
+                                        <div class="SelectedNodeButton" onclick="LoadInitialDrillDown('@Model.InfoGraphicId', @boolString, '', 'green', this, @boolString2)">@Model.GroupName</div>
+                                    </div> *@
+                                @*     <div><h3 class="i18n" data-en="Scheme Benefits" data-ta="திட்ட பலன்கள்" style="text-align:center;margin-bottom:30px;margin-top: 30px;">Scheme Benefits</h3></div>
+                                </div> *@
+                                    <!-- NODE SELECT DROPDOWN -->
+                                    @* <div id="NodeSelectContainer" class="form-group row" style="display:none;margin-top:20px;margin-bottom:20px;">
+                                        <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                        <div class="col-lg-4 col-md-6 col-sm-12">
+                                            <label class="required i18n" data-en="Scheme Loan" data-ta="திட்ட கடன்">Scheme Loan</label>
+                                        </div>
+                                        <div class="col-lg-4 col-md-6 col-sm-12">
+                                            <select id="NodeSelectDropdown" class="form-select" autocomplete="off"></select>
+                                        </div>
+                                        <div class="col-lg-2 col-md-12 col-sm-12"></div>
+                                    </div> *@
+                                    <!-- END NODE SELECT DROPDOWN -->
+                                @* </div>
+                                <div class="col-md-3"></div>
+                                <div class="col-md-6">
+                                    <div id="SchemeInfographicView"></div>
+                                </div>
+                                <div class="col-md-3"> *@
+                                    @*<button class="btn btn-success" type="button" onclick="LoadInitialDrillDown('@Model.GroupId', false, '')">Reset</button>*@
+                    @*             </div>
+                            </div>
+                            <br />
+                        </div>
+                    </div> *@
+
+                    <div class="col-lg-12 col-xs-12" id="SchemeInfographicViewDiv_Container">
+                        <div id="SchemeInfographicViewDiv" style="display:none;">
+                            <div class="row SchemeInfographicView_Box" style="display:none;">
+                                <div class="col-md-12">
+                                    <div id="SchemeInfographicView"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 col-xs-12" id="SelectedSchemeNameDiv">
+                        <h2 class="SelectedSchemeName"></h2>
+                    </div>
+
+                    <div class="col-lg-12 col-xs-12 " id="schemeFieldsdiv">
+                        <h4 class="vs-sub-group-header i18n" data-en="Scheme Eligibility Criteria" data-ta="திட்ட தகுதி விதிமுறைகள்">
+                            Scheme Eligibility Criteria
+                        </h4>
+                        <div id="schemeFields">
+                            @if (Model.SchemeId > 0)
+                            {
+                                @await Html.PartialAsync("~/Views/Eligibility/SchemeEligibilityFields.cshtml", Model)
+                            }
+                        </div>
+                    </div>
+                    <div class="col-lg-12 col-xs-12 " id="documentListdiv">
+                        <h4 class="vs-sub-group-header i18n" data-en="Before you apply, Ensure the list of documents to be enclosed" data-ta="விண்ணப்பிக்கும் முன், இணைக்க வேண்டிய ஆவணங்களின் பட்டியலை உறுதிசெய்யவும்">
+                            @* List of Documents for <span class="schemeName_document_sec"></span> *@
+
+                            Before you apply, Ensure the list of documents to be enclosed
+                        </h4>
+                        <div id="documentList">
+                            @if (Model.SchemeId > 0)
+                            {
+                                @await Html.PartialAsync("~/Views/Eligibility/Documentlist.cshtml", Model.DocumentList)
+                            }
+                        </div>
+                    </div>
+                    <div id="LoanOverallPlanTable" style="display:none;"></div>
+                    <div class="col-md-12">
+                        <br />
+                        <div class="form-group btn-container" style="display:flex;justify-content:space-between;align-items:center;">
+                            <a class="btn btn-secondary i18n" data-en="Back" data-ta="திரும்பு" asp-action="Index" asp-controller="Home">Back</a>
+                            <button type="submit" class="btn btn-success proceedbtn i18n" data-en="Next" data-ta="அடுத்து" style="display:none;">Next</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+      (function () {
+        // 1. URL la ?lang= irundha eduthுக்குங்க, illனா localStorage, illனா 'en'
+        var urlParams = new URLSearchParams(window.location.search);
+        var urlLang = urlParams.get('lang');
+        var lang = urlLang || localStorage.getItem('preferredLang') || 'en';
+        localStorage.setItem('preferredLang', lang);
+
+        window.currentEligibilityLang = lang;
+
+        // 2. Notify / JS-string translation dictionary
+        window.notifyMsgs = {
+            en: {
+                pmAjayError: "PM - AJAY scheme is applicable for SC community only.",
+                schemeSelected: "Scheme Selected",
+                ageLimitError: "The age must be {min} – {max}."
+            },
+            ta: {
+                pmAjayError: "PM - AJAY திட்டம் SC இனத்தவருக்கு மட்டுமே பொருந்தும்.",
+                schemeSelected: "திட்டம் தேர்ந்தெடுக்கப்பட்டது",
+                ageLimitError: "வயது {min} முதல் {max} வரை இருக்க வேண்டும்."
+            }
+        };
+
+        // 3. Core translate function — root oda kீழே irukற ellா .i18n elements-ஐயும் translate pண்ணும்
+        function applyLang(root) {
+            root = root || document;
+            root.querySelectorAll('.i18n').forEach(function (el) {
+                var text = el.getAttribute('data-' + lang);
+                if (text !== null) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'SELECT') {
+                        el.setAttribute('placeholder', text);
+                    } else {
+                        el.textContent = text;
+                    }
+                }
+            });
+            root.querySelectorAll('.i18n-html').forEach(function (el) {
+                var html = el.getAttribute('data-' + lang + '-html');
+                if (html !== null) {
+                    el.innerHTML = html;
+                }
+            });
+        }
+        window.applyEligibilityLang = applyLang;
+
+        // 4. Initial translate (page load aana udan)
+        document.addEventListener('DOMContentLoaded', function () {
+            applyLang(document);
+
+            // 5. AUTO-TRANSLATE: DOM la ethாவathு புதுசா add aagுthுன்னா
+            //    (AJAX la irundhு varும் schemeFields, documentList, SchemeInfographicView etc.)
+            //    automatic ah andha புதிய content-ஐ translate pண்ணிடும்.
+            var observer = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    mutation.addedNodes.forEach(function (node) {
+                        if (node.nodeType === 1) { // element node
+                            // node itself .i18n ah irundhalum, adhுக்குள் irundhalum translate pண்ணும்
+                            if (node.classList && (node.classList.contains('i18n') || node.classList.contains('i18n-html'))) {
+                                applyLang(node.parentNode);
+                            } else {
+                                applyLang(node);
+                            }
+                        }
+                    });
+                });
+            });
+
+            observer.observe(document.body, { childList: true, subtree: true });
+        });
+    })();
+
+    var filteredSchemeList;
+    var clickedNodes = [];
+    var AutoSelectCount = 0;
+    var GroupName = '@Model.GroupName';
+    var MIN_AGE = parseInt('@Model.MinAgeLimit', 10);
+    var MAX_AGE = parseInt('@Model.MaxAgeLimit', 10);
+    var HAS_AGE_LIMIT = !isNaN(MIN_AGE) && !isNaN(MAX_AGE) && MAX_AGE > 0;
+
+    $(document).ready(function () {
+        if (GroupName.toLowerCase().includes("special")) {
+            $(".IsSanitaryWorkerScheme_container").show();
+        }
+        else {
+            $(".IsSanitaryWorkerScheme_container").hide();
+            $("#IsSanitaryWorkerScheme").val("NO");
+        }
+
+        // var IsAlreadyAvailedFlag = $("#IsAlreadyAvailed").val().indexOf("YES");
+        // if (IsAlreadyAvailedFlag != -1) {
+        //     $("#RefNo").val("");
+        //     $(".RefNo_Container").show();
+        // } else {
+        //     $("#RefNo").val("NA");
+        //     $(".RefNo_Container").hide();
+        // }
+
+        // $("#IsAlreadyAvailed").change(function () {
+
+        //     var res = $(this).val().indexOf("YES");
+
+        //     if (res != -1) {
+        //         $("#RefNo").val("");
+        //         $(".RefNo_Container").show();
+        //     } else {
+        //         $("#RefNo").val("NA");
+        //         $(".RefNo_Container").hide();
+        //     }
+
+        // });
+                // Initialize IsAlreadyAvailed state on page load
+        function InitializeIsAlreadyAvailedState() {
+            var currentValue = $("#IsAlreadyAvailed").val();
+
+            if (currentValue && currentValue.indexOf("YES") !== -1) {
+                ShowIneligibilityMessage();
+            } else {
+                HideIneligibilityMessage();
+            }
+        }
+
+        // Handle IsAlreadyAvailed change event
+        $("#IsAlreadyAvailed").on("change", function () {
+            var selectedValue = $(this).val();
+
+            if (selectedValue && selectedValue.indexOf("YES") !== -1) {
+                ShowIneligibilityMessage();
+            } else {
+                HideIneligibilityMessage();
+            }
+        });
+
+        // Call initialization on page load
+        InitializeIsAlreadyAvailedState();
+
+        // Scheme Loan dropdown la select panna udane drilldown pannum
+        $("#NodeSelectDropdown").on("change", function () {
+            var idx = $(this).val();
+            if (idx === "" || idx === null || idx === undefined) {
+                $(".proceedbtn").hide();
+                return;
+            }
+            var $nodes = $("#SchemeInfographicView .node_btn_drill_down");
+            var target = $nodes.eq(Number(idx))[0];
+            if (target) {
+                target.click();
+            }
+        });
+
+        $('#Age').on("cut copy paste", function (e) {
+            e.preventDefault();
+        });
+        $('#Age').bind('keypress', function (e) {
+            e.preventDefault();
+        });
+        $('#Age').bind('keydown', function (e) {
+            e.preventDefault();
+        });
+        $('#Age').bind('keyup', function (e) {
+            e.preventDefault();
+        });
+
+
+        var age = Number('@Model.Age');
+        if (age == "") {
+            $("#Age").val("");
+        }
+
+        var currentDate = new Date();
+        var dobMinAge = HAS_AGE_LIMIT ? MIN_AGE : 0;
+        var dobMaxAge = HAS_AGE_LIMIT ? MAX_AGE : 120;
+
+        var maxDob = new Date(currentDate.getFullYear() - dobMinAge, currentDate.getMonth(), currentDate.getDate());
+        var minDob = new Date(currentDate.getFullYear() - dobMaxAge - 1, currentDate.getMonth(), currentDate.getDate() + 1);
+        // var maxDob = new Date(currentDate.getFullYear() - MIN_AGE, currentDate.getMonth(), currentDate.getDate());
+        // var minDob = new Date(currentDate.getFullYear() - MAX_AGE - 1, currentDate.getMonth(), currentDate.getDate() + 1);
+
+        $('#DateofBirth').daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            autoApply: false,
+            startDate: maxDob,
+            minDate: minDob,
+            maxDate: maxDob,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+
+    $('#DateofBirth').change(function () {
+
+        var today = new Date();
+        var d = $('#DateofBirth').val().split("/");
+
+        var selectedDate = new Date(d[2], d[1] - 1, d[0]);
+
+        var age = today.getFullYear() - selectedDate.getFullYear();
+
+        if (
+            today.getMonth() < selectedDate.getMonth() ||
+            (today.getMonth() == selectedDate.getMonth() &&
+             today.getDate() < selectedDate.getDate())
+        ) {
+            age--;
+        }
+
+        $("#Age").val(age);
+
+        ValidateAgeLimit();
+
+        LoadData();
+    });
+
+        $("#Age").on("change keyup", function () {
+        ValidateAgeLimit();
+    });
+
+        $('#DateofBirth').val("");
+
+
+
+        $('form').each(function () {
+            var validator = $(this).data('validator');
+            if (validator) {
+                validator.settings.showErrors = function (map, errors) {
+                    this.defaultShowErrors();
+                    if ($('div[data-valmsg-summary=true] li:visible').length) {
+                        this.checkForm();
+                        if (this.errorList.length)
+                            $(this.currentForm).triggerHandler("invalid-form", [this]);
+                        else
+                            $(this.currentForm).resetSummary();
+                    }
+                };
+            }
+        });
+        jQuery.fn.resetSummary = function () {
+            var form = this.is('form') ? this : this.closest('form');
+            form.find("[data-valmsg-summary=true]")
+                .removeClass("validation-summary-errors")
+                .addClass("validation-summary-valid")
+                .find("ul")
+                .empty();
+            return this;
+        };
+        $("#ResetButon").click(function () {
+            $(".configuration-form").reset;
+            $(".configuration-form").find(".field-validation-error").find("span").html("");
+        });
+        $("#SchemeId").change(function () {
+            if (Number($("#SchemeId").val()) > 0) {
+                getdocumentlist($("#SchemeId").val());
+                //load_LoanOverallPlanTable($("#SchemeId").val());
+            }
+        })
+        $('#FinancialYearFrom').daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+        $('#FinancialYearTo').daterangepicker({
+            singleDatePicker: true,
+            showDropdowns: true,
+            locale: {
+                format: 'DD/MM/YYYY'
+            }
+        });
+        $("#EligibilityCastes").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        $("#EligibilityReligions").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        $("#EligibilityGenders").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        $("#EligibilityDistricts").multiselect({
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            disableIfEmpty: true,
+            enableClickableOptGroups: true,
+            enableCollapsibleOptGroups: true,
+            enableFiltering: true,
+            includeSelectAllOption: true,
+        });
+        //if (Number($("#SchemeId").val()) <= 0) {
+        //    $("#schemeFieldsdiv").hide();
+        //    $("#documentListdiv").hide();
+        //}
+        $("#schemeFieldsdiv").hide();
+        $("#documentListdiv").hide();
+
+        $(".ConfirmationCheckBox").change(function () {
+            var isChecked = $(".ConfirmationCheckBox").is(':checked');
+            if (isChecked == true) {
+                $(".proceedbtn").show();
+            } else {
+                $(".proceedbtn").hide();
+            }
+        });
+
+        LoadData();
+
+    });
+
+    // ========== NEW FUNCTIONS: ELIGIBILITY BLOCKING ==========
+
+    /**
+     * Show ineligibility message and disable form fields
+     */
+    function ShowIneligibilityMessage() {
+        $("#IneligibilityMessageBox").show();
+        DisableFormFields();
+        $("#schemeFieldsdiv").hide();
+        $("#documentListdiv").hide();
+        $("#SchemeInfographicViewDiv").hide();
+        $(".SchemeInfographicView_Box").hide();
+        $(".proceedbtn").hide();
+        $("#RefNo").val("NA");
+        $(".RefNo_Container").hide();
+    }
+
+    /**
+     * Hide ineligibility message and enable form fields
+     */
+    function HideIneligibilityMessage() {
+        $("#IneligibilityMessageBox").hide();
+        EnableFormFields();
+        var isAlreadyAvailed = $("#IsAlreadyAvailed").val();
+        if (isAlreadyAvailed && isAlreadyAvailed.indexOf("YES") !== -1) {
+            $("#RefNo").val("");
+            $(".RefNo_Container").show();
+        } else {
+            $("#RefNo").val("NA");
+            $(".RefNo_Container").hide();
+        }
+    }
+
+    /**
+     * Disable all form fields except IsAlreadyAvailed
+     */
+    function DisableFormFields() {
+        $("#eligibilityid").find("input, select, button, textarea").not("#IsAlreadyAvailed").prop("disabled", true);
+        $("#eligibilityid").find(".form-group").not(function() {
+            return $(this).find("#IsAlreadyAvailed").length > 0;
+        }).css({
+            'opacity': '0.6',
+            'pointer-events': 'none'
+        });
+        $(".proceedbtn").prop("disabled", true);
+    }
+
+    /**
+     * Enable all form fields
+     */
+    function EnableFormFields() {
+        $("#eligibilityid").find("input, select, button, textarea").prop("disabled", false);
+        $("#eligibilityid").find(".form-group").css({
+            'opacity': '1',
+            'pointer-events': 'auto'
+        });
+        $(".proceedbtn").prop("disabled", false);
+    }
+
+    // ========== END NEW FUNCTIONS ==========
+
+    function LoadData() {
+    // CHECK IF APPLICANT HAS ALREADY AVAILED
+    var isAlreadyAvailed = $("#IsAlreadyAvailed").val();
+    if (isAlreadyAvailed && isAlreadyAvailed.indexOf("YES") !== -1) {
+        console.log("Applicant ineligible - stopping form flow");
+        return;
+    }
+
+    if (!ValidateAgeLimit()) {
+            $(".SchemeInfographicView_Box").hide();
+            return;
+        }
+            var CasteText = $("#Caste option:selected").text().trim().toUpperCase();
+            if (GroupName.toUpperCase().indexOf("PM") !== -1 && GroupName.toUpperCase().indexOf("AJAY") !== -1 && CasteText === "ST") {
+                $.notify(notifyMsgs[currentEligibilityLang].pmAjayError, "error");
+                $("#Caste").val("");
+                $(".SchemeInfographicView_Box").hide();
+                return;
+            }
+
+            var IsFormValid = true;
+
+            var IsAlreadyAvailed = $("#IsAlreadyAvailed");
+        if (IsAlreadyAvailed.val() == "" || IsAlreadyAvailed.val() == null) {
+            IsFormValid = false;
+        }
+        var Caste = $("#Caste");
+        if (Caste.val() == "" || Caste.val() == null) {
+            IsFormValid = false;
+        }
+        //var Religion = $("#Religion");
+        //if (Religion.val() == "" || Religion.val() == null) {
+        //    IsFormValid = false;
+        //}
+        var Gender = $("#Gender");
+        if (Gender.val() == "" || Gender.val() == null) {
+            IsFormValid = false;
+        }
+        var Age = $("#Age");
+        if (Age.val() == "" || Age.val() == null) {
+            IsFormValid = false;
+        }
+        var IsSanitaryWorkerScheme = $("#IsSanitaryWorkerScheme");
+        if (IsSanitaryWorkerScheme.val() == "" || IsSanitaryWorkerScheme.val() == null) {
+            IsFormValid = false;
+        }
+        var District = $("#District");
+        if (District.val() == "" || District.val() == null) {
+            IsFormValid = false;
+        }
+
+        if (IsFormValid) {
+
+            var form = $('#eligibilityid')[0];
+            var formData = new FormData(form);
+
+            formData.append("UserId", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.UserId)));
+            formData.append("Password", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Password)));
+            formData.append("OprCode", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.OprCode)));
+            formData.append("UniqueId", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.UniqueId)));
+            formData.append("REQID", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.REQID)));
+            formData.append("ServiceID", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ServiceID)));
+            formData.append("DepartmentID", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DepartmentID)));
+            formData.append("CentreCode", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CentreCode)));
+            formData.append("CentreType", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CentreType)));
+            formData.append("Checksum", @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Checksum)));
+
+            console.log("formData :", formData);
+
+            $.ajax({
+                type: 'POST',
+                url: '@Url.Action("Check", "Eligibility")',
+                data: formData,
+                cache: false,
+                contentType: false,       // Important for FormData
+                processData: false,       // Prevents jQuery from converting the data
+                async: false,
+                success: function (data) {
+
+                    filteredSchemeList = data;
+
+                    if (IsFormValid) {
+                        $(".SchemeInfographicView_Box").show();
+                        var InfoGraphicId = '@Model.InfoGraphicId';
+                        var IsLeafeNode = '@Model.IsLeafe';
+
+                        // $(".SelectedNodeButton").nextAll().remove();
+                        // clickedNodes = [];
+
+                        // LoadInitialDrillDown(InfoGraphicId, IsLeafeNode == "True", null, null, null, true);
+                        $(".SelectedNodeButton").nextAll().remove();
+                        clickedNodes = [];
+                        AutoSelectCount = 0;
+
+                        LoadInitialDrillDown(InfoGraphicId, IsLeafeNode == "True", null, null, null, true);
+
+                    } else {
+                        $(".SchemeInfographicView_Box").hide();
+                    }
+                }
+            });
+        }
+
+
+    }
+    function LoadInitialDrillDown(GroupId, IsLeaf, NodeName, colorCode, ele, IsFirstLoad) {
+
+        $("#schemeFieldsdiv").hide();
+        $("#documentListdiv").hide();
+        //$("#SelectedSchemeNameDiv").hide();
+        $("#LoanOverallPlanTable").hide();
+        $("#SchemeId").val(0);
+
+        if (ele != undefined && ele != null) {
+
+            var className = $(ele).attr("class");
+
+            if (className == "SelectedNodeButton") {
+                $(ele).nextAll().remove();
+                clickedNodes = [];
+            }
+            else if (className == "NodeCircle") {
+                $(ele).parent().nextAll().each(function (index, element) {
+                    var groupId_sn = $(element).find(".GroupIdHidden_selectedNode").val();
+                    var i = clickedNodes.indexOf(groupId_sn, 0);
+                    if (i != -1) {
+                        clickedNodes.splice(i, 1);
+                        element.remove();
+                    }
+                });
+            }
+        }
+
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("LoadDrillDown", "Eligibility")',
+            data: { parentId: GroupId, isLeaf: IsLeaf, selectedSchemeIds: filteredSchemeList, IsFirstLoad: IsFirstLoad },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#SchemeInfographicViewDiv").show();
+
+                //var Navigate = "SchemeInfographicViewDiv";
+                //const element = document.getElementById(Navigate);
+                //element.scrollIntoView();
+
+                window.scroll(0, findPosition(document.getElementById("SchemeInfographicViewDiv_Container")));
+
+                //$("#SchemeInfographicView").html("");
+                $("#SchemeInfographicView").html(data);
+
+                if (NodeName != null && NodeName != undefined && NodeName != "") {
+
+                    if (clickedNodes.includes(GroupId, 0) == false) {
+
+                        clickedNodes.push(GroupId);
+
+                        var boolString = IsLeaf == true ? "true" : "false";
+
+                        var ele = '<div style="display:flex;justify-content:center;">';
+                        ele += '<input type="hidden" class="GroupIdHidden_selectedNode" value="' + GroupId + '" />';
+                        ele += '<div class="ArrowSymbol">';
+                        ele += '<span class="fa fa-arrow-right"></span>';
+                        ele += '</div>';
+                        ele += '<div class="NodeCircle" onclick="LoadInitialDrillDown(\'' + GroupId + '\', ' + boolString + ', \'' + NodeName + '\', \'' + colorCode + '\', this)" style="background-color:' + colorCode + ';">';
+                        ele += NodeName;
+                        ele += '</div>';
+                        ele += '</div>';
+
+                        $(".SelectedNodeButtonsBox").append(ele);
+                    }
+
+
+
+                    //$(".RemoveBtn").show();
+                }
+
+                if (Number($("#SchemeId").val()) > 0) {
+                    getdocumentlist($("#SchemeId").val());
+                } else {
+
+                    $("#schemeFieldsdiv").hide();
+                    $("#documentListdiv").hide();
+                }
+                // ONE node -> auto fetch | TWO+ nodes -> dropdown la select
+                BuildNodeDropdown();
+            }
+        });
+    }
+
+    // ========== NODE DROPDOWN FUNCTIONS ==========
+
+    function BuildNodeDropdown() {
+
+        var $nodes = $("#SchemeInfographicView .node_btn_drill_down");
+        var $box = $("#NodeSelectContainer");
+        var $dd = $("#NodeSelectDropdown");
+
+        $dd.html("");
+
+        // node illa -> dropdown hide, box-um infographic-um hide
+        if ($nodes.length === 0) {
+            $box.hide();
+            $(".SchemeInfographicView_Box").hide();
+            $("#SchemeInfographicViewDiv").hide();
+            return;
+        }
+
+        // ONE node mattum -> auto click (dropdown venam)
+        if ($nodes.length === 1 && AutoSelectCount < 15) {
+            $box.hide();
+            AutoSelectCount++;
+            $nodes[0].click();
+            return;
+        }
+
+        // TWO or more -> dropdown la kaatu
+        var optString = '<option value="">Select</option>';
+        $nodes.each(function (i) {
+            var txt = $(this).closest(".circleFeature").attr("title");
+            if (txt == null || $.trim(txt) === "") {
+                txt = "Option " + (i + 1);
+            }
+            optString += '<option value="' + i + '">' + txt + '</option>';
+        });
+
+    //     $dd.html(optString);
+    //     $box.show();
+    //     $(".proceedbtn").show();
+    // }
+            $dd.html(optString);
+        $box.show();
+        // Scheme innum select aagala -> Next hide. Select panna piragu dha varum.
+        if (Number($("#SchemeId").val()) <= 0) {
+            $(".proceedbtn").hide();
+        }
+    }
+
+    function ProceedSelectedNode() {
+
+        var idx = $("#NodeSelectDropdown").val();
+
+        if (idx === "" || idx === null || idx === undefined) {
+            $.notify("Please select an option", "error");
+            return false;
+        }
+
+        var $nodes = $("#SchemeInfographicView .node_btn_drill_down");
+        var target = $nodes.eq(Number(idx))[0];
+
+        if (target) {
+            target.click();
+        }
+        return true;
+    }
+
+    // ========== END NODE DROPDOWN FUNCTIONS ==========
+    function getdocumentlist(id) {
+
+        $.ajax({
+            type: 'POST',
+            cache: false,
+            url: '@Url.Action("Documentlist", "Eligibility")',
+            data: { id: id },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#documentList").html(data);
+                $("#documentListdiv").hide();
+                $(".ConfirmationCheckBox").prop("checked", true);
+                $(".proceedbtn").show();
+            }
+        });
+        $.ajax({
+            type: 'POST',
+            cache: false,
+            url: '@Url.Action("SchemeEligibilityFields", "Eligibility")',
+            data: { id: id },
+            async: false,
+            traditional: true,
+            success: function (data) {
+
+                $("#schemeFields").html(data);
+                $("#schemeFieldsdiv").show();
+            }
+        });
+    }
+    function convertFormToJSON(form) {
+        const array = $(form).serializeArray(); // Encodes the set of form elements as an array of names and values.
+        const json = {};
+        $.each(array, function () {
+            json[this.name] = this.value || "";
+        });
+        return json;
+    }
+
+    function load_LoanOverallPlanTable(SchemeId) {
+        $.ajax({
+            type: 'GET',
+            cache: false,
+            url: '@Url.Action("Get_LoanOverallPlanTable", "Eligibility")',
+            data: { SchemeId: SchemeId },
+            async: false,
+            traditional: true,
+            success: function (data) {
+                $("#LoanOverallPlanTable").html(data);
+                $("#LoanOverallPlanTable").show();
+            }
+        });
+    }
+
+    function SelectScheme(SchemeId, SchemeName, SchemeNameTamil) {
+
+        $("#SchemeId").val(SchemeId);
+        if (Number($("#SchemeId").val()) > 0) {
+
+            //$("#SelectedSchemeNameDiv").show();
+            //$(".SelectedSchemeName").html(SchemeName + "/" + SchemeNameTamil);
+
+            //$(".schemeName_document_sec").html(SchemeName);
+
+            $.notify(notifyMsgs[currentEligibilityLang].schemeSelected, "success");
+
+            window.scroll(0, findPosition(document.getElementById("SelectedSchemeNameDiv")));
+
+            getdocumentlist($("#SchemeId").val());
+            //load_LoanOverallPlanTable($("#SchemeId").val());
+        }
+
+    }
+
+    function findPosition(obj) {
+        var currenttop = 0;
+        if (obj.offsetParent) {
+            do {
+                currenttop += obj.offsetTop;
+            } while ((obj = obj.offsetParent));
+            return [currenttop];
+        }
+    }
+    function ValidateAgeLimit() {
+
+        var raw = $.trim($("#Age").val() || "");
+
+        // Age innum enter aagala -> error kaatta vendaam, flow-um nagara vendaam
+        if (raw === "") {
+            $("#AgeLimitError").hide().text("");
+            return false;
+        }
+
+        var age = parseInt(raw, 10);
+
+        // Config-la limit illa naa check pannaadhu
+        if (!HAS_AGE_LIMIT) {
+            $("#AgeLimitError").hide().text("");
+            return true;
+        }
+
+        if (isNaN(age) || age < MIN_AGE || age > MAX_AGE) {
+            var msg = notifyMsgs[currentEligibilityLang].ageLimitError
+                        .replace("{min}", MIN_AGE)
+                        .replace("{max}", MAX_AGE);
+            $("#AgeLimitError").text(msg).show();
+            return false;
+        }
+
+        $("#AgeLimitError").hide().text("");
+        return true;
+    }
+
+    // PREVENT FORM SUBMISSION IF INELIGIBLE
+    $("#eligibilityid").on("submit", function(e) {
+        var isAlreadyAvailed = $("#IsAlreadyAvailed").val();
+
+        if (isAlreadyAvailed && isAlreadyAvailed.indexOf("YES") !== -1) {
+            e.preventDefault();
+            $.notify("You are not eligible to apply for this scheme as you have already availed assistance.", "error");
+            return false;
+        }
+
+        // Scheme innum select aagala -> submit pannadhu
+        if (Number($("#SchemeId").val()) <= 0) {
+            e.preventDefault();
+            $.notify("Please select Scheme Loan", "error");
+            return false;
+        }
+    });
+
+</script>

@@ -1,0 +1,257 @@
+﻿@model IEnumerable<UserUploadViewModel>
+@{
+    ViewData["Title"] = "User Update";
+}
+
+<div class="tile">
+    <div class="col-lg-12 col-xs-12">
+        <h1>User Upload</h1>
+        <ul class="breadcrumb">
+            <li><a asp-action="Dashboard" asp-controller="User">Home</a></li>
+            <li>User Upload</li>
+        </ul>
+        <div class="uline"></div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="dash-box">
+        <div class="container-fluid">
+            <div style="text-align:right;">
+                <a asp-action="DownloadTemplateFile" asp-controller="User" style="color:black;text-decoration:underline;"> <span class="fa fa-download"></span> Download Template</a>
+            </div>
+            <div>
+                <form asp-controller="User" asp-action="ImportRecord" method="post" id="ImportForm" enctype="multipart/form-data">
+                    <input type="file" class="form-control-file" id="postedFile" name="postedFile" accept=".xls,.xlsx" />
+                    <br />
+                    <input type="submit" id="SubmitButton" value="Import" style="display:none;" />
+                    <input type="button" class="btn btn-success" value="Import" onclick="SubmitForm()" />
+                    <input type="reset" class="btn btn-secondary" id="ResetButton" value="Reset" style="" />
+                </form>
+            </div>
+
+            @if (Model != null && Model.ToList().Count > 0)
+            {
+                <br />
+                <br />
+
+                <div>
+                    <table class="table table-bordered table-hover table-striped" id="example_table">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Error</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Email</th>
+                                <th>Phone Number</th>
+                                <th>Job Title</th>
+                                <th>Password</th>
+                                <th>Designation</th>
+                                <th>District</th>
+                                <th>Scheme</th>
+                                <th>Bank</th>
+                                <th>Branch</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model?.ToList().Count() > 0)
+                            {
+                                int num = 1;
+
+                                foreach (var item in Model)
+                                {
+                                    var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                                    <tr>
+                                        <td>@item.Id</td>
+                                        <td>
+                                            @if (item.Error != null && item.Error.Count > 0)
+                                            {
+                                                <ul>
+                                                    @foreach (string errorItem in item.Error)
+                                                    {
+                                                        <li style="color:#ff6767;">@errorItem</li>
+                                                    }
+                                                </ul>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("FirstName"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.FirstName</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.FirstName</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("LastName"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.LastName</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.LastName</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("Email"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.Email</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.Email</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("PhoneNumber"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.PhoneNumber</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.PhoneNumber</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("JobTitle"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.JobTitle</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.JobTitle</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("Password"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.Password</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.Password</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("Designation"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.Designation</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.Designation</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("District"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.District</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.District</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("Schemes"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.Schemes</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.Schemes</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("Bank"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.Bank</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.Bank</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (item.ErrorColumns.Contains("Branch"))
+                                            {
+                                                <span style="background-color:#ff6767;">@item.Branch</span>
+                                            }
+                                            else
+                                            {
+                                                <span>@item.Branch</span>
+                                            }
+                                        </td>
+                                    </tr>
+
+                                    num = num + 1;
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <br />
+                <div>
+                    <span id="UploadStatus"></span>
+                    <br />
+                    <button onclick="GetStstus()" class="btn btn-secondary">Check Status</button>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+
+    $(document).ready(function () {
+
+        HideLoader();
+
+        var success = "@TempData["SuccessMsg"]";
+        var error = "@TempData["ErrorMsg"]";
+        if (success != null && success != "") {
+            $.notify(success, "success");
+        }
+        if (error != null && error != "") {
+            $.notify(error, "error");
+        }
+
+    });
+
+    function SubmitForm() {
+
+        var file = $("#postedFile").val();
+
+
+        if (file) {
+            ShowLoader();
+            $("#SubmitButton").click();
+        } else {
+            $.notify("Please select file", "error");
+        }
+    }
+
+    function GetStstus(){
+        $.ajax({
+            type: 'GET',
+            url: '@Url.Action("GetUserUploadProcessStatus", "User")',
+            datatype: 'JSON',
+            //data: { UserId: id },
+            success: function (data) {
+                console.log(data);
+                $("#UploadStatus").html(data);
+            },
+            error: function (data) { alert(data.responseText); }
+
+        });
+    }
+
+</script>

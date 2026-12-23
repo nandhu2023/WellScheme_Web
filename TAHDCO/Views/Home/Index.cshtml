@@ -1,0 +1,907 @@
+﻿@using Utils
+@model DashboardGroupModel
+
+@{
+    ViewData["Title"] = "Home";
+    Layout = "_WelcomeLayout";
+    string? LoginType = HttpContextAccessor?.HttpContext?.Session.GetString("LoginType")?.ToString();
+    AppGeneralSettings themeBrand = GeneralConfigService.GetSettings();
+    string themePrimary = themeBrand.ThemeColor(global::Model.Constants.GeneralConfigConstants.ThemePrimary);
+    string themeAccent = themeBrand.ThemeColor(global::Model.Constants.GeneralConfigConstants.ThemeAccent);
+    string[] cardThemes = { themePrimary, AppGeneralSettings.Shade(themeAccent, -0.25), "#0E705B", "#2A6F97", "#3B82F6", themeAccent };
+    string[] cardBgThemes = { "#FCEDEE", "#FCF3E3", "#F2ECFB", "#EAF1FB", "#E6F5F3" };
+    int themeIndex = 0;
+    AppGeneralSettings heroBrand = GeneralConfigService.GetSettings();
+}
+
+<style>
+    /* ===== Page Background ===== */
+    body {
+        background-color: #F4F7FB;
+        margin: 0;
+    }
+
+    /* ===== ADDED: Top header row styles (from old view) ===== */
+    .vs-custom-btn {
+        width: 90%;
+        margin-bottom: 10px;
+        background-color: var(--theme-primary, #063553);
+        border-color: var(--theme-primary, #063553);
+    }
+
+        .vs-custom-btn:hover {
+            background-color: var(--theme-primary, #063553);
+            border-color: var(--theme-primary, #063553);
+        }
+
+        .vs-custom-btn:active {
+            background-color: var(--theme-primary, #063553);
+            border-color: var(--theme-primary, #063553);
+        }
+
+    .vs-login-btn {
+        background-color: var(--theme-primary, #063553);
+        border-color: var(--theme-primary, #063553);
+    }
+
+    .vs-login-btn_dn {
+        display: none;
+    }
+
+    .vs-login-btn:hover {
+        background-color: var(--theme-primary, #063553);
+        border-color: var(--theme-primary, #063553);
+    }
+
+    .vs-login-btn:active {
+        background-color: var(--theme-primary, #063553);
+        border-color: var(--theme-primary, #063553);
+    }
+
+    .login_checkbox {
+        appearance: none;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #999;
+        transition: 0.2s all linear;
+        margin-right: 5px;
+        position: relative;
+        top: 4px;
+        cursor: pointer;
+    }
+
+        .login_checkbox:checked {
+            border: 6px solid var(--theme-primary, #063553);
+        }
+
+    .login_option_label {
+        margin-right: 15px;
+        line-height: 32px;
+    }
+
+    .top-header-row {
+        padding: 15px 40px 0 40px;
+    }
+    /* ===== END ADDED ===== */
+
+
+    /* Full width container (no max-width cap) — left & right edge-to-edge like the banner */
+    .main-container {
+        width: 100%;
+        padding: 30px 40px;
+        margin: 0;
+        box-sizing: border-box;
+    }
+
+    /* ===== Hero Banner : FULL WIDTH, NO GAP BELOW HEADER ===== */
+    .hero-slider-container {
+        position: relative;
+        width: 100%;
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .hero-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        z-index: 1;
+    }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+    .hero-fade-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* background: linear-gradient(90deg, #FFFFFF 0%, rgba(255,255,255,0.55) 40%, rgba(255,255,255,0) 72%); */
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .hero-content {
+        position: absolute;
+        left: 28px;
+        top: 60px;
+        z-index: 2;
+        background: rgba(255,255,255,0.94);
+        padding: 30px 28px;
+        border-radius: 13px;
+        max-width: 550px;
+        box-shadow: 0 8px 25px rgba(20,40,90,0.12);
+    }
+
+        .hero-content h2 {
+            color: #1C2340;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            line-height: 1.45;
+            margin: 0 0 12px;
+            word-wrap: break-word;
+        }
+
+        .hero-content p {
+            color: #6B7280;
+            font-family: 'Roboto', sans-serif;
+            font-size: 15px;
+            margin: 0 0 16px;
+        }
+
+    .hero-line {
+        height: 4px;
+        width: 90px;
+        background: linear-gradient(90deg, var(--theme-primary, #063553) 0%, var(--theme-accent, #86c043) 100%);
+        border-radius: 2px;
+    }
+
+    .slider-dots {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        display: flex;
+        gap: 8px;
+    }
+
+    .dot {
+        width: 10px;
+        height: 10px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+        .dot.active {
+            background: var(--theme-primary, #063553);
+            width: 20px;
+            border-radius: 5px;
+        }
+
+    @@media (max-width: 768px) {
+        .hero-content {
+            max-width: calc(100% - 40px);
+            left: 20px;
+            top: 20px;
+            padding: 20px;
+        }
+
+            .hero-content h2 {
+                font-size: 19px;
+            }
+    }
+
+
+    .schemes-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+        margin: 40px auto;
+        max-width: 1000px;
+    }
+
+    @@media (max-width: 768px) {
+        .schemes-grid {
+            gap: 20px;
+        }
+    }
+
+
+    .scheme-card {
+        background: #FFFFFF;
+        border: 1px solid #E5E7EB;
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        width: 292px;
+        flex-shrink: 0;
+    }
+
+        .scheme-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--card-theme, var(--theme-primary, #063553));
+            box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        }
+
+        .scheme-card:active {
+            transform: translateY(-2px);
+        }
+
+        .scheme-card.active-card {
+            transform: translateY(-4px);
+            border: 2.5px solid var(--card-theme, var(--theme-primary, #063553));
+            box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+        }
+
+    .scheme-icon-wrap {
+        width: 100%;
+        height: 190px;
+        background: var(--card-bg, #F0F4FF);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .scheme-icon-wrap img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+        }
+
+    .scheme-card-body {
+        padding: 20px;
+        flex-grow: 1;
+    }
+
+    .scheme-card h3 {
+        font-family: 'Roboto', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--card-theme, var(--theme-primary, #063553));
+        margin: 0 0 8px 0;
+        line-height: 1.35;
+    }
+
+    .scheme-card p {
+        font-family: 'Roboto', sans-serif;
+        font-size: 13px;
+        color: #535557;
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .scheme-card-body {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-buttons-wrapper {
+        margin-top: auto;
+        padding-top: 15px;
+        border-top: 1px solid #E5E7EB;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .card-tab-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .card-tab-btn {
+        background: #F4F7FB;
+        border: 1px solid #E2E8F0;
+        border-radius: 999px;
+        padding: 6px 13px;
+        font-family: 'Roboto', sans-serif;
+        font-weight: 600;
+        font-size: 12px;
+        color: var(--theme-primary, #063553);
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+        .card-tab-btn:hover {
+            background: var(--theme-primary, #063553);
+            color: #FFFFFF;
+            border-color: var(--theme-primary, #063553);
+        }
+
+    .card-apply-btn {
+        background: linear-gradient(135deg, var(--theme-primary, #063553) 0%, var(--theme-secondary, #0b4368) 100%);
+        color: #FFFFFF;
+        border: none;
+        padding: 11px;
+        border-radius: 8px;
+        font-family: 'Roboto', sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        text-align: center;
+        width: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 6px rgba(var(--theme-primary-rgb, 6, 53, 83), 0.2);
+    }
+
+        .card-apply-btn:hover {
+            background: linear-gradient(135deg, var(--theme-accent, #86c043) 0%, var(--theme-accent-dark, #659032) 100%);
+            box-shadow: 0 4px 12px rgba(var(--theme-accent-rgb, 134, 192, 67), 0.35);
+            color: #FFFFFF;
+        }
+
+    /* ===== Modal (Popup) Styles ===== */
+    .scheme-modal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        align-items: center;
+        justify-content: center;
+    }
+
+    .scheme-modal-content {
+        background-color: #fff;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 600px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: modalFadeIn 0.3s;
+    }
+
+    @@keyframes modalFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #1C2340;
+            font-family: 'Roboto', sans-serif;
+        }
+
+    .close-modal {
+        font-size: 28px;
+        font-weight: bold;
+        color: #aaa;
+        cursor: pointer;
+        line-height: 1;
+    }
+
+        .close-modal:hover {
+            color: var(--theme-accent, #86c043);
+        }
+
+    .modal-body ul {
+        list-style: none;
+        padding: 0;
+    }
+
+        .modal-body ul li {
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+            font-size: 14px;
+            color: #4B5266;
+        }
+
+    .modal-body p {
+        font-size: 15px;
+        color: #4B5266;
+        line-height: 1.6;
+    }
+    /* wider + scrollable modal so tables fit */
+    .scheme-modal-content {
+        max-width: 760px;
+        max-height: 85vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-body {
+        overflow-y: auto;
+    }
+
+    .modal-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin: 10px 0 6px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .modal-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: 'Roboto', sans-serif;
+        font-size: 13px;
+        min-width: 480px;
+    }
+
+        .modal-table thead th {
+            background: var(--theme-primary, #063553);
+            color: #fff;
+            font-weight: 700;
+            text-align: center;
+            padding: 9px 10px;
+            border: 1px solid var(--theme-primary, #063553);
+            line-height: 1.35;
+            vertical-align: middle;
+        }
+
+        .modal-table tbody td {
+            padding: 8px 10px;
+            border: 1px solid #E5E7EB;
+            color: #4B5266;
+            vertical-align: middle;
+        }
+
+        .modal-table tbody tr:nth-child(even) {
+            background: #F7F9FE;
+        }
+
+        .modal-table tbody tr:hover {
+            background: #EEF3FF;
+        }
+
+        .modal-table td.num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .modal-table td.ctr {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+    @@media (max-width: 576px) {
+        .modal-table {
+            font-size: 12px;
+        }
+
+        .scheme-modal-content {
+            padding: 16px;
+        }
+    }
+</style>
+
+<!-- ===== ADDED: Top header row (Demo Videos + Login/Dashboard/Logout) — from old view ===== -->
+@* <div class="row top-header-row">
+    <div class="col-md-6 col-sm-6" align="left">
+        <a target="_blank" href="@Url.Action("Help", "Home", new { Code = "Home" })" style="text-decoration:underline;font-size: 20px;font-weight: bold;color:#1a6194;">Demo Videos </a>
+    </div>
+    <div class="col-md-6 col-sm-6" align="right">
+        @if (LoginType == null)
+        {
+            <input type="radio" class="login_checkbox" id="Select_Applicant" value="APPLICANT" name="login_checkbox" />
+            <label class="login_option_label" for="Applicant">Application Status</label>
+            <input type="radio" class="login_checkbox" id="Select_Business" value="BUSINESS" name="login_checkbox" />
+            <label class="login_option_label" for="Business">TAHDCO/Bankers</label>
+
+            @Html.ActionLink("Login", "ApplicantLogin", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm vs-login-btn_dn vs-login-btn ", id = "ApplicantLoginBtn" })
+            @Html.ActionLink("Login", "Index", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm vs-login-btn_dn vs-login-btn", id = "BusinessLoginBtn" })
+        }
+        else if (LoginType == "USER")
+        {
+            @Html.ActionLink("Dashboard", "Index", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm vs-login-btn", id = "BusinessLoginBtn" })
+            <span>&nbsp;</span>
+            @Html.ActionLink("Logout", "Logout", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm vs-login-btn", id = "BusinessLoginBtn" })
+        }
+        else if (LoginType == "APPLICANT")
+        {
+            @Html.ActionLink("Dashboard", "ApplicantLogin", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm vs-login-btn", id = "ApplicantLoginBtn" })
+            <span>&nbsp;</span>
+            @Html.ActionLink("Logout", "ApplicantLogout", "Login", new { id = "" }, new { @class = "btn btn-primary btn-sm vs-login-btn", id = "ApplicantLoginBtn" })
+        }
+    </div>
+</div> *@
+<!-- ===== END ADDED ===== -->
+<!-- ===== 1. Hero Auto Slider Banner : FULL WIDTH, no gap below header ===== -->
+<div class="hero-slider-container">
+
+    @for (int slide = 0; slide < heroBrand.SliderImages.Count; slide++)
+    {
+        <div class="hero-slide@(slide == 0 ? " active" : "")" style="background-image: url('@heroBrand.SliderImages[slide]');"></div>
+    }
+
+    <div class="hero-fade-overlay"></div>
+
+    <div class="hero-content">
+        <h2 class="i18n" data-en="@heroBrand.HeroTitle" data-ta="@heroBrand.HeroTitleTamil">
+            @heroBrand.HeroTitle
+        </h2>
+        <p class="i18n" data-en="@heroBrand.HeroSubtitle" data-ta="@heroBrand.HeroSubtitleTamil">
+            @heroBrand.HeroSubtitle
+        </p>
+        <div class="hero-line"></div>
+    </div>
+
+    @if (heroBrand.SliderImages.Count > 1)
+    {
+        <div class="slider-dots">
+            @for (int slide = 0; slide < heroBrand.SliderImages.Count; slide++)
+            {
+                <span class="dot@(slide == 0 ? " active" : "")" onclick="currentSlide(@slide)"></span>
+            }
+        </div>
+    }
+</div>
+
+<div class="main-container">
+
+    <!-- ===== 2. Scheme Cards Grid ===== -->
+    <div class="schemes-grid">
+        @if (Model?.SchemeGroup != null && Model.SchemeDetail != null && Model?.SchemeGroup.Count > 0)
+        {
+            foreach (SchemeGroupModel group in Model.SchemeGroup)
+            {
+                string groupCodeString = EncryptDecrypt.Encrypt(group.GroupCode);
+                string nameTamil = string.IsNullOrWhiteSpace(group.GroupNameTamil) ? group.GroupName : group.GroupNameTamil;
+                string detailEn = group.Detail ?? "";
+                string detailTamil = string.IsNullOrWhiteSpace(group.DetailTamil) ? detailEn : group.DetailTamil;
+                string benefitEn = group.Benefit ?? "";
+                string benefitTamil = string.IsNullOrWhiteSpace(group.BenefitTamil) ? benefitEn : group.BenefitTamil;
+
+                string themeColor = cardThemes[themeIndex % cardThemes.Length];
+                string bgColor = cardBgThemes[themeIndex % cardBgThemes.Length];
+                themeIndex++;
+
+                <div class="scheme-card"
+                     style="--card-theme: @themeColor;"
+                     data-code="@group.GroupCode"
+                     data-name-en="@group.GroupName"
+                     data-name-ta="@nameTamil"
+                     data-detail-en="@detailEn"
+                     data-detail-ta="@detailTamil"
+                     data-benefit-en="@benefitEn"
+                     data-benefit-ta="@benefitTamil"
+                     data-elig-en="@group.Eligibility"
+                     data-elig-ta="@group.EligibilityTamil"
+                     data-docs-en="@group.Documents"
+                     data-docs-ta="@group.DocumentsTamil"
+                     data-theme="@themeColor"
+                     onclick="SelectScheme(this)">
+
+                    <div class="scheme-icon-wrap" style="--card-bg: @bgColor;">
+                        <img src="~/schemegroupicons/@group.IconName" alt="@group.GroupName" onerror="this.src='/images/default_scheme.jpg'" />
+                    </div>
+
+                    <div class="scheme-card-body">
+                        <h3 class="i18n" data-en="@group.GroupName" data-ta="@nameTamil">
+                            @group.GroupName
+                        </h3>
+                        @if (!string.IsNullOrEmpty(detailEn))
+                        {
+                            <p class="i18n" data-en="@detailEn" data-ta="@detailTamil">
+                                @detailEn
+                            </p>
+                        }
+
+                        <div class="card-buttons-wrapper">
+                            <div class="card-tab-buttons">
+                                <button class="card-tab-btn" onclick="event.stopPropagation(); openCardPopup('benefits', this)">
+                                    <span class="i18n" data-en="Benefits" data-ta="பலன்கள்">Benefits</span>
+                                </button>
+                                <button class="card-tab-btn" onclick="event.stopPropagation(); openCardPopup('eligibility', this)">
+                                    <span class="i18n" data-en="Eligibility" data-ta="தகுதிகள்">Eligibility</span>
+                                </button>
+                                <button class="card-tab-btn" onclick="event.stopPropagation(); openCardPopup('documents', this)">
+                                    <span class="i18n" data-en="Documents" data-ta="ஆவணங்கள்">Documents</span>
+                                </button>
+                            </div>
+                            <button type="button" class="card-apply-btn i18n" data-en="Apply Now" data-ta="விண்ணப்பிக்க" onclick="event.stopPropagation(); GotoEligibility(this, '@group.GroupCode')">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div id="SchemeModal" class="scheme-modal">
+        <div class="scheme-modal-content">
+            <div class="modal-header">
+                <h3 id="ModalTitle">Title</h3>
+                <span class="close-modal" onclick="closePopup()">&times;</span>
+            </div>
+            <div id="ModalBody" class="modal-body">
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Scripts ===== -->
+    <script>
+        // ===== ADDED: Login radio toggle (from old view) =====
+        $(document).ready(function () {
+            $('.login_checkbox').change(function () {
+
+                var value = $(this).val();
+
+                if (value == "APPLICANT") {
+                    $("#ApplicantLoginBtn").show();
+                } else {
+                    $("#ApplicantLoginBtn").hide();
+                }
+
+                if (value == "BUSINESS") {
+                    $("#BusinessLoginBtn").show();
+                } else {
+                    $("#BusinessLoginBtn").hide();
+                }
+            });
+        });
+        // ===== END ADDED =====
+
+        let selectedGroupCode = null;
+
+        let currentSchemeData = {};
+
+        function currentLang() {
+            return localStorage.getItem('preferredLang') || 'en';
+        }
+
+
+        function SelectScheme(ele) {
+            $('.scheme-card').removeClass('active-card');
+            $(ele).addClass('active-card');
+
+            selectedGroupCode = ele.getAttribute('data-code');
+
+            // Activate Apply Button
+            var applyBtn = document.getElementById('ApplyNowBtn');
+            if (applyBtn) {
+                applyBtn.disabled = false;
+                applyBtn.classList.add('btn-apply-active');
+            }
+        }
+
+
+        function openCardPopup(type, btnElement) {
+            var card = btnElement.closest('.scheme-card');
+            var lang = currentLang();
+            var title = "";
+            var htmlContent = "";
+
+
+            var schemeName = lang === 'ta' ? card.getAttribute('data-name-ta') : card.getAttribute('data-name-en');
+
+            if (type === 'benefits') {
+                title = lang === 'ta' ? "பலன்கள்" : "Benefits";
+
+                htmlContent = generateListHTML(
+                    card.getAttribute('data-benefit-en'),
+                    card.getAttribute('data-benefit-ta'),
+                    'text-purple',
+                    lang
+                );
+            }
+            else if (type === 'eligibility') {
+                title = lang === 'ta' ? "தகுதிகள்" : "Eligibility";
+                htmlContent = generateListHTML(card.getAttribute('data-elig-en'), card.getAttribute('data-elig-ta'), 'text-green', lang);
+            }
+            else if (type === 'documents') {
+                title = lang === 'ta' ? "ஆவணங்கள்" : "Documents";
+                htmlContent = generateListHTML(card.getAttribute('data-docs-en'), card.getAttribute('data-docs-ta'), 'text-purple', lang);
+            }
+
+
+            document.getElementById('ModalTitle').textContent = title
+            document.getElementById('ModalBody').innerHTML = htmlContent;
+            document.getElementById('SchemeModal').style.display = 'flex';
+        }
+
+
+        function closePopup() {
+            document.getElementById('SchemeModal').style.display = 'none';
+        }
+
+
+        window.onclick = function (event) {
+            var modal = document.getElementById('SchemeModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+
+                    function escapeHtml(s) {
+                return String(s)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;');
+            }
+
+            // Builds an HTML table from: "H1~H2~H3;;r1c1~r1c2~r1c3;;r2c1~r2c2~r2c3"
+            function buildTableHTML(raw) {
+                if (!raw) return '';
+
+                var rows = raw.split(/;;|;/).map(function (r) { return r.trim(); })
+                             .filter(function (r) { return r !== ''; });
+                if (rows.length === 0) return '';
+
+                var html = '<div class="modal-table-wrap"><table class="modal-table">';
+
+                for (var r = 0; r < rows.length; r++) {
+                    var cells = rows[r].split('~').map(function (c) { return c.trim(); });
+
+                    if (r === 0) {
+                        html += '<thead><tr>';
+                        for (var h = 0; h < cells.length; h++) {
+                            html += '<th>' + escapeHtml(cells[h]) + '</th>';
+                        }
+                        html += '</tr></thead><tbody>';
+                    } else {
+                        html += '<tr>';
+                        for (var c = 0; c < cells.length; c++) {
+                            var val = cells[c];
+                            var cls = '';
+                            if (/^[₹\s]*[\d,]+(\.\d+)?$/.test(val)) {
+                                cls = ' class="num"';                 // money / plain numbers
+                            } else if (/^[\d.]+\s*(HP|hp|எச்\.பி)?$/.test(val)) {
+                                cls = ' class="ctr"';                 // 5 HP, 7.5 HP, S.No
+                            }
+                            html += '<td' + cls + '>' + escapeHtml(val) + '</td>';
+                        }
+                        html += '</tr>';
+                    }
+                }
+
+                html += '</tbody></table></div>';
+                return html;
+            }
+
+            function generateListHTML(dataStrEn, dataStrTa, colorClass, lang) {
+                var iconColor = (colorClass === 'text-green') ? '@themeAccent' : '@themePrimary';
+                var noData = (lang === 'ta') ? 'விவரங்கள் கிடைக்கவில்லை' : 'Details not available';
+
+                if (!dataStrEn || dataStrEn.trim() === '') {
+                    return '<ul><li><i class="fa-solid fa-circle-check" style="color:' + iconColor +
+                           ';"></i> <span>' + noData + '</span></li></ul>';
+                }
+
+                var itemsEn = dataStrEn.split(/[|\n]+/);
+                var itemsTa = (dataStrTa && dataStrTa.trim() !== '') ? dataStrTa.split(/[|\n]+/) : [];
+
+                var html = '';
+                var ulOpen = false;
+
+                function li(text) {
+                    if (!ulOpen) { html += '<ul>'; ulOpen = true; }
+                    html += '<li><i class="fa-solid fa-circle-check" style="color:' + iconColor +
+                            '; font-size:16px; margin-top:3px;"></i> <span>' + escapeHtml(text) + '</span></li>';
+                }
+                function closeUl() {
+                    if (ulOpen) { html += '</ul>'; ulOpen = false; }
+                }
+
+                for (var i = 0; i < itemsEn.length; i++) {
+                    var enText = itemsEn[i] ? itemsEn[i].trim() : '';
+                    var taText = (itemsTa[i] && itemsTa[i].trim() !== '') ? itemsTa[i].trim() : enText;
+                    var text = (lang === 'ta') ? taText : enText;
+                    if (text === '') continue;
+
+                    var pos = text.toUpperCase().indexOf('[TABLE]');
+
+                    if (pos === -1) {
+                        li(text);
+                    } else {
+                        var lead = text.substring(0, pos).trim();     // "...is as Follows:"
+                        var tableRaw = text.substring(pos + 7).trim(); // table data
+                        if (lead !== '') li(lead);
+                        closeUl();
+                        html += buildTableHTML(tableRaw);
+                    }
+                }
+
+                closeUl();
+                return html;
+            }
+
+        // Called only when the Apply Now button is clicked.
+        function ApplyNowClick() {
+            if (!selectedGroupCode) return;
+            GotoEligibility(null, selectedGroupCode);
+        }
+
+        function GotoEligibility(ele, groupCodeString) {
+            // Trigger click on the button inside the element (from old view)
+            $(ele).find(".NavogateBtn").click();
+
+            // Check groupCodeString
+            if (groupCodeString && groupCodeString.toUpperCase() === "TEL") {
+                // Redirect to TEL site
+                window.location.href = "https://tel.tahdco.com/";
+            } else {
+                // Default 
+                var lang = localStorage.getItem('preferredLang') || 'en';
+                window.location.href = "/Eligibility?g=" + encodeURIComponent(groupCodeString) + "&lang=" + lang;
+            }
+        }
+
+        // === Banner Image Auto Slider ===
+        let slideIndex = 0;
+        let slides = document.querySelectorAll('.hero-slide');
+        let dots = document.querySelectorAll('.dot');
+        let slideInterval;
+
+        function showSlide(n) {
+            if (slides.length === 0) return;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            slideIndex = n;
+            if (slideIndex >= slides.length) slideIndex = 0;
+            if (slideIndex < 0) slideIndex = slides.length - 1;
+
+            slides[slideIndex].classList.add('active');
+            if (dots[slideIndex]) dots[slideIndex].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(slideIndex + 1);
+        }
+
+        function currentSlide(n) {
+            showSlide(n);
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 3500);
+        }
+
+        if (slides.length > 0) {
+            resetInterval();
+        }
+    </script>
+</div>

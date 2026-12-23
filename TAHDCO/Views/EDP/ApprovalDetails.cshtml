@@ -1,0 +1,747 @@
+﻿@model EDPModel
+
+@{
+    Layout = null;
+}
+
+<style>
+    #ApprovalHistoryAccordion_Btn {
+        cursor: pointer;
+    }
+
+        #ApprovalHistoryAccordion_Btn:hover {
+            background-color: #053c62 !important;
+        }
+
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+@{
+
+
+    string appNumber = Model.MasterDetails.ApplicationNumber != "" ? Model.MasterDetails.ApplicationNumber : Model.MasterDetails.TemporaryNumber;
+
+    var qString_for_view = Utils.StringFunctions.EncodeText(Model.MasterDetails.SchemeId.ToString() + "~" + appNumber + "~" + "True" + "~" + "True" + "~" + "False");
+
+    var approvalDocs = Model.Scheme_ApprovalDetails.ApprovalDocuments ?? new List<Scheme_ApprovalDocument>();
+}
+<div class="col-lg-12 col-xs-12">
+    <div class="form-cont-sdw form-cont-sdw-common-fields">
+
+        @if (Model != null && Model.ApprovalHistory != null && Model.ApprovalHistory.Count > 0)
+        {
+            <h4 class="vs-sub-group-header" id="ApprovalHistoryAccordion_Btn">
+                Approval Action Logs / ஒப்புதல் விவரங்கள் &nbsp;&nbsp;&nbsp; <b>></b>
+            </h4>
+
+            <div id="ApprovalHistoryAccordion_Div" style="display:none; overflow-x: scroll;">
+                <table class="table table-bordered table-hover table-striped">
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Action By</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Comments</th>
+                            <th>Document</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.ApprovalHistory != null && Model.ApprovalHistory.Count > 0)
+                        {
+                            int num = 1;
+
+                            foreach (Scheme_ApprovalDetails item in Model.ApprovalHistory)
+                            {
+                                <tr>
+                                    <td>@num</td>
+                                    <td>@item.UserFirstAndLastName</td>
+                                    <td>@item.ApprovedDateTime</td>
+                                    <td>@item.Status</td>
+                                    <td>@item.StatusCodeFrom</td>
+                                    <td>@item.StatusCodeTo</td>
+                                    <td>@item.ApprovalComment</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(item.FileDownloadLink))
+                                        {
+                                            var qString = Utils.StringFunctions.EncodeText(item.SavedFileName + "~" + item.FileType + "~" + item.OriginalFileName);
+
+                                            <p>@item.OriginalFileName</p>
+
+                                            <!-- View -->
+                                            <a class="VS_ViewLink"
+                                               target="_blank"
+                                               href="@Url.Action("ViewFile", "EDP", new { q = qString })"
+                                               title="View">
+                                                <i class="fa fa-eye" style="color:#337ab7;margin-right:10px;"></i>
+                                            </a>
+
+                                            <!-- Download -->
+                                            <a href="@Url.Action("DownloadFile", "EDP", new { q = qString })"
+                                               title="Download">
+                                                <i class="fa fa-download"></i>
+                                            </a>
+                                        }
+                                        @if (item.UploadedDocuments != null && item.UploadedDocuments.Count > 0)
+                                        {
+                                            foreach (Scheme_ApprovalDocument d in item.UploadedDocuments)
+                                            {
+                                                var qStringDoc = Utils.StringFunctions.EncodeText(d.SavedFileName + "~" + d.FileType + "~" + d.OriginalFileName);
+                                                <p style="margin-bottom:2px;">
+                                                    <b>@d.DocumentName</b><br />
+                                                    @d.OriginalFileName
+                                                    <a class="VS_ViewLink" target="_blank" title="View"
+                                                       href="@Url.Action("ViewFile", "EDP", new { q = qStringDoc })">
+                                                        <i class="fa fa-eye" style="color:#337ab7;margin:0 8px;"></i>
+                                                    </a>
+                                                    <a href="@Url.Action("DownloadFile", "EDP", new { q = qStringDoc })" title="Download">
+                                                        <i class="fa fa-download"></i>
+                                                    </a>
+                                                </p>
+                                                if (d.HasGeoLocation && !string.IsNullOrEmpty(d.GeoLocationAddress))
+                                                {
+                                                    <p style="font-size:12px;color:#333;margin-bottom:8px;">
+                                                        <i class="fa fa-map-marker-alt"></i> @d.GeoLocationAddress
+                                                    </p>
+                                                }
+                                            }
+                                        }
+                                        @{
+                                            var normalizedStatus = string.IsNullOrEmpty(item.StatusCodeTo) ? "" : System.Text.RegularExpressions.Regex.Replace(item.StatusCodeTo, @"\s+", " ").Trim();
+                                        }
+                                        @if (normalizedStatus.Contains("DM Verified and Assets photo loaded") && !string.IsNullOrEmpty(item.FileDownloadLink))
+                                        {
+                                            var qStringGeo = Utils.StringFunctions.EncodeText(item.SavedFileName + "~" + item.FileType + "~" + item.OriginalFileName);
+                                            <p class="geo-status" data-file-url="@Url.Action("DownloadFile", "EDP", new { q = qStringGeo })" style="margin-top:6px;">
+                                                <i class="fa fa-map-marker-alt"></i> <span class="geo-text" style="color:#888;">Checking geo location...</span>
+                                            </p>
+                                        }
+                                    </td>
+                                </tr>
+
+                                num++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="6">No Records</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <h4 class="vs-sub-group-header">
+            Approval Details / ஒப்புதல் விவரங்கள்
+        </h4>
+
+        <form asp-controller="EDP" asp-action="ApproveReject" method="post" id="ApproveRejectForm" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="@Model.Scheme_ApprovalDetails.Id" class="form-control" />
+            <input type="hidden" asp-for="@Model.MasterDetails.Id" class="form-control" />
+            <input type="hidden" asp-for="@Model.MasterDetails.SchemeId" class="form-control" />
+            <input type="hidden" asp-for="@Model.MasterDetails.StatusCode" class="form-control" />
+            <input type="hidden" asp-for="@Model.MasterDetails.ParentId" class="form-control" />
+            <input type="hidden" asp-for="@Model.Scheme_GeneralDetails.DistrictId" class="form-control" />
+            <input type="hidden" asp-for="@Model.CanView_Form3" class="form-control" />
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_ApprovalDetails.CurrentStatus,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.Scheme_ApprovalDetails.CurrentStatus, new { @class = "form-control" , @readonly = "readonly", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_ApprovalDetails.CurrentStatus,"", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_ApprovalDetails.Status,  new { @class = "required"})
+                        @Html.DropDownListFor(m => m.Scheme_ApprovalDetails.Status, Model.Scheme_ApprovalDetails.StatusList, new { @class = "form-select" , autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_ApprovalDetails.Status,"", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_ApprovalDetails.Reason,  new { @class = ""})
+                        <select name="Scheme_ApprovalDetails.Reason" id="Scheme_ApprovalDetails_Reason" class="form-select" asp-items="Model.Scheme_ApprovalDetails.ReasonList"></select>
+                        <p class="Scheme_ApprovalDetails_Reason_error" style="color:red;"></p>
+                    </div>
+                    <div class="form-group">
+                        @if(Model.CanView_Form3 == true)
+                        {
+                            @Html.LabelFor(m => m.Scheme_ApprovalDetails.File, new { @class = "required" })
+                        }
+                        else
+                        {
+                            @Html.LabelFor(m => m.Scheme_ApprovalDetails.File, new { @class = "" })
+                        }
+                        <input type="file"
+                               asp-for="Scheme_ApprovalDetails.File"
+                               id="Scheme_ApprovalDetails_File"
+                               accept=".pdf,.png,.jpg,.jpeg,.xls,.xlsx"
+                               class="form-control"
+                               style="background-color: white!important;" />
+
+                        <input type="hidden" id="Scheme_ApprovalDetails_HasGeoLocation"
+                               name="Scheme_ApprovalDetails.HasGeoLocation" value="false" />
+                        <input type="hidden" id="Scheme_ApprovalDetails_GeoLocationAddress"
+                               name="Scheme_ApprovalDetails.GeoLocationAddress" value="" />
+
+                        <p class="Scheme_ApprovalDetails_File_error" style="color:red;"></p>
+
+                        <p id="GeoLocationAddress"
+                           style="color:green;font-weight:bold;margin-top:10px;">
+                        </p>
+                    </div>
+
+                    @if (approvalDocs.Count > 0)
+                    {
+                        <div id="ApprovalDocumentsContainer">
+                            @for (int i = 0; i < approvalDocs.Count; i++)
+                            {
+                                var doc = approvalDocs[i];
+                                <div class="form-group">
+                                    <input type="hidden" name="Scheme_ApprovalDetails.ApprovalDocuments[@i].DocumentCode" value="@doc.DocumentCode" />
+                                    <input type="hidden" name="Scheme_ApprovalDetails.ApprovalDocuments[@i].DocumentName" value="@doc.DocumentName" />
+
+                                    <label class="@(doc.IsRequired ? "required" : "")">
+                                        @doc.DocumentName@(string.IsNullOrEmpty(doc.DocumentNameTa) ? "" : " / " + doc.DocumentNameTa)
+                                    </label>
+
+                                    <input type="file"
+                                           class="form-control VS_ApprovalDocFile"
+                                           id="ApprovalDoc_File_@i"
+                                           name="Scheme_ApprovalDetails.ApprovalDocuments[@i].File"
+                                           accept="@doc.AllowedExtensions"
+                                           data-index="@i"
+                                           data-isrequired="@doc.IsRequired.ToString().ToLower()"
+                                           data-needgeo="@doc.NeedGeoLocation.ToString().ToLower()"
+                                           style="background-color: white!important;" />
+
+                                    <input type="hidden" id="ApprovalDoc_HasGeo_@i"
+                                           name="Scheme_ApprovalDetails.ApprovalDocuments[@i].HasGeoLocation" value="false" />
+                                    <input type="hidden" id="ApprovalDoc_GeoAddress_@i"
+                                           name="Scheme_ApprovalDetails.ApprovalDocuments[@i].GeoLocationAddress" value="" />
+
+                                    <p class="ApprovalDoc_File_error" id="ApprovalDoc_Error_@i" style="color:red;"></p>
+                                    <p class="ApprovalDoc_Geo" id="ApprovalDoc_Geo_@i" style="color:green;font-weight:bold;margin-top:6px;"></p>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_ApprovalDetails.CurrentDate,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.Scheme_ApprovalDetails.CurrentDate, new { @class = "form-control" , @readonly = "readonly", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_ApprovalDetails.CurrentDate,"", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_ApprovalDetails.JobTitle,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.Scheme_ApprovalDetails.JobTitle, new { @class = "form-control" , @readonly = "readonly", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_ApprovalDetails.JobTitle,"", new { @class = "text-danger" })
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_ApprovalDetails.UserFirstAndLastName,  new { @class = "required"})
+                        @Html.TextBoxFor(m => m.Scheme_ApprovalDetails.UserFirstAndLastName, new { @class = "form-control" , @readonly = "readonly", autocomplete ="off"})
+                        @Html.ValidationMessageFor(m => m.Scheme_ApprovalDetails.UserFirstAndLastName,"", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.Scheme_ApprovalDetails.ApprovalComment,  new { @class = ""})
+                        <textarea class="form-control ApprovalCOmmentBox" name="Scheme_ApprovalDetails.ApprovalComment" id="Scheme_ApprovalDetails_ApprovalComment"></textarea>
+                        <p class="Scheme_ApprovalDetails_ApprovalComment_error" style="color:red;"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="clearfix"></div>
+                <br />
+
+                <div class="col-lg-12 col-xs-12 form-group" align="right">
+                    <button type="submit" id="ApproveRejectForm_Submit_Btn" class="btn btn-success">Submit</button>
+                    <a class="btn btn-secondary" asp-action="Applications" asp-controller="User">Back</a>
+
+                    <a asp-controller="EDP" class="btn btn-secondary" title="Print" target="_blank" asp-action="Index" asp-route-q="@qString_for_view" asp-route-IsPrint="1">Print</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    var hasGeoLocation = false;
+
+    $(document).ready(function () {
+
+        console.log("DOCUMENT READY FIRED");
+        console.log("geo-status elements found:", $(".geo-status").length);
+
+        $("#ApprovalHistoryAccordion_Btn").click(function () {
+            $("#ApprovalHistoryAccordion_Div").slideToggle();
+        });
+
+        $("#Scheme_ApprovalDetails_Status").change(function () {
+            $(".Scheme_ApprovalDetails_Reason_error").html("");
+            $(".Scheme_ApprovalDetails_ApprovalComment_error").html("");
+        });
+
+        $("#Scheme_ApprovalDetails_File").change(function () {
+            $(".Scheme_ApprovalDetails_File_error").html("");
+            $("#GeoLocationAddress").html("");
+
+            hasGeoLocation = false;
+            $("#Scheme_ApprovalDetails_HasGeoLocation").val("false");
+            $("#Scheme_ApprovalDetails_GeoLocationAddress").val("");
+
+            var status = $("#Scheme_ApprovalDetails_Status option:selected")
+                .text()
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            if (status !== "DM Verified and Assets photo loaded") {
+                return;
+            }
+
+            var file = this.files[0];
+            if (!file) return;
+
+            $("#GeoLocationAddress").html("<span style='color:blue'>Fetching image location...</span>");
+
+            EXIF.getData(file, function () {
+                var lat = EXIF.getTag(this, "GPSLatitude");
+                var latRef = EXIF.getTag(this, "GPSLatitudeRef");
+                var lng = EXIF.getTag(this, "GPSLongitude");
+                var lngRef = EXIF.getTag(this, "GPSLongitudeRef");
+
+                if (lat && lng) {
+                    var ddLat = ConvertDMSToDD(lat, latRef);
+                    var ddLng = ConvertDMSToDD(lng, lngRef);
+                    reverseGeocode(ddLat, ddLng);
+                } else {
+                    console.log("No EXIF GPS found, falling back to OCR...");
+                    runOcrFallback(file);
+                }
+            });
+        });
+
+        $("#ApproveRejectForm").on('submit', (function (e) {
+
+            var status = $("#Scheme_ApprovalDetails_Status").val();
+
+            if (status == "REJECTED") {
+
+                var valid = true;
+
+                var Reason = $("#Scheme_ApprovalDetails_Reason");
+                if (Reason.val() == "" || Reason.val() == null) {
+                    valid = false;
+                    $(".Scheme_ApprovalDetails_Reason_error").html("Please select");
+                    Reason.change(function () {
+                        $(".Scheme_ApprovalDetails_Reason_error").html("");
+                    });
+                }
+
+                var ApprovalComment = $("#Scheme_ApprovalDetails_ApprovalComment");
+                if (ApprovalComment.val() == "" || ApprovalComment.val() == null) {
+                    valid = false;
+                    $(".Scheme_ApprovalDetails_ApprovalComment_error").html("Please enter comment");
+                    ApprovalComment.change(function () {
+                        $(".Scheme_ApprovalDetails_ApprovalComment_error").html("");
+                    });
+                }
+
+                if ($("#CanView_Form3") == "True") {
+                    var file_ele = $("#Scheme_ApprovalDetails_File");
+                    if (file_ele.val() == "" || file_ele.val() == null) {
+                        valid = false;
+                        $(".Scheme_ApprovalDetails_File_error").html("Please select file");
+                        file_ele.change(function () {
+                            $(".Scheme_ApprovalDetails_File_error").html("");
+                        });
+                    }
+                }
+
+                if (valid == false) {
+                    e.preventDefault();
+                }
+
+            } else {
+
+                var canEditForm3 = $("#CanEditForm3").val();
+                if (Number(canEditForm3) == 1) {
+
+                    var rows = $(".VS_Form3Table_Class").find(".valid_row").length
+                    if (rows == 0) {
+                        $("#Form3OpoupOpenButton").click();
+                        e.preventDefault();
+                        return false;
+                    }
+
+                    var file_ele = $("#Scheme_ApprovalDetails_File");
+                    if (file_ele.val() == "" || file_ele.val() == null) {
+                        $(".Scheme_ApprovalDetails_File_error").html("Please select file");
+                        file_ele.change(function () {
+                            $(".Scheme_ApprovalDetails_File_error").html("");
+                        });
+                        return false;
+                    }
+                }
+            }
+
+            var statusText = $("#Scheme_ApprovalDetails_Status option:selected")
+                .text()
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            if (statusText === "DM Verified and Assets photo loaded") {
+
+                if (!hasGeoLocation) {
+                    $(".Scheme_ApprovalDetails_File_error")
+                        .html("Please upload an image with Geo Location.");
+                    e.preventDefault();
+                    return false;
+                } else {
+                    $(".Scheme_ApprovalDetails_File_error").html("");
+                }
+            }
+
+            if ($("#ApproveRejectForm").valid()) {
+                $("#ApproveRejectForm_Submit_Btn").hide();
+                ShowLoader();
+                return true;
+            } else {
+                $("#ApproveRejectForm_Submit_Btn").show();
+                return false;
+            }
+        }));
+
+        // Geo location check for each history row
+        $(".geo-status").each(function () {
+            checkGeoLocationForRow($(this));
+        });
+
+        // ===== config driven approval documents (NMNT / NMNT-O, DM Verified status) =====
+        if ($(".VS_ApprovalDocFile").length > 0) {
+            $("#Scheme_ApprovalDetails_File").closest(".form-group").hide();
+        }
+
+        $(document).on("change", ".VS_ApprovalDocFile", function () {
+            var idx = $(this).data("index");
+            var needGeo = String($(this).data("needgeo")) === "true";
+
+            $("#ApprovalDoc_Error_" + idx).html("");
+            $("#ApprovalDoc_Geo_" + idx).html("");
+            $("#ApprovalDoc_HasGeo_" + idx).val("false");
+            $("#ApprovalDoc_GeoAddress_" + idx).val("");
+
+            var file = this.files[0];
+            if (!file || !needGeo) return;
+
+            ReadGeoLocationForDoc(file, idx);
+        });
+
+        $("#Scheme_ApprovalDetails_Status").change(function () {
+            ToggleApprovalDocuments();
+        });
+        ToggleApprovalDocuments();
+
+        $("#ApproveRejectForm").on('submit', function (e) {
+
+            if ($(".VS_ApprovalDocFile").length == 0) { return true; }
+
+            var st = $("#Scheme_ApprovalDetails_Status").val();
+            if (st == "REJECTED" || st == "RETURENED") { return true; }
+
+            if (pendingGeoCount > 0) {
+                $.notify("Please wait, geo location check is in progress.", "warn");
+                e.preventDefault();
+                $("#ApproveRejectForm_Submit_Btn").show();
+                HideLoader();
+                return false;
+            }
+
+            var docValid = true;
+
+            $(".VS_ApprovalDocFile").each(function () {
+                var idx = $(this).data("index");
+                var isReq = String($(this).data("isrequired")) === "true";
+                var needGeo = String($(this).data("needgeo")) === "true";
+                var hasFile = this.files && this.files.length > 0;
+
+                if (isReq && !hasFile) {
+                    docValid = false;
+                    $("#ApprovalDoc_Error_" + idx).html("Please select file");
+                    return;
+                }
+                if (needGeo && hasFile && $("#ApprovalDoc_HasGeo_" + idx).val() !== "true") {
+                    docValid = false;
+                    $("#ApprovalDoc_Error_" + idx).html("Please upload an image with Geo Location.");
+                }
+            });
+
+            if (docValid == false) {
+                e.preventDefault();
+                $("#ApproveRejectForm_Submit_Btn").show();
+                HideLoader();
+                return false;
+            }
+
+            return true;
+        });
+    });
+
+    function reverseGeocode(lat, lng) {
+        $.ajax({
+            url: "https://nominatim.openstreetmap.org/reverse",
+            type: "GET",
+            data: { lat: lat, lon: lng, format: "json" },
+            success: function (data) {
+                hasGeoLocation = true;
+                $("#Scheme_ApprovalDetails_HasGeoLocation").val("true");
+                $("#Scheme_ApprovalDetails_GeoLocationAddress").val(data.display_name);
+                $(".Scheme_ApprovalDetails_File_error").html("");
+                $("#GeoLocationAddress").html("<b>Image Location :</b><br/>" + data.display_name);
+            },
+            error: function () {
+                hasGeoLocation = false;
+                $("#Scheme_ApprovalDetails_HasGeoLocation").val("false");
+                $("#GeoLocationAddress").html("<span style='color:red'>Unable to fetch image location.</span>");
+            }
+        });
+    }
+
+    function normalizeCoord(raw, maxIntDigits) {
+        if (raw.indexOf('.') !== -1) {
+            return parseFloat(raw);
+        }
+        var negative = raw.charAt(0) === '-';
+        if (negative) raw = raw.substring(1);
+        var intPart = raw.slice(0, maxIntDigits);
+        var fracPart = raw.slice(maxIntDigits);
+        var value = parseFloat(intPart + '.' + fracPart);
+        return negative ? -value : value;
+    }
+
+    function runOcrFallback(file) {
+        $("#GeoLocationAddress").html("<span style='color:blue'>No EXIF GPS found. Reading location text from image...</span>");
+
+        Tesseract.recognize(file, 'eng')
+            .then(function (result) {
+                var text = result.data.text || "";
+                console.log("OCR text:", text);
+
+                var latMatch = text.match(/Lat(?:itude)?[^\d\-]*(-?\d{1,3}\.?\d*)/i);
+                var lngMatch = text.match(/Long(?:itude)?[^\d\-]*(-?\d{1,3}\.?\d*)/i);
+
+                if (latMatch && lngMatch) {
+                    var lat = normalizeCoord(latMatch[1], 2);
+                    var lng = normalizeCoord(lngMatch[1], 3);
+                    console.log("Parsed Lat:", lat, "Parsed Long:", lng);
+                    reverseGeocode(lat, lng);
+                } else {
+                    hasGeoLocation = false;
+                    $("#Scheme_ApprovalDetails_HasGeoLocation").val("false");
+                    $("#GeoLocationAddress").html("<span style='color:red'>This image does not contain Geo Location.</span>");
+                }
+            })
+            .catch(function (err) {
+                console.error("OCR failed:", err);
+                hasGeoLocation = false;
+                $("#Scheme_ApprovalDetails_HasGeoLocation").val("false");
+                $("#GeoLocationAddress").html("<span style='color:red'>This image does not contain Geo Location.</span>");
+            });
+    }
+
+    function ConvertDMSToDD(dms, ref) {
+        var degrees = dms[0].numerator / dms[0].denominator;
+        var minutes = dms[1].numerator / dms[1].denominator;
+        var seconds = dms[2].numerator / dms[2].denominator;
+
+        var dd = degrees + (minutes / 60) + (seconds / 3600);
+
+        if (ref === "S" || ref === "W")
+            dd = -dd;
+
+        return dd;
+    }
+
+    // ---------- Row-level geo check (Approval History table) ----------
+    function checkGeoLocationForRow($el) {
+        var url = $el.data("file-url");
+        var $text = $el.find(".geo-text");
+
+        console.log("checkGeoLocationForRow -> url:", url);
+
+        if (!url) {
+            $text.html("<span style='color:red'>No file URL</span>");
+            return;
+        }
+
+        fetch(url, { credentials: "same-origin" })
+            .then(function (res) {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.blob();
+            })
+            .then(function (blob) {
+                console.log("Row image fetched. Type:", blob.type, "Size:", blob.size);
+
+                if (blob.type.indexOf("image") === -1) {
+                    $text.html("<span style='color:#888'>Not an image file</span>");
+                    return;
+                }
+
+                var file = new File([blob], "image.jpg", { type: blob.type });
+
+                EXIF.getData(file, function () {
+                    var lat = EXIF.getTag(this, "GPSLatitude");
+                    var latRef = EXIF.getTag(this, "GPSLatitudeRef");
+                    var lng = EXIF.getTag(this, "GPSLongitude");
+                    var lngRef = EXIF.getTag(this, "GPSLongitudeRef");
+
+                    console.log("Row EXIF GPS:", lat, lng);
+
+                    if (lat && lng) {
+                        var ddLat = ConvertDMSToDD(lat, latRef);
+                        var ddLng = ConvertDMSToDD(lng, lngRef);
+                        reverseGeocodeForRow(ddLat, ddLng, $text);
+                    } else {
+                        runOcrFallbackForRow(file, $text);
+                    }
+                });
+            })
+            .catch(function (err) {
+                console.error("Geo check failed for row:", err);
+                $text.html("<span style='color:red'>Unable to load image (" + err.message + ")</span>");
+            });
+    }
+
+    function reverseGeocodeForRow(lat, lng, $text) {
+        $.ajax({
+            url: "https://nominatim.openstreetmap.org/reverse",
+            type: "GET",
+            data: { lat: lat, lon: lng, format: "json" },
+            success: function (data) {
+                $text.html("<span style='color:green'>Present</span><br/><span style='font-size:12px;color:#333'>" + data.display_name + "</span>");
+            },
+            error: function () {
+                $text.html("<span style='color:red'>Unable to fetch location</span>");
+            }
+        });
+    }
+
+    function runOcrFallbackForRow(file, $text) {
+        $text.html("<span style='color:blue'>Reading location text...</span>");
+
+        Tesseract.recognize(file, 'eng')
+            .then(function (result) {
+                var text = result.data.text || "";
+                console.log("Row OCR text:", text);
+
+                var latMatch = text.match(/Lat(?:itude)?[^\d\-]*(-?\d{1,3}\.?\d*)/i);
+                var lngMatch = text.match(/Long(?:itude)?[^\d\-]*(-?\d{1,3}\.?\d*)/i);
+
+                if (latMatch && lngMatch) {
+                    var lat = normalizeCoord(latMatch[1], 2);
+                    var lng = normalizeCoord(lngMatch[1], 3);
+                    reverseGeocodeForRow(lat, lng, $text);
+                } else {
+                    $text.html("<span style='color:red'>Not Present</span>");
+                }
+            })
+            .catch(function () {
+                $text.html("<span style='color:red'>Not Present</span>");
+            });
+    }
+
+    // ===== helpers for config driven approval documents =====
+    var pendingGeoCount = 0;
+
+    function ToggleApprovalDocuments() {
+        if ($("#ApprovalDocumentsContainer").length == 0) { return; }
+
+        var status = $("#Scheme_ApprovalDetails_Status").val();
+        var $oldDocGroup = $("#Scheme_ApprovalDetails_File").closest(".form-group");
+
+        if (status == "REJECTED" || status == "RETURENED") {
+            $("#ApprovalDocumentsContainer").hide();
+            $oldDocGroup.show();
+        } else {
+            $("#ApprovalDocumentsContainer").show();
+            $oldDocGroup.hide();
+        }
+
+        $(".Scheme_ApprovalDetails_File_error").html("");
+        $("#GeoLocationAddress").html("");
+    }
+
+    function ReadGeoLocationForDoc(file, idx) {
+        pendingGeoCount++;
+        $("#ApprovalDoc_Geo_" + idx).html("<span style='color:blue'>Fetching image location...</span>");
+
+        EXIF.getData(file, function () {
+            var lat = EXIF.getTag(this, "GPSLatitude");
+            var latRef = EXIF.getTag(this, "GPSLatitudeRef");
+            var lng = EXIF.getTag(this, "GPSLongitude");
+            var lngRef = EXIF.getTag(this, "GPSLongitudeRef");
+
+            if (lat && lng) {
+                GeoReverseForDoc(ConvertDMSToDD(lat, latRef), ConvertDMSToDD(lng, lngRef), idx);
+            } else {
+                GeoOcrForDoc(file, idx);
+            }
+        });
+    }
+
+    function GeoReverseForDoc(lat, lng, idx) {
+        $.ajax({
+            url: "https://nominatim.openstreetmap.org/reverse",
+            type: "GET",
+            data: { lat: lat, lon: lng, format: "json" },
+            success: function (data) {
+                pendingGeoCount--;
+                $("#ApprovalDoc_HasGeo_" + idx).val("true");
+                $("#ApprovalDoc_GeoAddress_" + idx).val(data.display_name);
+                $("#ApprovalDoc_Error_" + idx).html("");
+                $("#ApprovalDoc_Geo_" + idx).html("<b>Image Location :</b><br/>" + data.display_name);
+
+                if ($(".VS_ApprovalDocFile").length > 0) {
+                    hasGeoLocation = true;
+                    $("#Scheme_ApprovalDetails_HasGeoLocation").val("true");
+                    $("#Scheme_ApprovalDetails_GeoLocationAddress").val(data.display_name);
+                    $(".Scheme_ApprovalDetails_File_error").html("");
+                }
+            },
+            error: function () {
+                pendingGeoCount--;
+                $("#ApprovalDoc_HasGeo_" + idx).val("false");
+                $("#ApprovalDoc_Geo_" + idx).html("<span style='color:red'>Unable to fetch image location.</span>");
+            }
+        });
+    }
+
+    function GeoOcrForDoc(file, idx) {
+        $("#ApprovalDoc_Geo_" + idx).html("<span style='color:blue'>No EXIF GPS found. Reading location text from image...</span>");
+
+        Tesseract.recognize(file, 'eng')
+            .then(function (result) {
+                var text = result.data.text || "";
+
+                var latMatch = text.match(/Lat(?:itude)?[^\d\-]*(-?\d{1,3}\.?\d*)/i);
+                var lngMatch = text.match(/Long(?:itude)?[^\d\-]*(-?\d{1,3}\.?\d*)/i);
+
+                if (latMatch && lngMatch) {
+                    GeoReverseForDoc(normalizeCoord(latMatch[1], 2), normalizeCoord(lngMatch[1], 3), idx);
+                } else {
+                    pendingGeoCount--;
+                    $("#ApprovalDoc_HasGeo_" + idx).val("false");
+                    $("#ApprovalDoc_Geo_" + idx).html("<span style='color:red'>This image does not contain Geo Location.</span>");
+                }
+            })
+            .catch(function () {
+                pendingGeoCount--;
+                $("#ApprovalDoc_HasGeo_" + idx).val("false");
+                $("#ApprovalDoc_Geo_" + idx).html("<span style='color:red'>This image does not contain Geo Location.</span>");
+            });
+    }
+</script>

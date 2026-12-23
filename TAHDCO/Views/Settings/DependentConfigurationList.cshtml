@@ -1,0 +1,51 @@
+﻿@model IEnumerable<DependentConfigurationModel>
+
+@{
+    Layout = null;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-hover table-striped" id="table_Master_Configuration">
+        <thead>
+            <tr>
+                <th>S.No</th>
+               @*  <th>Id</th>
+                <th>Category</th> *@
+                <th>Value (in English)</th>
+                <th>Value (தமிழில்)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.ToList().Count() > 0)
+            {
+                int num = 1;
+
+                foreach (var item in Model)
+                {
+                    var idString = Utils.StringFunctions.EncodeText(item.Id.ToString());
+
+                    <tr>
+                        <td>@num</td>
+                       @*  <td>@item.Id</td>
+                        <td>@item.CategoryId</td> *@
+                        <td>@item.Value</td>
+                        <td>@item.Value_Ta</td>
+                        <td>
+                            <a href="javascript:void(0)" onclick="LoadEdit('@idString')"><span class="fa fa-pencil"></span></a>
+                            <a href="javascript:void(0)" onclick="DeleteItem('@idString')"><span class="fa fa-trash"></span></a>
+                        </td>
+                    </tr>
+
+                    num = num + 1;
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#table_Master_Configuration').DataTable();
+    });
+</script>
